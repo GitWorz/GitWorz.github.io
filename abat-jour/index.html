@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="fr" data-l="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Abat-jour modulaire — Pierre Bénétreau</title>
+<meta name="description" content="Un abat-jour découpé au laser à partir d'une seule pièce : un anneau en C qui s'emboîte avec ses copies. Projet ProdDesign, ESILV.">
+<meta property="og:title" content="Abat-jour modulaire — Pierre Bénétreau">
+<meta property="og:description" content="Un anneau. Des formes infinies. Projet ProdDesign, ESILV.">
+<meta property="og:image" content="https://gitworz.github.io/abat-jour/img/og.jpg">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#231e19">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23231e19'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f3eadb'%3EPB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=Lora:ital@0;1&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+(function(){var l;try{l=localStorage.getItem('pb-lang')}catch(e){}
+if(!l){l=(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en'}
+document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l;})();
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ring" viewBox="-28 -28 56 56"><path fill="currentColor" fill-rule="evenodd" d="M20.11 13.48L25.06 8.53L17.98 1.46L13.03 6.41L7.07 7.07A10 10 0 1 1 7.07 -7.07L13.03 -6.41L17.98 -1.46L25.06 -8.53L20.11 -13.48L19.45 -19.45A27.5 27.5 0 1 0 19.45 19.45L20.11 13.48ZM9.04 -10.05L16.11 -17.12L17.12 -16.11L10.05 -9.04ZM-9.04 10.05L-16.11 17.12L-17.12 16.11L-10.05 9.04ZM10.05 9.04L17.12 16.11L16.11 17.12L9.04 10.05ZM-21.08 -5L-21.08 5L-22.5 5L-22.5 -5ZM-5 21.08L5 21.08L5 22.5L-5 22.5ZM5 -21.08L-5 -21.08L-5 -22.5L5 -22.5ZM-9.04 -10.05L-10.05 -9.04L-17.12 -16.11L-16.11 -17.12Z"/></symbol>
+</svg>
+
+<div class="curtain" aria-hidden="true"><svg><use href="#ring"/></svg></div>
+
+<!-- ═════════ BAR ═════════ -->
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="back mono" href="../#index"><span class="arr">←</span> Portfolio</a>
+    <a class="mark" href="#top" aria-label="Haut de page">PB<i>✳</i></a>
+    <nav class="nav mono" aria-label="Sections">
+      <a href="#idee"><span lang="fr">Idée</span><span lang="en">Idea</span></a>
+      <a href="#prototypes"><span lang="fr">Prototypes</span><span lang="en">Prototypes</span></a>
+      <a href="#final">Final</a>
+    </nav>
+    <div class="lang mono" role="group" aria-label="Langue / Language">
+      <button type="button" data-set="fr" aria-pressed="true"><span>FR</span></button>
+      <button type="button" data-set="en" aria-pressed="false"><span>EN</span></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<main id="top">
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero" id="hero" aria-label="Introduction">
+  <div class="hero-img"><img src="img/hero.jpg" width="1350" height="1800" alt="L'abat-jour final allumé, suspendu à une douille" fetchpriority="high"></div>
+  <div class="glow" id="glow" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="kicker mono">
+      <span>ProdDesign — ESILV</span><span lang="fr">Découpe laser</span><span lang="en">Laser cut</span><span>2026</span>
+    </div>
+    <h1 class="title">
+      <span class="l"><span lang="fr">Abat-jour</span><span lang="en">Modular</span></span>
+      <span class="l"><span lang="fr" class="amber">modulaire</span><span lang="en" class="amber">lampshade</span></span>
+    </h1>
+    <div class="hero-foot">
+      <p class="lede" lang="fr">Un anneau. Des formes infinies. Un abat-jour construit à partir d'une seule pièce qui s'emboîte avec ses copies&nbsp;— sans colle, sans vis, remontable à volonté.</p>
+      <p class="lede" lang="en">One ring. Endless shapes. A lampshade built from a single part that interlocks with copies of itself — no glue, no fasteners, rebuildable at will.</p>
+      <a class="scroll mono" href="#brief"><span lang="fr">Défiler</span><span lang="en">Scroll</span><i></i></a>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-in">
+  <span>Fusion 360</span><span>Cricut</span><span lang="fr">Découpe laser</span><span lang="en">Laser cutting</span><span lang="fr">Carton</span><span lang="en">Board</span><span lang="fr">Emboîtement</span><span lang="en">Interlocking</span><span lang="fr">Une seule pièce</span><span lang="en">One part</span><span>DXF</span>
+  <span>Fusion 360</span><span>Cricut</span><span lang="fr">Découpe laser</span><span lang="en">Laser cutting</span><span lang="fr">Carton</span><span lang="en">Board</span><span lang="fr">Emboîtement</span><span lang="en">Interlocking</span><span lang="fr">Une seule pièce</span><span lang="en">One part</span><span>DXF</span>
+</div></div>
+
+<!-- ═════════ 00 BRIEF ═════════ -->
+<section class="sec wrap" id="brief" aria-label="Brief">
+  <div class="head">
+    <span class="mono kick">00 — <span lang="fr">Le sujet</span><span lang="en">The brief</span></span>
+    <h2 class="rv" lang="fr">Concevoir<br>un abat-jour</h2>
+    <h2 class="rv" lang="en">Design<br>a lampshade</h2>
+  </div>
+  <div class="brief">
+    <p class="big rv" lang="fr" data-words>La consigne&nbsp;: réaliser un abat-jour avec la Cricut ou la découpeuse laser. Ma réponse&nbsp;: construire tout l'abat-jour à partir d'<em>une seule pièce répétée</em>, un anneau en C à encoches qui s'emboîte avec ses copies.</p>
+    <p class="big rv" lang="en" data-words>The brief: make a lampshade with the Cricut or the laser cutter. My answer: build the whole lampshade from <em>one repeated part</em>, a slotted C-shaped ring that interlocks with copies of itself.</p>
+  </div>
+  <div class="goals">
+    <article class="goal g1 rv">
+      <svg class="gi"><use href="#ring"/></svg>
+      <span class="mono">01</span>
+      <h3 lang="fr">Simple</h3><h3 lang="en">Simple</h3>
+      <p lang="fr">Une seule pièce. Pas de colle, pas de vis, aucune quincaillerie.</p>
+      <p lang="en">One part. No glue, no fasteners, no extra hardware.</p>
+    </article>
+    <article class="goal g2 rv d1">
+      <svg class="gi"><use href="#ring"/></svg>
+      <span class="mono">02</span>
+      <h3 lang="fr">Original</h3><h3 lang="en">Original</h3>
+      <p lang="fr">La forme naît de la façon dont les anneaux s'assemblent, pas d'un contour figé.</p>
+      <p lang="en">The form comes from how the rings link together, not from a fixed outline.</p>
+    </article>
+    <article class="goal g3 rv d2">
+      <svg class="gi"><use href="#ring"/></svg>
+      <span class="mono">03</span>
+      <h3 lang="fr">Modulaire</h3><h3 lang="en">Modular</h3>
+      <p lang="fr">On le démonte et on le remonte autrement, en plus grand, en plus long, quand on veut.</p>
+      <p lang="en">Take it apart and rebuild it in another shape or size, whenever you want.</p>
+    </article>
+  </div>
+
+  <!-- process -->
+  <div class="process" id="process">
+    <span class="mono kick">(<span lang="fr">Le processus</span><span lang="en">The process</span>)</span>
+    <div class="steps-wrap">
+    <div class="line" aria-hidden="true"><i id="pline"></i></div>
+    <ol class="steps">
+      <li><b>01</b><h4 lang="fr">Croquis</h4><h4 lang="en">Sketches</h4><span class="mono" lang="fr">Papier &amp; crayon</span><span class="mono" lang="en">Pencil &amp; paper</span></li>
+      <li><b>02</b><h4 lang="fr">Modèle 3D</h4><h4 lang="en">3D model</h4><span class="mono">Fusion 360</span></li>
+      <li><b>03</b><h4 lang="fr">Prototype 1</h4><h4 lang="en">Prototype 1</h4><span class="mono">Cricut</span></li>
+      <li><b>04</b><h4 lang="fr">Prototype 2</h4><h4 lang="en">Prototype 2</h4><span class="mono">Laser</span></li>
+      <li><b>05</b><h4 lang="fr">Final</h4><h4 lang="en">Final</h4><span class="mono" lang="fr">2 plaques</span><span class="mono" lang="en">2 sheets</span></li>
+    </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 01 IDEATION ═════════ -->
+<section class="sec wrap" id="idee" aria-label="Idéation">
+  <div class="head split">
+    <div>
+      <span class="mono kick">01 — <span lang="fr">Idéation &amp; croquis</span><span lang="en">Ideation &amp; sketches</span></span>
+      <h2 class="rv" lang="fr">Une pièce,<br><span class="out">mille formes</span></h2>
+      <h2 class="rv" lang="en">One part,<br><span class="out">many shapes</span></h2>
+    </div>
+    <span class="bignum rv" aria-hidden="true">01</span>
+  </div>
+  <div class="idea">
+    <div class="idea-text">
+      <p class="lede2 rv" lang="fr">Point de départ&nbsp;: un objet principal et unique, un anneau plat en forme de C.</p>
+      <p class="lede2 rv" lang="en">The starting point: one main and only object, a flat C-shaped ring.</p>
+      <p class="rv" lang="fr">L'ouverture du C permet de glisser un anneau dans un autre. Les petites encoches réparties sur l'anneau bloquent le suivant en place. Comme chaque anneau a plusieurs encoches, deux anneaux peuvent s'assembler selon de nombreux angles.</p>
+      <p class="rv" lang="en">The opening in the C lets one ring slide into another. The small slots spread around the ring lock the next one in place. Because every ring has several slots, two rings can be joined at many different angles.</p>
+      <ul class="dash rv">
+        <li lang="fr"><b>La pièce</b> — anneau en C, encoches régulières et une patte à chaque extrémité de l'ouverture.</li>
+        <li lang="en"><b>The part</b> — a C-shaped ring with evenly spaced slots and a tab at each end of the opening.</li>
+        <li lang="fr"><b>La liaison</b> — à l'horizontale ou à la verticale&nbsp;: les chaînes poussent dans toutes les directions.</li>
+        <li lang="en"><b>The link</b> — horizontal or vertical, so chains can grow in any direction.</li>
+        <li lang="fr"><b>L'ensemble</b> — une grappe à peu près sphérique autour de l'ampoule, tenue par un petit disque sur le câble.</li>
+        <li lang="en"><b>The whole</b> — a roughly spherical cluster around the bulb, held by a small disc on the cable.</li>
+      </ul>
+      <div class="insight rv"><span class="mono" lang="fr">Idée clé</span><span class="mono" lang="en">Key insight</span>
+        <p lang="fr">Beaucoup de façons d'emboîter un anneau dans un autre → beaucoup de configurations et de longueurs d'abat-jour avec le même jeu de pièces.</p>
+        <p lang="en">Many ways to put one ring into another → many configurations and lengths of lampshade from the same set of parts.</p></div>
+    </div>
+    <div class="sketches">
+      <figure class="sketch s1 rv ph"><img src="img/croquis-anneau.jpg" width="1800" height="991" loading="lazy" alt="Croquis de l'anneau en C à encoches, « main and only object »">
+        <figcaption><span class="mono">Fig. 01</span><span lang="fr">Premier croquis de l'anneau.</span><span lang="en">First sketch of the ring.</span></figcaption></figure>
+      <figure class="sketch s2 rv d1 ph"><img src="img/croquis-concept.jpg" width="1585" height="1800" loading="lazy" alt="Croquis de concept : forme autour de l'ampoule, disque de base et liaisons">
+        <figcaption><span class="mono">Fig. 02</span><span lang="fr">Concept&nbsp;: forme, disque de base, liaisons H / V.</span><span lang="en">Concept: shape, base disc, H / V links.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ PLAYGROUND ═════════ -->
+<section class="play" id="play" aria-label="Configurations">
+  <div class="wrap play-in">
+    <div class="play-text">
+      <span class="mono kick">(<span lang="fr">Même pièces, autre forme</span><span lang="en">Same parts, new shape</span>)</span>
+      <h2 class="rv" lang="fr">Remontez-le<br><span class="amber">autrement</span>.</h2>
+      <h2 class="rv" lang="en">Rebuild it<br><span class="amber">differently</span>.</h2>
+      <p class="rv" lang="fr">Les mêmes 24 anneaux, réorganisés. C'est la promesse du produit&nbsp;: changer d'abat-jour sans racheter de pièces.</p>
+      <p class="rv" lang="en">The same 24 rings, rearranged. That is the product's promise: change your lampshade without buying new parts.</p>
+      <div class="shapes mono" role="group" aria-label="Forme">
+        <button type="button" data-shape="sphere" aria-pressed="true"><span lang="fr">Sphère</span><span lang="en">Sphere</span></button>
+        <button type="button" data-shape="column" aria-pressed="false"><span lang="fr">Colonne</span><span lang="en">Column</span></button>
+        <button type="button" data-shape="wave" aria-pressed="false"><span lang="fr">Vague</span><span lang="en">Wave</span></button>
+        <button type="button" data-shape="halo" aria-pressed="false">Halo</button>
+      </div>
+      <p class="note mono" lang="fr">Visualisation schématique</p><p class="note mono" lang="en">Schematic visualisation</p>
+    </div>
+    <div class="stage" id="stage">
+      <div class="bulb" aria-hidden="true"></div>
+      <svg id="cluster" viewBox="-200 -200 400 400" role="img" aria-label="Anneaux réarrangés en différentes formes"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 02 CAD ═════════ -->
+<section class="sec wrap" id="cad" aria-label="Modélisation 3D">
+  <div class="head split">
+    <div>
+      <span class="mono kick">02 — <span lang="fr">Modélisation 3D</span><span lang="en">3D modelling</span></span>
+      <h2 class="rv">Fusion 360</h2>
+    </div>
+    <span class="bignum rv" aria-hidden="true">02</span>
+  </div>
+  <div class="cad">
+    <div class="bp rv" id="bp">
+      <div class="bp-top mono"><span>LightRing.dxf</span><span>mm · 1 : 1</span></div>
+      <svg viewBox="-42 -38 96 76" id="draw" aria-label="Dessin technique de l'anneau, cotes en millimètres">
+        <defs><marker id="ar" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0,0L6,3L0,6Z" fill="currentColor"/></marker></defs>
+        <g class="axes"><line x1="-34" y1="0" x2="34" y2="0"/><line x1="0" y1="-34" x2="0" y2="34"/></g>
+        <path class="stroke" pathLength="1" d="M20.11 13.48L25.06 8.53L17.98 1.46L13.03 6.41L7.07 7.07A10 10 0 1 1 7.07 -7.07L13.03 -6.41L17.98 -1.46L25.06 -8.53L20.11 -13.48L19.45 -19.45A27.5 27.5 0 1 0 19.45 19.45L20.11 13.48Z"/>
+        <path class="stroke slots" pathLength="1" d="M9.04 -10.05L16.11 -17.12L17.12 -16.11L10.05 -9.04ZM-9.04 10.05L-16.11 17.12L-17.12 16.11L-10.05 9.04ZM10.05 9.04L17.12 16.11L16.11 17.12L9.04 10.05ZM-21.08 -5L-21.08 5L-22.5 5L-22.5 -5ZM-5 21.08L5 21.08L5 22.5L-5 22.5ZM5 -21.08L-5 -21.08L-5 -22.5L5 -22.5ZM-9.04 -10.05L-10.05 -9.04L-17.12 -16.11L-16.11 -17.12Z"/>
+        <g class="dims">
+          <line x1="-27.5" y1="32" x2="27.5" y2="32" marker-start="url(#ar)" marker-end="url(#ar)"/>
+          <line x1="-27.5" y1="25" x2="-27.5" y2="33.5"/><line x1="27.5" y1="20" x2="27.5" y2="33.5"/>
+          <text x="0" y="36.6" text-anchor="middle">Ø 55</text>
+          <line x1="-10" y1="0" x2="10" y2="0"/><line x1="-10" y1="-1" x2="-10" y2="1"/><line x1="10" y1="-1" x2="10" y2="1"/>
+          <text x="0" y="-1.8" text-anchor="middle">Ø 20</text>
+          <path d="M-22.5,-5 L-31,-14 L-40,-14"/><text x="-40" y="-15.3">SLOT 1.42 × 10</text>
+          <path d="M23,-8 L33,-17 L50,-17"/><text x="33" y="-18.3">C OPENING</text>
+        </g>
+      </svg>
+    </div>
+    <div class="cad-text">
+      <p class="rv" lang="fr">J'ai modélisé l'anneau dans Fusion 360&nbsp;: une esquisse 2D extrudée à l'épaisseur du matériau. La CAO fixe les dimensions exactes de l'anneau, la largeur de l'ouverture du C et la taille des encoches, pour qu'elles correspondent au matériau et que les anneaux tiennent par simple friction.</p>
+      <p class="rv" lang="en">I modelled the ring in Fusion 360 as a 2D sketch extruded to the material thickness. CAD fixed the exact ring dimensions, the width of the C opening and the slot size, so they match the material and the rings hold together by friction.</p>
+      <p class="rv" lang="fr">Le profil plat part ensuite vers les machines&nbsp;: d'abord la Cricut pour un test rapide, puis la découpeuse laser. Pour la version finale, l'anneau est imbriqué de nombreuses fois sur une plaque entière.</p>
+      <p class="rv" lang="en">The flat profile was then exported to the machines: first the Cricut for a quick test, then the laser cutter. For the final version, the ring was nested many times on a full sheet.</p>
+      <dl class="specs rv">
+        <div><dt lang="fr">Diamètre extérieur</dt><dt lang="en">Outer diameter</dt><dd>55 mm</dd></div>
+        <div><dt lang="fr">Trou central</dt><dt lang="en">Centre hole</dt><dd>Ø 20 mm</dd></div>
+        <div><dt lang="fr">Encoches</dt><dt lang="en">Slots</dt><dd>7 × (1,42 × 10 mm)</dd></div>
+        <div><dt lang="fr">Assemblage</dt><dt lang="en">Joinery</dt><dd lang="fr">Friction, sans colle</dd><dd lang="en">Friction, no glue</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 03 / 04 PROTOTYPES ═════════ -->
+<section class="sec wrap" id="prototypes" aria-label="Prototypes">
+  <div class="head split">
+    <div>
+      <span class="mono kick">03 · 04 — Prototypes</span>
+      <h2 class="rv" lang="fr">Du souple<br>au <span class="out">rigide</span></h2>
+      <h2 class="rv" lang="en">From soft<br>to <span class="out">rigid</span></h2>
+    </div>
+    <span class="bignum rv" aria-hidden="true">03</span>
+  </div>
+  <div class="protos">
+    <article class="proto rv">
+      <figure class="ph"><img src="img/proto-1.jpg" width="1350" height="1800" loading="lazy" alt="Prototype 1 en carton fin découpé à la Cricut, anneaux qui plient">
+        <span class="badge mono">Cricut</span></figure>
+      <div class="p-body">
+        <span class="mono kick">03 — <span lang="fr">Carton fin</span><span lang="en">Thin cardboard</span></span>
+        <h3 lang="fr">Tester le principe</h3><h3 lang="en">Testing the principle</h3>
+        <p lang="fr">Objectif&nbsp;: vérifier vite et pour pas cher que les anneaux s'emboîtent et que les encoches tiennent.</p>
+        <p lang="en">Goal: check quickly and cheaply that the rings interlock and the slots hold.</p>
+        <div class="verdicts">
+          <div class="ok"><span class="mono">+</span><p lang="fr">Le principe fonctionne&nbsp;: les anneaux forment une chaîne.</p><p lang="en">The principle works: the rings form a chain.</p></div>
+          <div class="ko"><span class="mono">−</span><p lang="fr">Trop fin et trop souple&nbsp;: les pattes plient, la chaîne s'affaisse, aucune forme 3D ne tient.</p><p lang="en">Too thin and soft: tabs bend, the chain sags, no 3D shape holds.</p></div>
+        </div>
+      </div>
+    </article>
+    <div class="arrowbox rv d1" aria-hidden="true"><span class="mono" lang="fr">Décision</span><span class="mono" lang="en">Decision</span><b lang="fr">Plus épais,<br>plus rigide</b><b lang="en">Thicker,<br>more rigid</b><i>→</i></div>
+    <article class="proto rv d2">
+      <figure class="ph"><img src="img/proto-2.jpg" width="1350" height="1800" loading="lazy" alt="Prototype 2 découpé au laser dans un carton rigide, assemblage 3D autoporteur">
+        <span class="badge mono amberbg">Laser</span></figure>
+      <div class="p-body">
+        <span class="mono kick">04 — <span lang="fr">Carton rigide</span><span lang="en">Rigid board</span></span>
+        <h3 lang="fr">Passer au rigide</h3><h3 lang="en">Going rigid</h3>
+        <p lang="fr">La découpeuse laser donne des encoches plus nettes et plus précises que la Cricut&nbsp;: c'est l'ajustement encoche / anneau qui décide si la liaison tient.</p>
+        <p lang="en">The laser gives cleaner, more precise slots than the Cricut: the slot-to-ring fit decides whether the joint holds.</p>
+        <div class="verdicts">
+          <div class="ok"><span class="mono">+</span><p lang="fr">Les anneaux restent plats et les liaisons se verrouillent.</p><p lang="en">Rings stay flat and joints lock firmly.</p></div>
+          <div class="ok"><span class="mono">+</span><p lang="fr">Une structure 3D autoporteuse&nbsp;: la pièce est validée.</p><p lang="en">A self-supporting 3D structure: the part is validated.</p></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ═════════ 05 FINAL ═════════ -->
+<section class="final" id="final" aria-label="Résultat final">
+  <div class="wrap">
+    <div class="head split">
+      <div>
+        <span class="mono kick">05 — <span lang="fr">Résultat final</span><span lang="en">Final result</span></span>
+        <h2 class="rv" lang="fr">Que la lumière<br><span class="amber">soit</span>.</h2>
+        <h2 class="rv" lang="en">Let there<br>be <span class="amber">light</span>.</h2>
+      </div>
+      <span class="bignum rv" aria-hidden="true">05</span>
+    </div>
+    <div class="final-text">
+      <p class="rv" lang="fr">Deux plaques entières d'anneaux découpées au laser dans le même carton rigide, puis assemblées autour d'une douille suspendue en une grappe à peu près sphérique.</p>
+      <p class="rv" lang="en">Two full sheets of rings laser-cut in the same rigid board, then linked around a pendant socket into a roughly spherical cluster.</p>
+      <p class="rv d1" lang="fr">Allumée, la lumière passe par les ouvertures, les encoches et les vides entre anneaux&nbsp;: un jeu d'ombre et de lumière, l'ampoule restant en partie cachée. Rien n'est collé.</p>
+      <p class="rv d1" lang="en">When lit, light passes through the openings, the slots and the gaps between rings: a play of light and shadow, with the bulb partly hidden. Nothing is glued.</p>
+    </div>
+    <div class="lights">
+      <figure class="lit ph rv"><img src="img/final-1.jpg" width="1350" height="1800" loading="lazy" alt="Abat-jour final assemblé à partir de deux plaques d'anneaux">
+        <figcaption><span class="mono">Fig. 05</span><span lang="fr">Assemblé à partir de deux plaques.</span><span lang="en">Assembled from two full sheets.</span></figcaption></figure>
+      <figure class="lit ph rv d1"><img src="img/hero.jpg" width="1350" height="1800" loading="lazy" alt="Abat-jour final allumé">
+        <figcaption><span class="mono">Fig. 06</span><span lang="fr">Allumé&nbsp;: la lumière traverse les anneaux.</span><span lang="en">Lit: light passes through the rings.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 06 EVALUATION ═════════ -->
+<section class="sec wrap" id="bilan" aria-label="Bilan">
+  <div class="head split">
+    <div>
+      <span class="mono kick">06 — <span lang="fr">Bilan</span><span lang="en">Evaluation</span></span>
+      <h2 class="rv" lang="fr">Avec<br><span class="out">du recul</span></h2>
+      <h2 class="rv" lang="en">Looking<br><span class="out">back</span></h2>
+    </div>
+    <span class="bignum rv" aria-hidden="true">06</span>
+  </div>
+  <p class="big rv" lang="fr">Les trois objectifs sont atteints&nbsp;: une seule pièce, un rendu original qui vient de l'assemblage lui-même, et un abat-jour <em>entièrement modulaire</em>.</p>
+  <p class="big rv" lang="en">All three goals were met: a single part, an original look that comes from the assembly itself, and a <em>fully modular</em> lampshade.</p>
+
+  <div class="compare rv">
+    <div><span class="mono">Prototype 1</span><h4>Cricut</h4><em lang="fr">Carton fin</em><em lang="en">Thin cardboard</em><p lang="fr">Principe validé — trop souple, les pattes plient.</p><p lang="en">Principle validated — too soft, tabs bend.</p></div>
+    <div><span class="mono">Prototype 2</span><h4 lang="fr">Laser</h4><h4 lang="en">Laser cutter</h4><em lang="fr">Carton épais et rigide</em><em lang="en">Thicker, rigid board</em><p lang="fr">Liaisons fermes — tient une forme 3D.</p><p lang="en">Firm joints — holds a 3D shape.</p></div>
+    <div class="dk"><span class="mono">Final</span><h4 lang="fr">Laser</h4><h4 lang="en">Laser cutter</h4><em lang="fr">Même carton, deux plaques</em><em lang="en">Same board, two full sheets</em><p lang="fr">Abat-jour complet et modulaire.</p><p lang="en">Complete, modular lampshade.</p></div>
+  </div>
+
+  <div class="improve">
+    <div class="rv">
+      <h3 lang="fr">Pistes d'amélioration</h3><h3 lang="en">Possible improvements</h3>
+      <ol class="num-list">
+        <li lang="fr">Ajuster la largeur des encoches à l'épaisseur exacte du carton pour un serrage encore plus ferme.</li>
+        <li lang="en">Fine-tune the slot width to the exact board thickness for an even firmer fit.</li>
+        <li lang="fr">Dessiner un anneau supérieur dédié qui se clipse sur la douille pour centrer la grappe sur l'ampoule.</li>
+        <li lang="en">Design a dedicated top ring that clips onto the socket to centre the cluster on the bulb.</li>
+        <li lang="fr">Utiliser une ampoule LED&nbsp;: le carton est inflammable.</li>
+        <li lang="en">Use an LED bulb — cardboard is flammable.</li>
+        <li lang="fr">Proposer des kits avec plus ou moins d'anneaux, de couleurs ou de matériaux.</li>
+        <li lang="en">Offer kits with different numbers of rings, colours or materials.</li>
+      </ol>
+    </div>
+    <div class="rv d1">
+      <h3 lang="fr">La leçon</h3><h3 lang="en">Key lesson</h3>
+      <p class="lede2" lang="fr">Le prototypage rapide et bon marché a payé&nbsp;: le test Cricut a validé l'idée en quelques minutes, et son échec a pointé directement le changement de matériau qui a fait marcher la version finale.</p>
+      <p class="lede2" lang="en">Fast, cheap prototyping paid off: the Cricut test validated the idea in minutes, and its failure pointed straight to the change of material that made the final version work.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═════════ END ═════════ -->
+<footer class="end" id="end">
+  <div class="end-rings" aria-hidden="true"><svg><use href="#ring"/></svg><svg><use href="#ring"/></svg><svg><use href="#ring"/></svg></div>
+  <div class="wrap">
+    <h2 lang="fr">Un anneau.<br><span class="amber">Des formes infinies.</span></h2>
+    <h2 lang="en">One ring.<br><span class="amber">Endless shapes.</span></h2>
+    <div class="links">
+      <a class="btn fill" href="Modular-Lampshade-Report.pdf" target="_blank" rel="noopener"><span lang="fr">Rapport complet (PDF, EN)</span><span lang="en">Full report (PDF)</span> <span aria-hidden="true">↓</span></a>
+      <a class="btn" href="../#index"><span aria-hidden="true">←</span> <span lang="fr">Retour au portfolio</span><span lang="en">Back to portfolio</span></a>
+    </div>
+    <div class="foot mono">
+      <span>© 2026 Pierre Bénétreau</span>
+      <span lang="fr">ProdDesign · ESILV</span><span lang="en">ProdDesign · ESILV</span>
+      <a href="#top">↑ <span lang="fr">Haut de page</span><span lang="en">Back to top</span></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Fermer">×</button><div><img alt=""><p></p></div></div>
+
+<script src="main.js" defer></script>
+</body>
+</html>
