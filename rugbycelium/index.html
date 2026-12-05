@@ -13,16 +13,17 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316170f'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f1ece1'%3EPB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Big+Shoulders+Display:wght@800;900&display=swap">
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="stylesheet" href="../assets/css/project.css">
+<link rel="stylesheet" href="theme.css">
 <script>
 (function(){var l;try{l=localStorage.getItem('pb-lang')}catch(e){}
 if(!l){l=(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en'}
 document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l;})();
 </script>
 </head>
-<body>
+<body class="t-page theme-pitch" data-theme="pitch">
 
 <header class="bar" id="bar">
   <div class="wrap">
@@ -43,19 +44,23 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
 </header>
 
 <main id="top">
-<section class="p-hero" aria-label="Introduction">
+<div class="curtain" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5"><ellipse cx="50" cy="50" rx="42" ry="26" transform="rotate(-35 50 50)"><animate attributeName="stroke-dasharray" from="0 260" to="260 0" dur="1s" fill="freeze"/></ellipse><path d="M38 58 L62 42 M42 50l6 6M47 46l6 6M52 42l6 6" /></svg></div>
+<section class="t-hero t-dark-zone" aria-label="Introduction">
+  <div class="t-bg"><img src="../assets/img/rc-plaque-2.jpg" width="1800" height="1768" alt="Plaque de bio-composite mycélium vue de dessus" fetchpriority="high"></div>
+  <canvas class="t-fx" id="fx" aria-hidden="true"></canvas>
+  
+  <div class="wrap t-in">
+    <div class="t-kick mono"><span lang="fr">Projet de conception — ESILV 4<sup>e</sup> année</span><span lang="en">Design project — ESILV 4th year</span><span>2026–27</span></div>
+    <h1 class="t-title"><span class="l"><span>Rugby</span></span><span class="l"><span><em>celium</em></span></span></h1>
+    <div class="t-foot">
+      <p class="t-lede"><span lang="fr">Une sous-couche de terrain de rugby qui se cultive au lieu de s’extraire.</span><span lang="en">A rugby-pitch shock pad that is grown, not extracted.</span><br><span lang="fr">Mycélium, déchets agricoles et géométrie de métamatériau à la place du caoutchouc de pneu.</span><span lang="en">Mycelium, farm waste and metamaterial geometry instead of tyre rubber.</span></p>
+      <a class="t-scroll mono" href="#quoi"><span lang="fr">Découvrir</span><span lang="en">Explore</span><i></i></a>
+    </div>
+  </div>
+</section>
+<div class="t-ticker" aria-hidden="true"><div><span>Cultiver, pas extraire</span><span>Mycélium</span><span>Déchets agricoles</span><span>Métamatériau auxétique</span><span>0 granulé de pneu</span><span>Fusion 360 × Python</span><span>Instron 5900R</span><span>Cultiver, pas extraire</span><span>Mycélium</span><span>Déchets agricoles</span><span>Métamatériau auxétique</span><span>0 granulé de pneu</span><span>Fusion 360 × Python</span><span>Instron 5900R</span></div></div>
+<section class="t-meta" aria-label="Fiche projet">
   <div class="wrap">
-    <div>
-      <div class="count mono mute"><b aria-hidden="true">01</b><span>/ 04</span></div>
-      <div class="kicker mono mute"><span lang="fr">Projet de conception — ESILV 4<sup>e</sup> année</span><span lang="en">Design project — ESILV 4th year</span><span>2026–27</span></div>
-      <h1><span class="l"><span>Rugby<em>celium</em></span></span></h1>
-      <div class="sub"><p lang="fr">Une sous-couche de terrain de rugby qui se cultive au lieu de s’extraire.</p><p lang="en">A rugby-pitch shock pad that is grown, not extracted.</p><p lang="fr">Mycélium, déchets agricoles et géométrie de métamatériau à la place du caoutchouc de pneu.</p><p lang="en">Mycelium, farm waste and metamaterial geometry instead of tyre rubber.</p></div>
-      <ul class="tags mono"><li lang="fr">Bio-composites</li><li lang="en">Bio-composites</li><li lang="fr">Métamatériaux</li><li lang="en">Metamaterials</li><li>R&amp;D</li><li lang="fr">Sport durable</li><li lang="en">Sustainable sport</li></ul>
-    </div>
-    <div>
-      <figure class="ph" style="--ar:1/1"><img src="../assets/img/rc-plaque-2.jpg" width="1800" height="1768" alt="Plaque de bio-composite mycélium vue de dessus" fetchpriority="high"></figure>
-      <div class="cap hero-cap"><span class="mono">Fig. 0</span><span lang="fr">Panneau mycélium pressé, vue de dessus.</span><span lang="en">Pressed mycelium panel, top view.</span></div>
-    </div>
     <dl class="meta">
 <div><dt class="mono mute"><span lang="fr">Cadre</span><span lang="en">Context</span></dt><dd lang="fr">Projet de conception ESILV, majeure Creative Technology</dd><dd lang="en">ESILV design project, Creative Technology major</dd></div>
 <div><dt class="mono mute"><span lang="fr">Rôle</span><span lang="en">Role</span></dt><dd lang="fr">Matériau, conception de la dalle, protocole d’essais</dd><dd lang="en">Material, tile design, test protocol</dd></div>
@@ -93,7 +98,7 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
     </div>
   </div>
 </section>
-<section class="ps" id="question" aria-label="Question de recherche">
+<section class="ps band t-dark-zone" id="question" aria-label="Question de recherche">
   <div class="wrap">
     <div class="sec-head"><p class="mono mute">(<span lang="fr">Question de recherche</span><span lang="en">Research question</span>)</p><h2 lang="fr">Ce que l’on <em>cherche à prouver</em>.</h2><h2 lang="en">What we are <em>trying to prove</em>.</h2></div>
 
@@ -139,7 +144,7 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
     </div>
   </div>
 </section>
-<section class="ps" id="protocole" aria-label="Protocole">
+<section class="ps band t-dark-zone" id="protocole" aria-label="Protocole">
   <div class="wrap">
     <div class="sec-head"><p class="mono mute">(<span lang="fr">Protocole</span><span lang="en">Protocol</span>)</p><h2 lang="fr">Trois éprouvettes, <em>quatre essais</em>.</h2><h2 lang="en">Three specimens, <em>four tests</em>.</h2></div>
 

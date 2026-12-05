@@ -1,0 +1,26 @@
+/* ClearBeat — "Moniteur": patient-monitor black, trace green, alarm amber. */
+.theme-monitor{--t-bg:#0a0e0c;--t-ink:#e7ece7;--t-dark:#050807;--t-on-dark:#e7ece7;--t-accent:#46e68c;--t-accent-2:#46e68c;
+  --t-display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;--t-title-track:-.045em;--t-img-filter:brightness(.32) saturate(.6) hue-rotate(-10deg)}
+.theme-monitor .t-title{font-weight:500}
+.theme-monitor .sec-head h2,.theme-monitor .pn b,.theme-monitor .p-foot h2{font-weight:500}
+.theme-monitor .t-title em{font-style:normal;color:#46e68c;text-shadow:0 0 28px rgba(70,230,140,.45)}
+.theme-monitor .t-ticker{background:#46e68c}
+.theme-monitor .t-ticker span{font-weight:600}
+.theme-monitor .t-ticker span::after{width:9px;height:9px;border-radius:0;transform:rotate(45deg)}
+.theme-monitor .hud{font:500 12px/1.3 var(--mono);letter-spacing:.06em}
+.theme-monitor .hud b{display:block;font:500 clamp(38px,4vw,58px)/1 var(--t-display);letter-spacing:-.03em;color:#46e68c}
+.theme-monitor .hud .spo{color:#6ad3ff}.theme-monitor .hud .spo b{color:#6ad3ff}
+.theme-monitor .hud .emi{color:#ffb547}
+.theme-monitor .hud .emi i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffb547;margin-right:6px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+/* monitor panels: corner brackets on key blocks */
+.theme-monitor .scope,.theme-monitor .unet-box,.theme-monitor .chainx{position:relative;border-color:rgba(70,230,140,.22)}
+.theme-monitor .scope::before,.theme-monitor .unet-box::before{content:"";position:absolute;inset:-6px;pointer-events:none;
+  background:linear-gradient(#46e68c,#46e68c) 0 0/18px 1px,linear-gradient(#46e68c,#46e68c) 0 0/1px 18px,
+  linear-gradient(#46e68c,#46e68c) 100% 0/18px 1px,linear-gradient(#46e68c,#46e68c) 100% 0/1px 18px,
+  linear-gradient(#46e68c,#46e68c) 0 100%/18px 1px,linear-gradient(#46e68c,#46e68c) 0 100%/1px 18px,
+  linear-gradient(#46e68c,#46e68c) 100% 100%/18px 1px,linear-gradient(#46e68c,#46e68c) 100% 100%/1px 18px;background-repeat:no-repeat}
+.theme-monitor .ps{border-top:1px solid rgba(70,230,140,.14)}
+.theme-monitor .ps.band{background:#050807;background-image:linear-gradient(rgba(70,230,140,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(70,230,140,.05) 1px,transparent 1px);background-size:32px 32px}
+.theme-monitor .sec-head p.mono::before{content:"● ";color:#46e68c}
+.theme-monitor .ps .sec-head::before{font-weight:500}

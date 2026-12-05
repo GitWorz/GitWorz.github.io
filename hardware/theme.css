@@ -1,0 +1,23 @@
+/* Cartes & systèmes — "Circuit imprimé": solder-mask green, copper, silkscreen. */
+.theme-pcb{--t-bg:#edefe6;--t-ink:#0d1f17;--t-dark:#0c3626;--t-on-dark:#eef3ea;--t-accent:#1d6b4a;--t-accent-2:#d48a3a;
+  --t-display:"Chakra Petch","Arial Narrow",sans-serif;--t-title-case:uppercase;--t-title-track:-.01em;--t-img-filter:brightness(.5) saturate(.9)}
+.theme-pcb .t-title,.theme-pcb .sec-head h2,.theme-pcb .pn b,.theme-pcb .p-foot h2{font-weight:600}
+.theme-pcb .t-title em{color:var(--t-accent-2)}
+.theme-pcb .t-ticker span{font-weight:600}
+.theme-pcb .t-ticker span::after{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--t-accent-2);background:var(--t-dark)}
+/* silkscreen reference designators on section labels */
+.theme-pcb .sec-head p.mono::before{content:"U" counter(ts) " · ";color:var(--t-accent)}
+.theme-pcb .ps.band .sec-head p.mono::before{color:var(--t-accent-2)}
+.theme-pcb .ps.band{background-color:#0c3626;background-image:
+  radial-gradient(circle at 12px 12px,rgba(212,138,58,.35) 3px,transparent 3.5px),
+  linear-gradient(90deg,transparent 0 11px,rgba(212,138,58,.10) 11px 13px,transparent 13px);background-size:96px 96px,96px 96px}
+.theme-pcb .ps.band .process{border-color:var(--t-accent-2)}
+.theme-pcb .ps.band .process li+li{border-color:rgba(238,243,234,.16)}
+.theme-pcb .ps.band .process li::before{color:var(--t-accent-2)}
+.theme-pcb .ps.band .process h4{font:600 28px/1.05 var(--t-display);text-transform:uppercase}
+.theme-pcb .ps.band .process p{color:rgba(238,243,234,.75)}
+.theme-pcb .board{transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.theme-pcb .board:hover{transform:translateY(-6px);box-shadow:0 24px 40px -26px rgba(13,31,23,.6)}
+.theme-pcb .info>div{border-top:2px solid var(--t-accent-2)}
+.theme-pcb .synth-text h3{font:600 clamp(32px,3.8vw,54px)/1 var(--t-display);text-transform:uppercase}
+.theme-pcb .ps .sec-head::before{font-weight:600}

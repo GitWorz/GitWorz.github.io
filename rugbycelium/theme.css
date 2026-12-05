@@ -1,0 +1,26 @@
+/* Rugbycelium — "Pelouse & hyphes": mown turf, chalk lines, mycelium cream. */
+.theme-pitch{--t-bg:#efe9dc;--t-ink:#14241a;--t-dark:#10301e;--t-on-dark:#f4f1e8;--t-accent:#2e6b3f;--t-accent-2:#cde36a;
+  --t-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--t-title-case:uppercase;--t-title-track:-.01em;--t-img-filter:brightness(.55) saturate(.8) sepia(.15)}
+.theme-pitch .sec-head h2{font-weight:800}
+.theme-pitch .t-title,.theme-pitch .t-ticker span{font-weight:900}
+.theme-pitch .t-title em{color:var(--t-accent-2)}
+/* mowing stripes + chalk touch-line on dark bands */
+.theme-pitch .ps.band{background:repeating-linear-gradient(90deg,#10301e 0 120px,#143a25 120px 240px);box-shadow:inset 0 3px 0 #f4f1e8,inset 0 -3px 0 #f4f1e8}
+.theme-pitch .ps.band::after{content:"22";position:absolute;right:var(--pad);bottom:18px;font:800 64px/1 var(--t-display);color:rgba(244,241,232,.12)}
+.theme-pitch .ps.band .rq{border-left-color:var(--t-accent-2)}
+.theme-pitch .ps.band .rq em,.theme-pitch .ps.band .sec-head h2 em{color:var(--t-accent-2)}
+.theme-pitch .ps.band .constraints{border-color:#f4f1e8}
+.theme-pitch .ps.band .constraints li{border-color:rgba(244,241,232,.2)}
+.theme-pitch .ps.band .constraints b{font:800 26px/1.05 var(--t-display);text-transform:uppercase}
+.theme-pitch .ps.band .spec-table th,.theme-pitch .ps.band .spec-table td{border-color:rgba(244,241,232,.2)}
+.theme-pitch .ps.band .spec-table thead th{border-color:#f4f1e8}
+.theme-pitch .ps.band .spec-table td p{color:rgba(244,241,232,.75)}
+.theme-pitch .ps.band .spec-table td:first-child{font:800 46px/1 var(--t-display);color:var(--t-accent-2)}
+.theme-pitch .test{border-color:rgba(244,241,232,.5);background:rgba(16,48,30,.55);backdrop-filter:blur(2px);transition:transform .5s var(--ease),border-color .3s}
+.theme-pitch .test:hover{transform:translateY(-6px);border-color:var(--t-accent-2)}
+.theme-pitch .test h4{font:800 30px/1 var(--t-display);text-transform:uppercase}
+.theme-pitch .test p{color:rgba(244,241,232,.75)}
+.theme-pitch .info>div,.theme-pitch .p-hero .meta{border-color:var(--t-ink)}
+.theme-pitch .t-ticker span::after{width:22px;height:13px;border-radius:50%}
+.theme-pitch .curtain svg{color:#cde36a}
+.theme-pitch .ps .sec-head::before{font-weight:900}

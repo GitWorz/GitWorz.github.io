@@ -13,16 +13,17 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316170f'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f1ece1'%3EPB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Chakra+Petch:wght@500;600&display=swap">
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="stylesheet" href="../assets/css/project.css">
+<link rel="stylesheet" href="theme.css">
 <script>
 (function(){var l;try{l=localStorage.getItem('pb-lang')}catch(e){}
 if(!l){l=(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en'}
 document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l;})();
 </script>
 </head>
-<body>
+<body class="t-page theme-pcb" data-theme="pcb">
 
 <header class="bar" id="bar">
   <div class="wrap">
@@ -43,19 +44,23 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
 </header>
 
 <main id="top">
-<section class="p-hero" aria-label="Introduction">
+<div class="curtain" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="28" y="28" width="44" height="44" rx="3"><animate attributeName="stroke-dasharray" from="0 180" to="180 0" dur=".9s" fill="freeze"/></rect><path d="M38 28V14M50 28V14M62 28V14M38 72v14M50 72v14M62 72v14M28 38H14M28 50H14M28 62H14M72 38h14M72 50h14M72 62h14"/><circle cx="38" cy="38" r="3" fill="currentColor"/></svg></div>
+<section class="t-hero t-dark-zone" aria-label="Introduction">
+  <div class="t-bg"><img src="../assets/img/son-soudures.jpg" width="1800" height="1350" alt="Dessous de la carte à pastilles soudée du synthétiseur" fetchpriority="high"></div>
+  <canvas class="t-fx" id="fx" aria-hidden="true"></canvas>
+  
+  <div class="wrap t-in">
+    <div class="t-kick mono"><span lang="fr">Cours ESILV &amp; projets personnels</span><span lang="en">ESILV courses &amp; personal projects</span><span>2025–26</span></div>
+    <h1 class="t-title"><span class="l"><span lang="fr">Cartes &amp;</span><span lang="en">Boards &amp;</span></span><span class="l"><span lang="fr"><em>systèmes</em></span><span lang="en"><em>systems</em></span></span></h1>
+    <div class="t-foot">
+      <p class="t-lede"><span lang="fr">Comprendre un circuit, c’est l’amener du breadboard à la carte.</span><span lang="en">Understanding a circuit means taking it from breadboard to board.</span><br><span lang="fr">Un synthétiseur à bruit logique, puis trois cartes qui ont suivi.</span><span lang="en">A logic-noise synthesiser, then three boards that followed.</span></p>
+      <a class="t-scroll mono" href="#synthe"><span lang="fr">Découvrir</span><span lang="en">Explore</span><i></i></a>
+    </div>
+  </div>
+</section>
+<div class="t-ticker" aria-hidden="true"><div><span>74HC14</span><span>74HC595</span><span>KiCad</span><span>Double face FR-4</span><span>ESP32-S3</span><span>ESP-NOW</span><span>CD4033B</span><span>Breadboard → PCB</span><span>74HC14</span><span>74HC595</span><span>KiCad</span><span>Double face FR-4</span><span>ESP32-S3</span><span>ESP-NOW</span><span>CD4033B</span><span>Breadboard → PCB</span></div></div>
+<section class="t-meta" aria-label="Fiche projet">
   <div class="wrap">
-    <div>
-      <div class="count mono mute"><b aria-hidden="true">03</b><span>/ 04</span></div>
-      <div class="kicker mono mute"><span lang="fr">Cours ESILV &amp; projets personnels</span><span lang="en">ESILV courses &amp; personal projects</span><span>2025–26</span></div>
-      <h1><span class="l" lang="fr"><span>Cartes &amp; <em>systèmes</em></span></span><span class="l" lang="en"><span>Boards &amp; <em>systems</em></span></span></h1>
-      <div class="sub"><p lang="fr">Comprendre un circuit, c’est l’amener du breadboard à la carte.</p><p lang="en">Understanding a circuit means taking it from breadboard to board.</p><p lang="fr">Un synthétiseur à bruit logique, puis trois cartes qui ont suivi.</p><p lang="en">A logic-noise synthesiser, then three boards that followed.</p></div>
-      <ul class="tags mono"><li>KiCad</li><li>ESP32-S3</li><li lang="fr">Analogique</li><li lang="en">Analog</li><li lang="fr">Prototypage</li><li lang="en">Prototyping</li></ul>
-    </div>
-    <div>
-      <figure class="ph" style="--ar:4/3"><img src="../assets/img/son-soudures.jpg" width="1800" height="1350" alt="Dessous de la carte à pastilles soudée du synthétiseur" fetchpriority="high"></figure>
-      <div class="cap hero-cap"><span class="mono">Fig. 0</span><span lang="fr">Le synthétiseur V1, côté soudures.</span><span lang="en">The V1 synth, solder side.</span></div>
-    </div>
     <dl class="meta">
 <div><dt class="mono mute"><span lang="fr">Cadre</span><span lang="en">Context</span></dt><dd lang="fr">Cours Circuits (ESILV) &amp; projets personnels</dd><dd lang="en">Circuits course (ESILV) &amp; personal projects</dd></div>
 <div><dt class="mono mute"><span lang="fr">Outils</span><span lang="en">Tools</span></dt><dd lang="fr">KiCad, Tinkercad, fer à souder</dd><dd lang="en">KiCad, Tinkercad, soldering iron</dd></div>
@@ -120,7 +125,7 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
     </div>
   </div>
 </section>
-<section class="ps" id="pcb" aria-label="Version 2">
+<section class="ps band t-dark-zone" id="pcb" aria-label="Version 2">
   <div class="wrap">
     <div class="sec-head"><p class="mono mute">(<span lang="fr">Version 2</span><span lang="en">Version 2</span>)</p><h2 lang="fr">Le même circuit, <em>en PCB</em>.</h2><h2 lang="en">The same circuit, <em>as a PCB</em>.</h2></div>
 
