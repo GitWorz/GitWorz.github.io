@@ -1,465 +1,374 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr" data-l="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pierre Bénétreau — Matière × Signal</title>
-<meta name="description" content="Pierre Bénétreau, élève-ingénieur Creative Technology (ESILV). Bio-composites en mycélium, ECG sans fil débruité par IA, PCB et systèmes embarqués. Recherche un stage R&D dès avril 2027.">
+<meta name="description" content="Pierre Bénétreau, élève-ingénieur Creative Technology (ESILV). Bio-composites en mycélium, ECG sans fil débruité par IA, PCB et systèmes embarqués, design produit. Recherche un stage R&D dès avril 2027.">
+<link rel="canonical" href="https://gitworz.github.io/">
 <meta property="og:title" content="Pierre Bénétreau — Matière × Signal">
 <meta property="og:description" content="Élève-ingénieur Creative Technology : du mycélium au microcontrôleur.">
 <meta property="og:image" content="https://gitworz.github.io/assets/img/og.jpg">
+<meta property="og:url" content="https://gitworz.github.io/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#f1ece1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316170f'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f1ece1'%3EPB%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0d0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0d0e'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23ecebe6' stroke-width='3'/%3E%3Ctext x='50%25' y='60%25' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='24' fill='%23ecebe6'%3EPB%3C/text%3E%3Crect x='44' y='44' width='8' height='8' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/home.css">
 <script>
-(function(){var l;try{l=localStorage.getItem('pb-lang')}catch(e){}
-if(!l){l=(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en'}
-document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l;})();
+/* legacy anchors → project pages */
+(function(m){var t=m[location.hash];if(t)location.replace(t);})({"#rugbycelium":"rugbycelium/","#ecg":"ecg/","#hardware":"hardware/"});
+</script>
+<script src="assets/js/boot.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Pierre Bénétreau","url":"https://gitworz.github.io/","jobTitle":"Élève-ingénieur Creative Technology","affiliation":{"@type":"CollegeOrUniversity","name":"ESILV"},"email":"mailto:benetreau7@gmail.com","sameAs":["https://www.linkedin.com/in/pierre-b%C3%A9n%C3%A9treau-a282a0333","https://github.com/GitWorz"]}
 </script>
 </head>
 <body>
+<a class="skip mono" href="#main"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
 
-<a class="mono" href="#index" style="position:absolute;left:-999px" onfocus="this.style.left='12px';this.style.top='12px';this.style.zIndex=99" onblur="this.style.left='-999px'"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
-
-<!-- ═════════ BAR ═════════ -->
-<header class="bar" id="bar">
-  <div class="wrap">
-    <a class="mark" href="#top" aria-label="Pierre Bénétreau">PB<i>✳</i></a>
-    <div class="status mono"><span class="dot" aria-hidden="true"></span><span class="txt"><span lang="fr">Stage R&amp;D · avril 2027</span><span lang="en">R&amp;D internship · April 2027</span></span></div>
-    <nav class="nav mono" aria-label="Navigation">
-      <a href="#index"><span lang="fr">Travaux</span><span lang="en">Work</span></a>
-      <a href="#parcours"><span lang="fr">Parcours</span><span lang="en">Path</span></a>
-      <a href="#contact">Contact</a>
+<!-- ═══════════ HEADER ═══════════ -->
+<header class="hdr" id="hdr">
+  <div class="progress" data-progress aria-hidden="true"></div>
+  <div class="wrap"><div class="grid">
+    <a class="hdr-id" href="./" aria-label="Pierre Bénétreau — accueil">
+      <span class="mark">PB</span><span class="hdr-name mono">Pierre Bénétreau</span>
+    </a>
+    <nav class="hdr-nav mono" aria-label="Navigation principale">
+      <a href="#travaux" data-spy><i>02</i><span lang="fr">Travaux</span><span lang="en">Work</span></a>
+      <a href="#profil" data-spy><i>03</i><span lang="fr">Profil</span><span lang="en">Profile</span></a>
+      <a href="#contact" data-spy><i>05</i>Contact</a>
     </nav>
-    <div class="lang mono" role="group" aria-label="Langue / Language">
-      <button type="button" data-set="fr" aria-pressed="true"><span>FR</span></button>
-      <button type="button" data-set="en" aria-pressed="false"><span>EN</span></button>
+    <div class="hdr-meta mono">
+      <span class="clock-wrap mute">Paris <span class="clock" data-clock>--:--:--</span></span>
+      <span class="pct mute" data-pct aria-hidden="true">000%</span>
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button type="button" data-set="fr" aria-pressed="true">FR</button>
+        <button type="button" data-set="en" aria-pressed="false">EN</button>
+      </div>
     </div>
-  </div>
+  </div></div>
 </header>
 
-<main id="top">
+<main id="main">
 
-<!-- ═════════ HERO ═════════ -->
-<section class="hero" aria-label="Introduction">
-  <canvas id="myco" aria-hidden="true"></canvas>
-  <div class="wrap hero-grid">
-    <div>
-      <div class="kicker mono mute">
-        <span>Portfolio — 2026</span>
-        <span lang="fr">Ingénierie Creative Technology</span><span lang="en">Creative Technology Engineering</span>
-        <span>ESILV · Paris</span>
+<!-- ═══════════ 00 · HERO ═══════════ -->
+<section class="hero" aria-labelledby="hero-title">
+  <canvas class="hero-mesh" data-mesh aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <div class="grid hero-top">
+      <dl class="hero-cell mono">
+        <dt class="mute">Fig. 00</dt>
+        <dd>Portfolio — 2026</dd>
+        <dd class="mute">ESILV · Paris, FR</dd>
+      </dl>
+      <dl class="hero-cell mono">
+        <dt class="mute">Discipline</dt>
+        <dd lang="fr">Ingénierie Creative Technology</dd><dd lang="en">Creative Technology engineering</dd>
+        <dd class="mute" lang="fr">Matériaux · Électronique · IA</dd><dd class="mute" lang="en">Materials · Electronics · AI</dd>
+      </dl>
+      <dl class="hero-cell mono">
+        <dt class="mute" lang="fr">Disponibilité</dt><dt class="mute" lang="en">Availability</dt>
+        <dd><span class="live" aria-hidden="true"></span><span lang="fr">Stage R&amp;D · 4–5 mois</span><span lang="en">R&amp;D internship · 4–5 months</span></dd>
+        <dd class="mute" lang="fr">Dès avril 2027</dd><dd class="mute" lang="en">From April 2027</dd>
+      </dl>
+      <figure class="hero-portrait crop" data-reveal="media">
+        <div class="media">
+          <img class="bw" src="assets/img/portrait.jpg" width="933" height="1400" alt="" aria-hidden="true" fetchpriority="high">
+          <img class="clr" src="assets/img/portrait.jpg" width="933" height="1400" alt="Portrait de Pierre Bénétreau">
+        </div>
+        <figcaption class="mono"><span>P. B.</span><span class="mute" lang="fr">Fig. 00.1</span><span class="mute" lang="en">Fig. 00.1</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="grid hero-mid">
+      <div class="hero-lede">
+        <p class="lead" lang="fr" data-reveal>Élève-ingénieur en Creative Technology. Je conçois là où la <em>matière vivante</em> rencontre le <em>signal électronique</em>&nbsp;: du mycélium au microcontrôleur.</p>
+        <p class="lead" lang="en" data-reveal>Creative Technology engineering student. I build where <em>living matter</em> meets <em>electronic signal</em>: from mycelium to microcontroller.</p>
+        <div class="btns" data-reveal>
+          <a class="btn is-acc" href="#travaux" data-magnetic><span class="mag-in"><span lang="fr">Voir les travaux</span><span lang="en">See the work</span><span class="arr dn" aria-hidden="true">↓</span></span></a>
+          <a class="btn" href="assets/doc/CV-Pierre-Benetreau.pdf" target="_blank" rel="noopener" data-magnetic><span class="mag-in"><span lang="fr">CV — PDF</span><span lang="en">Résumé — PDF (FR)</span><span class="arr up" aria-hidden="true">↗</span></span></a>
+        </div>
       </div>
-      <h1 class="name"><span class="l"><span>Pierre</span></span><span class="l"><span><em>Bénétreau</em></span></span></h1>
-      <p class="lede" lang="fr">Je conçois là où la <b>matière vivante</b> rencontre le <b>signal électronique</b>&nbsp;: du mycélium au microcontrôleur.</p>
-      <p class="lede" lang="en">I build where <b>living matter</b> meets <b>electronic signal</b>: from mycelium to microcontroller.</p>
-      <div class="cta">
-        <a class="btn fill" href="#index"><span lang="fr">Voir les travaux</span><span lang="en">See the work</span>
-          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 1v12M1 7l6 6 6-6"/></svg></a>
-        <a class="btn" href="assets/doc/CV-Pierre-Benetreau.pdf" target="_blank" rel="noopener"><span lang="fr">CV (PDF)</span><span lang="en">Résumé (PDF, FR)</span>
-          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 11 11 3M5 3h6v6"/></svg></a>
+      <div class="readout mono" aria-hidden="true" data-reveal>
+        <div class="readout-head"><span lang="fr">Essai de charge</span><span lang="en">Load test</span><span class="acc">●&nbsp;LIVE</span></div>
+        <div><span class="mute">X / Y</span><span data-ro="xy">0.500 / 0.500</span></div>
+        <div><span class="mute" lang="fr">Charge F</span><span class="mute" lang="en">Load F</span><span data-ro="f">0.00 kN</span></div>
+        <div><span class="mute" lang="fr">Flèche δ</span><span class="mute" lang="en">Deflection δ</span><span data-ro="d">0.00 mm</span></div>
+        <div><span class="mute" lang="fr">Impacts</span><span class="mute" lang="en">Impacts</span><span data-ro="n">000</span></div>
+        <p class="readout-hint mute"><span lang="fr">Survolez pour charger · cliquez pour un impact</span><span lang="en">Hover to load · click for an impact</span></p>
       </div>
     </div>
-    <figure class="portrait">
-      <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
-        <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
-        <circle cx="60" cy="60" r="58" fill="#16170f"/>
-        <text lang="fr" font-family="Geist Mono,monospace" font-size="9.6" letter-spacing="2.4" fill="#f1ece1"><textPath href="#circ">STAGE R&amp;D · 4–5 MOIS · AVRIL 2027 · </textPath></text>
-        <text lang="en" font-family="Geist Mono,monospace" font-size="9.4" letter-spacing="2.2" fill="#f1ece1"><textPath href="#circ">R&amp;D INTERNSHIP · APRIL 2027 · 4–5 MO · </textPath></text>
-        <text x="60" y="70" text-anchor="middle" font-family="Instrument Serif,serif" font-size="30" fill="#b0823a">✳</text>
-      </svg>
-      <div class="frame"><img src="assets/img/portrait.jpg" width="933" height="1400" alt="Portrait de Pierre Bénétreau" fetchpriority="high"></div>
-      <figcaption class="mono mute"><span>Fig. 00</span><span lang="fr">L'auteur</span><span lang="en">The author</span></figcaption>
-    </figure>
-  </div>
-  <div class="pulse" aria-hidden="true">
-    <canvas id="pulse"></canvas>
-    <span class="lab mono mute">ECG · AD8232 → ESP32-S3</span>
-    <div class="read mono mute"><span class="heart">♥</span><b id="bpm">70</b> bpm</div>
+
+    <h1 class="hero-name" id="hero-title" data-fit data-reveal="lines">
+      <span class="ln"><span>Pierre Bénétreau</span></span>
+    </h1>
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true"><div class="ticker-in">
-  <span>Mycélium</span><span>ESP32-S3</span><span>PyTorch</span><span>KiCad</span><span>CNC 4 axes</span><span>Bio-composites</span><span>Fusion 360</span><span>ONNX</span><span>Métamatériaux</span><span>LaTeX</span>
-  <span>Mycélium</span><span>ESP32-S3</span><span>PyTorch</span><span>KiCad</span><span>CNC 4 axes</span><span>Bio-composites</span><span>Fusion 360</span><span>ONNX</span><span>Métamatériaux</span><span>LaTeX</span>
-</div></div>
-
-<!-- ═════════ MANIFESTO ═════════ -->
-<section class="sec wrap" aria-label="Approche">
-  <div class="manifesto">
-    <p class="mono mute">(<span lang="fr">Approche</span><span lang="en">Approach</span>)</p>
-    <div>
-      <p class="big" lang="fr" data-words>Les objets techniques les plus intéressants naissent d'un dialogue entre la <em>matière</em> et le <em>code</em>. Je pars des premiers principes, je prototype vite et je mesure&nbsp;: un matériau qui pousse, un circuit qui chante, un signal qui se nettoie.</p>
-      <p class="big" lang="en" data-words>The most interesting technical objects come from a dialogue between <em>matter</em> and <em>code</em>. I start from first principles, prototype fast and measure: a material that grows, a circuit that sings, a signal that cleans itself.</p>
-      <div class="duo">
-        <div class="rv">
-          <span class="mono mute">A — <span lang="fr">Matière</span><span lang="en">Matter</span></span>
-          <h3 lang="fr">Ce qui pousse et se fabrique</h3><h3 lang="en">What grows and gets made</h3>
-          <p lang="fr">Bio-composites à base de mycélium, caractérisation mécanique, conception paramétrique, usinage CNC 4 axes et impression 3D.</p>
-          <p lang="en">Mycelium bio-composites, mechanical characterisation, parametric design, 4-axis CNC machining and 3D printing.</p>
-        </div>
-        <div class="rv d1">
-          <span class="mono mute">B — Signal</span>
-          <h3 lang="fr">Ce qui mesure et calcule</h3><h3 lang="en">What senses and computes</h3>
-          <p lang="fr">Électronique embarquée, PCB sous KiCad, ESP32-S3, et IA appliquée au traitement du signal (PyTorch, ONNX).</p>
-          <p lang="en">Embedded electronics, KiCad PCBs, ESP32-S3, and AI applied to signal processing (PyTorch, ONNX).</p>
-        </div>
-      </div>
-    </div>
+<div class="marquee mono" aria-hidden="true">
+  <div class="marquee-track" data-marquee>
+    <span>Mycelium</span><span>ESP32-S3</span><span>PyTorch</span><span>KiCad</span><span lang="fr">CNC 4 axes</span><span lang="en">4-axis CNC</span><span lang="fr">Bio-composites</span><span lang="en">Bio-composites</span><span>Fusion 360</span><span>ONNX</span><span lang="fr">Métamatériaux</span><span lang="en">Metamaterials</span><span lang="fr">Découpe laser</span><span lang="en">Laser cutting</span><span>Instron 5900R</span><span>LaTeX</span>
   </div>
-</section>
+</div>
 
-<!-- ═════════ INDEX ═════════ -->
-<section class="wrap" id="index" aria-label="Index">
+<!-- ═══════════ 01 · APPROCHE ═══════════ -->
+<section class="sec wrap approach" id="approche" aria-labelledby="approach-title">
   <div class="sec-head">
-    <p class="mono mute">(Index)</p>
-    <h2 lang="fr">Quatre travaux, <em>un fil</em>.</h2><h2 lang="en">Four works, <em>one thread</em>.</h2>
+    <div class="tag-col mono"><span class="idx">01</span><span class="mute" lang="fr">Approche</span><span class="mute" lang="en">Approach</span></div>
+    <h2 class="h2" id="approach-title" data-reveal="lines">
+      <span class="ln" lang="fr"><span>Matière × Signal.</span></span>
+      <span class="ln" lang="en"><span>Matter × Signal.</span></span>
+    </h2>
   </div>
-  <div class="index">
-    <a href="#rugbycelium" data-peek="assets/img/rc-plaque-1.jpg">
-      <span class="mono mute">01</span><span class="t">Rugbycelium</span>
-      <span class="x mono mute"><span lang="fr">Bio-composites · Métamatériaux</span><span lang="en">Bio-composites · Metamaterials</span></span>
-      <span class="y mono mute">2026–27</span><span class="arr">↓</span>
-    </a>
-    <a href="#ecg" data-peek="assets/img/ecg-dashboard.jpg">
-      <span class="mono mute">02</span><span class="t"><span lang="fr">ECG sans fil</span><span lang="en">Wireless ECG</span></span>
-      <span class="x mono mute"><span lang="fr">Biomédical · IA embarquée</span><span lang="en">Biomedical · Embedded AI</span></span>
-      <span class="y mono mute">2026</span><span class="arr">↓</span>
-    </a>
-    <a href="#hardware" data-peek="assets/img/son-carte.jpg">
-      <span class="mono mute">03</span><span class="t"><span lang="fr">Cartes &amp; systèmes</span><span lang="en">Boards &amp; systems</span></span>
-      <span class="x mono mute">KiCad · ESP32 · <span lang="fr">Analogique</span><span lang="en">Analog</span></span>
-      <span class="y mono mute">2025–26</span><span class="arr">↓</span>
-    </a>
-    <a href="abat-jour/" data-peek="abat-jour/img/final-1.jpg">
-      <span class="mono mute">04</span><span class="t"><span lang="fr">Abat-jour modulaire</span><span lang="en">Modular lampshade</span></span>
-      <span class="x mono mute"><span lang="fr">Design produit · Découpe laser</span><span lang="en">Product design · Laser cutting</span></span>
-      <span class="y mono mute">2026</span><span class="arr">↗</span>
-    </a>
+  <div class="grid">
+    <p class="mono mute manifesto-label" lang="fr">(Principe)</p><p class="mono mute manifesto-label" lang="en">(Principle)</p>
+    <p class="manifesto" lang="fr" data-words>Les objets techniques les plus intéressants naissent d'un dialogue entre la <em>matière</em> et le <em>code</em>. Je pars des premiers principes, je prototype vite et je mesure&nbsp;: un matériau qui pousse, un circuit qui chante, un signal qui se nettoie.</p>
+    <p class="manifesto" lang="en" data-words>The most interesting technical objects come from a dialogue between <em>matter</em> and <em>code</em>. I start from first principles, prototype fast and measure: a material that grows, a circuit that sings, a signal that cleans itself.</p>
+  </div>
+  <div class="grid duo">
+    <article class="duo-col" data-reveal>
+      <header class="mono"><span class="acc">A</span><span lang="fr">Matière</span><span lang="en">Matter</span></header>
+      <h3 class="h3" lang="fr">Ce qui pousse et se fabrique</h3><h3 class="h3" lang="en">What grows and gets made</h3>
+      <p class="prose" lang="fr">Bio-composites à base de mycélium, caractérisation mécanique, conception paramétrique, usinage CNC 4 axes, impression 3D et découpe laser.</p>
+      <p class="prose" lang="en">Mycelium bio-composites, mechanical characterisation, parametric design, 4-axis CNC machining, 3D printing and laser cutting.</p>
+    </article>
+    <article class="duo-col" data-reveal>
+      <header class="mono"><span class="acc">B</span>Signal</header>
+      <h3 class="h3" lang="fr">Ce qui mesure et calcule</h3><h3 class="h3" lang="en">What senses and computes</h3>
+      <p class="prose" lang="fr">Électronique embarquée, PCB sous KiCad, ESP32-S3, et IA appliquée au traitement du signal (PyTorch, ONNX).</p>
+      <p class="prose" lang="en">Embedded electronics, KiCad PCBs, ESP32-S3, and AI applied to signal processing (PyTorch, ONNX).</p>
+    </article>
   </div>
 </section>
-<div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
 
-<!-- ═════════ 01 RUGBYCELIUM ═════════ -->
-<article class="proj" id="rugbycelium">
-  <div class="wrap">
-    <header class="p-head">
-      <span class="num rv" aria-hidden="true">01</span>
-      <div class="rv d1">
-        <h2>Rugby<em>celium</em></h2>
-        <ul class="tags mono"><li lang="fr">Bio-composites</li><li lang="en">Bio-composites</li><li lang="fr">Métamatériaux</li><li lang="en">Metamaterials</li><li>R&amp;D</li><li lang="fr">Sport durable</li><li lang="en">Sustainable sport</li></ul>
-      </div>
-    </header>
-    <dl class="meta">
-      <div><dt class="mono mute"><span lang="fr">Cadre</span><span lang="en">Context</span></dt><dd lang="fr">Projet de conception, ESILV 4<sup>e</sup> année</dd><dd lang="en">Design project, ESILV 4th year</dd></div>
-      <div><dt class="mono mute"><span lang="fr">Rôle</span><span lang="en">Role</span></dt><dd lang="fr">Matériau, conception de la dalle, protocole d'essais</dd><dd lang="en">Material, tile design, test protocol</dd></div>
-      <div><dt class="mono mute"><span lang="fr">Outils</span><span lang="en">Tools</span></dt><dd>Fusion 360 (API Python), LaTeX ACM SIG, Instron 5900R</dd></div>
-      <div><dt class="mono mute"><span lang="fr">Statut</span><span lang="en">Status</span></dt><dd lang="fr">En cours · échantillon final avril 2027</dd><dd lang="en">Ongoing · final sample April 2027</dd></div>
-    </dl>
-    <div class="p-lede">
-      <p class="mono mute">(<span lang="fr">Résumé</span><span lang="en">Abstract</span>)</p>
-      <p class="rv" lang="fr">Remplacer les granulés de caoutchouc des terrains synthétiques par une sous-couche <em>qui pousse</em>&nbsp;: du mycélium nourri de déchets agricoles.</p>
-      <p class="rv" lang="en">Replacing the rubber crumb of synthetic pitches with a shock pad <em>that grows</em>: mycelium fed on agricultural waste.</p>
-    </div>
-    <div class="cols3">
-      <div class="rv"><span class="mono mute">i.</span><h3 lang="fr">Le problème</h3><h3 lang="en">The problem</h3>
-        <p lang="fr">Les terrains synthétiques reposent sur des granulés SBR issus de pneus broyés&nbsp;: une source de microplastiques et de composés toxiques, directement sous les pieds des joueurs.</p>
-        <p lang="en">Synthetic pitches rely on SBR crumb from shredded tyres: a source of microplastics and toxic compounds, right under the players' feet.</p></div>
-      <div class="rv d1"><span class="mono mute">ii.</span><h3 lang="fr">L'approche</h3><h3 lang="en">The approach</h3>
-        <p lang="fr">Une dalle modulaire en bio-composite pensée comme un métamatériau&nbsp;: la géométrie travaille autant que la matière, pour l'amorti des chocs, le drainage et le remplacement facile.</p>
-        <p lang="en">A modular bio-composite tile designed as a metamaterial: geometry works as hard as the material, for impact absorption, drainage and easy replacement.</p></div>
-      <div class="rv d2"><span class="mono mute">iii.</span><h3 lang="fr">Ce que j'ai fait</h3><h3 lang="en">What I did</h3>
-        <ul lang="fr"><li>Mises en culture et essais de substrats</li><li>Modèle paramétrique de la dalle par script Python</li><li>Proposition de recherche (LaTeX, ACM SIG) et protocole de caractérisation</li><li>Essais de compression sur Instron 5900R</li></ul>
-        <ul lang="en"><li>Cultures and substrate trials</li><li>Parametric tile model scripted in Python</li><li>Research proposal (LaTeX, ACM SIG) and characterisation protocol</li><li>Compression tests on an Instron 5900R</li></ul></div>
-    </div>
-
-    <div class="sketches">
-      <div class="sketch rv"><figure class="ph"><img src="assets/img/rc-croquis-concept.jpg" width="1800" height="1425" loading="lazy" alt="Croquis : coupe de la sous-couche modulaire"></figure>
-        <div class="cap"><span class="mono">Fig. 1.1</span><span lang="fr">Premières pistes&nbsp;: couche externe, canaux de drainage, shock pad, sol naturel.</span><span lang="en">Early ideas: outer layer, drainage channels, shock pad, natural soil.</span></div></div>
-      <div class="sketch rv d1"><figure class="ph"><img src="assets/img/rc-croquis-tests.jpg" width="1566" height="1489" loading="lazy" alt="Croquis : banc d'essai en compression"></figure>
-        <div class="cap"><span class="mono">Fig. 1.2</span><span lang="fr">Protocole&nbsp;: compression et acquisition électronique.</span><span lang="en">Protocol: compression and electronic acquisition.</span></div></div>
-      <div class="sketch rv d2"><figure class="ph"><img src="assets/img/rc-croquis-capteur.jpg" width="1442" height="883" loading="lazy" alt="Croquis : capteur intégré dans l'échantillon"></figure>
-        <div class="cap"><span class="mono">Fig. 1.3</span><span lang="fr">Capteur noyé dans l'échantillon, lecture en direct.</span><span lang="en">Sensor embedded in the sample, live readout.</span></div></div>
-    </div>
-
-    <div class="bp">
-      <div class="bp-box rv">
-        <div class="bp-top mono"><span>DALLE-RC / 300 × 300 × 40</span>
-          <div class="seg" role="group" aria-label="Motif de drainage">
-            <button type="button" data-pat="grid" aria-pressed="true"><span lang="fr">Grille</span><span lang="en">Grid</span></button>
-            <button type="button" data-pat="stag" aria-pressed="false"><span lang="fr">Quinconce</span><span lang="en">Staggered</span></button>
-          </div>
-        </div>
-        <svg id="tile" viewBox="0 0 420 420" role="img" aria-label="Vue de dessus de la dalle paramétrique"></svg>
-      </div>
-      <div class="bp-text rv d1">
-        <span class="mono mute">Fig. 1.4 — <span lang="fr">Modèle paramétrique</span><span lang="en">Parametric model</span></span>
-        <h3 lang="fr">La dalle, <em class="it">en variables</em>.</h3><h3 lang="en">The tile, <em class="it">as variables</em>.</h3>
-        <p lang="fr">Générée par un script Python dans Fusion 360&nbsp;: taille, épaisseur, pas et motif de perçage sont des paramètres. Le sélecteur ci-contre redessine la dalle comme le fait le script.</p>
-        <p lang="en">Generated by a Python script in Fusion 360: size, thickness, hole pitch and pattern are parameters. The switch redraws the tile the way the script does.</p>
-        <dl class="specs">
-          <div><dt>Dimensions</dt><dd>300 × 300 × 40 mm</dd></div>
-          <div><dt lang="fr">Assemblage</dt><dt lang="en">Joinery</dt><dd lang="fr">Tenons-mortaises alternés</dd><dd lang="en">Alternating mortise &amp; tenon</dd></div>
-          <div><dt lang="fr">Drainage</dt><dt lang="en">Drainage</dt><dd lang="fr">Ø 10 mm, pas de 30 mm</dd><dd lang="en">Ø 10 mm, 30 mm pitch</dd></div>
-          <div><dt lang="fr">Perçages</dt><dt lang="en">Holes</dt><dd id="holes">81</dd></div>
-          <div><dt lang="fr">Matériau</dt><dt lang="en">Material</dt><dd lang="fr">Mycélium + substrat agricole</dd><dd lang="en">Mycelium + agricultural substrate</dd></div>
-        </dl>
-      </div>
-    </div>
-
-    <div class="culture">
-      <div class="culture-head">
-        <div><span class="mono mute">Fig. 1.5 — <span lang="fr">Exploration matériau, mars 2026 · avec Hugo Antaki</span><span lang="en">Material exploration, March 2026 · with Hugo Antaki</span></span>
-          <h3 lang="fr">Six boîtes, <em class="it">six hypothèses</em>.</h3><h3 lang="en">Six dishes, <em class="it">six hypotheses</em>.</h3></div>
-        <p lang="fr">Cultures sur gélose en amont du projet&nbsp;: croissance, contaminations, vitesse de colonisation. Ce qui pousse bien devient candidat pour le substrat. Survolez une boîte.</p>
-        <p lang="en">Agar cultures ahead of the project: growth, contamination, colonisation speed. What grows well becomes a substrate candidate. Hover a dish.</p>
-      </div>
-      <div class="dishes">
-        <div class="dish rv" style="--rot:-8deg"><figure class="ph"><img src="assets/img/petri-1.jpg" width="1100" height="1065" loading="lazy" alt="Boîte de Petri : mycélium rayonnant"></figure><span class="mono">N° 01</span></div>
-        <div class="dish rv d1" style="--rot:12deg"><figure class="ph"><img src="assets/img/petri-2.jpg" width="1100" height="1059" loading="lazy" alt="Boîte de Petri : colonie centrale"></figure><span class="mono">N° 02</span></div>
-        <div class="dish rv d2" style="--rot:-4deg"><figure class="ph"><img src="assets/img/petri-3.jpg" width="1078" height="1100" loading="lazy" alt="Boîte de Petri : croissance diffuse"></figure><span class="mono">N° 03</span></div>
-        <div class="dish rv" style="--rot:6deg"><figure class="ph"><img src="assets/img/petri-4.jpg" width="1100" height="1087" loading="lazy" alt="Boîte de Petri : substrat sombre colonisé"></figure><span class="mono">N° 04</span></div>
-        <div class="dish rv d1" style="--rot:-14deg"><figure class="ph"><img src="assets/img/petri-5.jpg" width="1088" height="1100" loading="lazy" alt="Boîte de Petri étiquetée Mycelium 1"></figure><span class="mono">N° 05</span></div>
-        <div class="dish rv d2" style="--rot:3deg"><figure class="ph"><img src="assets/img/petri-6.jpg" width="1096" height="1100" loading="lazy" alt="Boîte de Petri étiquetée Pierre B."></figure><span class="mono">N° 06</span></div>
-      </div>
-    </div>
-
-    <div class="bento">
-      <div class="cell b1 rv"><figure class="ph"><img src="assets/img/rc-substrat.jpg" width="1350" height="1800" loading="lazy" alt="Substrat colonisé sortant de son moule"></figure>
-        <div class="cap"><span class="mono">Fig. 1.6</span><span lang="fr">Substrat colonisé, démoulage.</span><span lang="en">Colonised substrate, demoulding.</span></div></div>
-      <div class="cell b2 rv d1"><figure class="ph"><img src="assets/img/rc-plaque-1.jpg" width="1800" height="1790" loading="lazy" alt="Plaque de bio-composite mycélium"></figure>
-        <div class="cap"><span class="mono">Fig. 1.7</span><span lang="fr">Plaque pressée&nbsp;: le mycélium lie les fibres en un panneau rigide.</span><span lang="en">Pressed panel: mycelium binds the fibres into a rigid board.</span></div></div>
-      <div class="cell b3 rv"><figure class="ph"><img src="assets/img/rc-labo.jpg" width="1800" height="1608" loading="lazy" alt="Préparation des substrats au laboratoire"></figure>
-        <div class="cap"><span class="mono">Fig. 1.8</span><span lang="fr">Préparation des substrats au laboratoire.</span><span lang="en">Preparing substrates in the lab.</span></div></div>
-      <div class="cell b4 rv d1"><figure class="ph"><img src="assets/img/rc-eprouvettes.jpg" width="1350" height="1800" loading="lazy" alt="Trois éprouvettes de formulations différentes"></figure>
-        <div class="cap"><span class="mono">Fig. 1.9</span><span lang="fr">Trois formulations, séchage avant essais.</span><span lang="en">Three formulations, drying before testing.</span></div></div>
-      <p class="quote rv" lang="fr">«&nbsp;Un terrain dont la sous-couche <em>se cultive</em> au lieu de s'extraire.&nbsp;»</p>
-      <p class="quote rv" lang="en">“A pitch whose shock pad is <em>grown</em>, not extracted.”</p>
-    </div>
-  </div>
-</article>
-
-<!-- ═════════ 02 ECG ═════════ -->
-<article class="proj night" id="ecg">
-  <div class="wrap">
-    <header class="p-head">
-      <span class="num rv" aria-hidden="true">02</span>
-      <div class="rv d1">
-        <h2 lang="fr">ECG <em>sans fil</em></h2><h2 lang="en">Wireless <em>ECG</em></h2>
-        <ul class="tags mono"><li lang="fr">Biomédical</li><li lang="en">Biomedical</li><li lang="fr">IA embarquée</li><li lang="en">Embedded AI</li><li lang="fr">Traitement du signal</li><li lang="en">Signal processing</li></ul>
-      </div>
-    </header>
-    <dl class="meta">
-      <div><dt class="mono mute"><span lang="fr">Cible</span><span lang="en">Target</span></dt><dd lang="fr">Bloc opératoire</dd><dd lang="en">Operating room</dd></div>
-      <div><dt class="mono mute"><span lang="fr">Matériel</span><span lang="en">Hardware</span></dt><dd>AD8232, XIAO ESP32-S3, LiPo</dd></div>
-      <div><dt class="mono mute"><span lang="fr">Logiciel</span><span lang="en">Software</span></dt><dd>Python, PyTorch, ONNX, BLE</dd></div>
-      <div><dt class="mono mute"><span lang="fr">Statut</span><span lang="en">Status</span></dt><dd lang="fr">Prototype fonctionnel · IA v1</dd><dd lang="en">Working prototype · AI v1</dd></div>
-    </dl>
-    <div class="p-lede">
-      <p class="mono mute">(<span lang="fr">Résumé</span><span lang="en">Abstract</span>)</p>
-      <p class="rv" lang="fr">Au bloc, les équipements électriques noient l'ECG sous les interférences. J'ai conçu un ECG sans fil et un réseau de neurones qui retire le bruit <em>sans toucher au battement</em>.</p>
-      <p class="rv" lang="en">In the OR, electrical equipment drowns the ECG in interference. I built a wireless ECG and a neural network that removes the noise <em>without touching the heartbeat</em>.</p>
-    </div>
-    <div class="cols3">
-      <div class="rv"><span class="mono mute">i.</span><h3 lang="fr">Le problème</h3><h3 lang="en">The problem</h3>
-        <p lang="fr">Les interférences électromagnétiques du bloc opératoire saturent les électrodes&nbsp;: le tracé devient illisible au moment où il compte le plus.</p>
-        <p lang="en">Electromagnetic interference in the operating room saturates the electrodes: the trace becomes unreadable exactly when it matters most.</p></div>
-      <div class="rv d1"><span class="mono mute">ii.</span><h3 lang="fr">L'approche</h3><h3 lang="en">The approach</h3>
-        <p lang="fr">Acquisition analogique par AD8232, numérisation et envoi sans fil par XIAO ESP32-S3, puis débruitage par autoencodeur convolutionnel 1D de type U-Net.</p>
-        <p lang="en">Analog acquisition with an AD8232, digitisation and wireless streaming from a XIAO ESP32-S3, then denoising by a 1D convolutional U-Net autoencoder.</p></div>
-      <div class="rv d2"><span class="mono mute">iii.</span><h3 lang="fr">Ce que j'ai fait</h3><h3 lang="en">What I did</h3>
-        <ul lang="fr"><li>Architecture matérielle et logicielle d'acquisition</li><li>Streaming des mesures en Bluetooth Low Energy</li><li>Modèle U-Net 1D sous PyTorch, export ONNX</li><li>Interface de relecture et de qualité du signal</li></ul>
-        <ul lang="en"><li>Hardware and software acquisition architecture</li><li>Bluetooth Low Energy streaming</li><li>1D U-Net in PyTorch, ONNX export</li><li>Replay and signal-quality interface</li></ul></div>
-    </div>
-
-    <div class="scope rv" id="scope">
-      <div class="scope-top mono">
-        <span class="state"><i></i><span class="st-txt"></span></span>
-        <span class="mute"><span lang="fr">Démo interactive · signal synthétique</span><span lang="en">Interactive demo · synthetic signal</span></span>
-        <span class="bpm"><b id="bpm2">70</b> bpm</span>
-      </div>
-      <canvas id="ecgdemo" aria-label="Démonstration : ECG bruité puis débruité"></canvas>
-      <div class="scope-bot mono">
-        <button type="button" class="switch" id="denoise" role="switch" aria-checked="false"><span class="track"></span><span lang="fr">Débruitage IA</span><span lang="en">AI denoising</span></button>
-        <div class="chain"><span>AD8232</span><i>→</i><span>ESP32-S3</span><i>→</i><span>BLE</span><i>→</i><span>U-Net 1D</span><i>→</i><span>ONNX</span></div>
-      </div>
-    </div>
-
-    <div class="ecg-photos">
-      <div class="main rv"><figure class="ph"><img src="assets/img/ecg-dashboard.jpg" width="1800" height="1350" loading="lazy" alt="Interface de relecture : signal brut saturé en haut, signal traité en bas"></figure>
-        <div class="cap"><span class="mono">Fig. 2.1</span><span lang="fr">Enregistrement réel relu dans mon interface&nbsp;: en haut, les électrodes saturées par les interférences&nbsp;; en bas, le signal traité.</span><span lang="en">A real recording replayed in my interface: top, electrodes saturated by interference; bottom, the processed signal.</span></div></div>
-      <div class="side">
-        <div class="cell rv d1"><figure class="ph"><img src="assets/img/ecg-trace.jpg" width="1800" height="1350" loading="lazy" alt="Premier tracé ECG capté par le prototype"></figure>
-          <div class="cap"><span class="mono">Fig. 2.2</span><span lang="fr">Premier battement capté.</span><span lang="en">First captured beat.</span></div></div>
-        <div class="cell rv d2"><figure class="ph"><img src="assets/img/ecg-batterie.jpg" width="1350" height="1800" loading="lazy" alt="Batterie LiPo du prototype dans la main"></figure>
-          <div class="cap"><span class="mono">Fig. 2.3</span><span lang="fr">Alimentation LiPo&nbsp;: aucun câble vers le patient.</span><span lang="en">LiPo power: no cable to the patient.</span></div></div>
-      </div>
-    </div>
-  </div>
-</article>
-
-<!-- ═════════ 03 HARDWARE ═════════ -->
-<article class="proj" id="hardware">
-  <div class="wrap">
-    <header class="p-head">
-      <span class="num rv" aria-hidden="true">03</span>
-      <div class="rv d1">
-        <h2 lang="fr">Cartes &amp; <em>systèmes</em></h2><h2 lang="en">Boards &amp; <em>systems</em></h2>
-        <ul class="tags mono"><li>KiCad</li><li>ESP32-S3</li><li lang="fr">Analogique</li><li lang="en">Analog</li><li lang="fr">Prototypage</li><li lang="en">Prototyping</li></ul>
-      </div>
-    </header>
-    <dl class="meta">
-      <div><dt class="mono mute"><span lang="fr">Cadre</span><span lang="en">Context</span></dt><dd lang="fr">Cours ESILV &amp; projets personnels</dd><dd lang="en">ESILV courses &amp; personal projects</dd></div>
-      <div><dt class="mono mute"><span lang="fr">Outils</span><span lang="en">Tools</span></dt><dd lang="fr">KiCad, Tinkercad, fer à souder</dd><dd lang="en">KiCad, Tinkercad, soldering iron</dd></div>
-      <div><dt class="mono mute"><span lang="fr">Composants</span><span lang="en">Parts</span></dt><dd>ESP32-S3, LM358, CD4033B, MOSFET</dd></div>
-      <div><dt class="mono mute">Code</dt><dd><a href="https://github.com/GitWorz" target="_blank" rel="noopener">github.com/GitWorz ↗</a></dd></div>
-    </dl>
-    <div class="p-lede">
-      <p class="mono mute">(<span lang="fr">Résumé</span><span lang="en">Abstract</span>)</p>
-      <p class="rv" lang="fr">Comprendre un circuit, c'est l'amener du breadboard <em>à la carte</em>. Trois états d'un synthétiseur à bruit logique, puis les cartes qui ont suivi.</p>
-      <p class="rv" lang="en">Understanding a circuit means taking it from breadboard <em>to board</em>. Three states of a logic-noise synthesiser, then the boards that followed.</p>
-    </div>
-
-    <div class="steps">
-      <div class="step rv"><figure class="ph"><img src="assets/img/son-breadboard.jpg" width="584" height="769" loading="lazy" alt="Prototype du synthétiseur sur breadboard"></figure>
-        <div class="cap"><span class="mono">3.1 — Breadboard</span></div>
-        <h4 lang="fr">Prototyper</h4><h4 lang="en">Prototype</h4>
-        <p lang="fr">Potentiomètres, ampli op et LED de contrôle câblés sur breadboard pour valider le schéma.</p>
-        <p lang="en">Potentiometers, op-amp and indicator LEDs wired on breadboard to validate the schematic.</p></div>
-      <div class="step rv d1"><figure class="ph"><img src="assets/img/son-carte.jpg" width="1350" height="1800" loading="lazy" alt="Carte à pastilles soudée, vue de dessus"></figure>
-        <div class="cap"><span class="mono">3.2 — <span lang="fr">Carte</span><span lang="en">Perfboard</span></span></div>
-        <h4 lang="fr">Souder</h4><h4 lang="en">Solder</h4>
-        <p lang="fr">Report sur carte à pastilles&nbsp;: implantation compacte, réglages en façade.</p>
-        <p lang="en">Moved to perfboard: compact layout, controls on top.</p></div>
-      <div class="step rv d2"><figure class="ph"><img src="assets/img/son-hautparleur.jpg" width="1350" height="1800" loading="lazy" alt="Carte finale reliée à un haut-parleur"></figure>
-        <div class="cap"><span class="mono">3.3 — <span lang="fr">Son</span><span lang="en">Sound</span></span></div>
-        <h4 lang="fr">Faire chanter</h4><h4 lang="en">Make it sing</h4>
-        <p lang="fr">Sortie haut-parleur. Le schéma est ensuite repris en PCB KiCad double face de 100 × 100 mm.</p>
-        <p lang="en">Speaker output. The schematic then became a 100 × 100 mm double-sided KiCad PCB.</p></div>
-    </div>
-
-    <div class="boards">
-      <div class="board rv">
-        <span class="mono mute">3.4</span>
-        <h4 lang="fr">Testeur de capacité 18650</h4><h4 lang="en">18650 capacity tester</h4>
-        <p lang="fr">Décharge contrôlée d'une cellule lithium pour mesurer sa capacité réelle. PCB deux couches.</p>
-        <p lang="en">Controlled discharge of a lithium cell to measure its real capacity. Two-layer PCB.</p>
-        <div class="chips"><span class="chip">MOSFET</span><span class="chip">LM358</span><span class="chip">NTC</span><span class="chip">Shunt</span></div>
-        <svg viewBox="0 0 220 110" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="20" y="38" width="150" height="40" rx="8"/><rect x="170" y="49" width="10" height="18" rx="2"/><path d="M34 58h40" stroke-dasharray="3 4"/><path class="fill-bar" d="M34 58h110" stroke-width="10" stroke-opacity=".25"/><text x="20" y="100" font-family="Geist Mono,monospace" font-size="10" fill="currentColor" stroke="none">3.7 V · 18650</text></svg>
-      </div>
-      <div class="board rv d1">
-        <span class="mono mute">3.5</span>
-        <h4 lang="fr">Consoles «&nbsp;Tir à la corde&nbsp;»</h4><h4 lang="en">“Tug of War” consoles</h4>
-        <p lang="fr">Consoles portables sur PCB custom qui s'affrontent sans fil, en pair-à-pair.</p>
-        <p lang="en">Handheld consoles on custom PCBs that play against each other wirelessly, peer to peer.</p>
-        <div class="chips"><span class="chip">XIAO ESP32-S3</span><span class="chip">OLED SSD1306</span><span class="chip">ESP-NOW</span></div>
-        <svg viewBox="0 0 220 110" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="10" y="30" width="62" height="56" rx="6"/><rect x="18" y="38" width="46" height="26" rx="2"/><circle cx="41" cy="75" r="5"/><rect x="148" y="30" width="62" height="56" rx="6"/><rect x="156" y="38" width="46" height="26" rx="2"/><circle cx="179" cy="75" r="5"/><path d="M86 58c12-14 36-14 48 0" stroke-dasharray="3 4"/><path d="M94 48c10-10 22-10 32 0" stroke-dasharray="3 4"/></svg>
-      </div>
-      <div class="board rv d2">
-        <span class="mono mute">3.6</span>
-        <h4 lang="fr">Compteur 0–99</h4><h4 lang="en">0–99 counter</h4>
-        <p lang="fr">Compteur de clics à deux digits en logique CMOS, sur afficheurs 7 segments.</p>
-        <p lang="en">Two-digit click counter in CMOS logic, on 7-segment displays.</p>
-        <div class="chips"><span class="chip">CD4033B</span><span class="chip">7-SEG ×2</span></div>
-        <svg viewBox="0 0 220 110" aria-hidden="true" id="seg"></svg>
-      </div>
-    </div>
-  </div>
-</article>
-
-<!-- ═════════ PARCOURS ═════════ -->
-<section class="sec wrap" id="parcours" aria-label="Parcours">
+<!-- ═══════════ 02 · TRAVAUX ═══════════ -->
+<section class="sec wrap work" id="travaux" aria-labelledby="work-title">
+  <span id="index" class="anchor" aria-hidden="true"></span>
   <div class="sec-head">
-    <p class="mono mute">(<span lang="fr">Parcours</span><span lang="en">Path</span>)</p>
-    <h2 lang="fr">D'où je viens, <em>où je vais</em>.</h2><h2 lang="en">Where I come from, <em>where I'm going</em>.</h2>
+    <div class="tag-col mono"><span class="idx">02</span><span class="mute" lang="fr">Index des travaux</span><span class="mute" lang="en">Index of work</span></div>
+    <h2 class="h2" id="work-title" data-reveal="lines">
+      <span class="ln" lang="fr"><span>Quatre travaux, un fil.</span></span>
+      <span class="ln" lang="en"><span>Four works, one thread.</span></span>
+    </h2>
+    <span class="count mono mute">(04)</span>
   </div>
-  <ol class="tl">
-    <li class="rv"><span class="mono mute">2025 — 2028</span><div><h3>ESILV</h3><p lang="fr">Cycle ingénieur, majeure Creative Technology. Intérêt pour les parcours Recherche et Start-up.</p><p lang="en">Engineering degree, Creative Technology major. Interested in the Research and Start-up tracks.</p></div><span class="where mono mute">Paris La Défense</span></li>
-    <li class="rv"><span class="mono mute">2026</span><div><h3 lang="fr">DeVinci Fablab — membre</h3><h3 lang="en">DeVinci Fablab — member</h3><p lang="fr">Prototypes hardware&nbsp;: impression 3D, usinage CNC 4 axes, intégration électronique.</p><p lang="en">Hardware prototypes: 3D printing, 4-axis CNC machining, electronics integration.</p></div><span class="where mono mute">Nantes</span></li>
-    <li class="rv"><span class="mono mute">2024 — 2025</span><div><h3>EPF Engineering School</h3><p lang="fr">Formation d'ingénieur. Président du Bureau des Sports (budget, événements, équipe) puis responsable partenariats du BDE (prospection, négociation, suivi des sponsors).</p><p lang="en">Engineering programme. President of the Sports Union (budget, events, team), previously head of partnerships for the Student Union (prospecting, negotiating, sponsor follow-up).</p></div><span class="where mono mute">Saint-Nazaire</span></li>
-    <li class="rv"><span class="mono mute">2023 · 2024</span><div><h3 lang="fr">Stages</h3><h3 lang="en">Internships</h3><p lang="fr">GALVA METAL, Groupe Louis (juil. 2024) · Le Fourgon (juil. 2023).</p><p lang="en">GALVA METAL, Groupe Louis (Jul. 2024) · Le Fourgon (Jul. 2023).</p></div><span class="where mono mute">Angers</span></li>
-    <li class="rv"><span class="mono mute">2022 — 2024</span><div><h3 lang="fr">Classes préparatoires</h3><h3 lang="en">Preparatory classes (CPGE)</h3><p lang="fr">Mathématiques, physique, sciences de l'ingénieur.</p><p lang="en">Intensive mathematics, physics and engineering science.</p></div><span class="where mono mute">Lycée Mongazon, Angers</span></li>
+
+  <div class="work-head mono mute" aria-hidden="true">
+    <span>N°</span><span lang="fr">Projet</span><span lang="en">Project</span><span lang="fr">Domaine</span><span lang="en">Field</span><span lang="fr">Année</span><span lang="en">Year</span><span lang="fr">Statut</span><span lang="en">Status</span>
+  </div>
+  <ol class="work-list" data-worklist>
+    <li data-reveal>
+      <a class="row" href="rugbycelium/" data-preview="0" data-cursor="Ouvrir" data-cursor-en="Open">
+        <span class="row-n mono">01/</span>
+        <span class="row-t">Rugbycelium</span>
+        <span class="row-d mono"><span lang="fr">Bio-composites · Métamatériaux</span><span lang="en">Bio-composites · Metamaterials</span></span>
+        <span class="row-y mono">2026—27</span>
+        <span class="row-s mono"><span lang="fr">En cours</span><span lang="en">Ongoing</span></span>
+        <span class="row-a" aria-hidden="true">→</span>
+        <span class="row-thumb media"><img src="assets/img/rc-plaque-1.jpg" width="1800" height="1790" alt="" loading="lazy"></span>
+      </a>
+    </li>
+    <li data-reveal>
+      <a class="row" href="ecg/" data-preview="1" data-cursor="Ouvrir" data-cursor-en="Open">
+        <span class="row-n mono">02/</span>
+        <span class="row-t"><span lang="fr">ECG sans fil</span><span lang="en">Wireless ECG</span></span>
+        <span class="row-d mono"><span lang="fr">Biomédical · IA embarquée</span><span lang="en">Biomedical · Embedded AI</span></span>
+        <span class="row-y mono">2026</span>
+        <span class="row-s mono"><span lang="fr">Prototype v1</span><span lang="en">Prototype v1</span></span>
+        <span class="row-a" aria-hidden="true">→</span>
+        <span class="row-thumb media"><img src="assets/img/ecg-dashboard.jpg" width="1800" height="1350" alt="" loading="lazy"></span>
+      </a>
+    </li>
+    <li data-reveal>
+      <a class="row" href="hardware/" data-preview="2" data-cursor="Ouvrir" data-cursor-en="Open">
+        <span class="row-n mono">03/</span>
+        <span class="row-t"><span lang="fr">Cartes &amp; systèmes</span><span lang="en">Boards &amp; systems</span></span>
+        <span class="row-d mono">KiCad · ESP32 · <span lang="fr">Analogique</span><span lang="en">Analog</span></span>
+        <span class="row-y mono">2025—26</span>
+        <span class="row-s mono"><span lang="fr">Réalisé</span><span lang="en">Built</span></span>
+        <span class="row-a" aria-hidden="true">→</span>
+        <span class="row-thumb media"><img src="assets/img/son-carte.jpg" width="1350" height="1800" alt="" loading="lazy"></span>
+      </a>
+    </li>
+    <li data-reveal>
+      <a class="row" href="abat-jour/" data-preview="3" data-cursor="Ouvrir" data-cursor-en="Open">
+        <span class="row-n mono">04/</span>
+        <span class="row-t"><span lang="fr">Abat-jour modulaire</span><span lang="en">Modular lampshade</span></span>
+        <span class="row-d mono"><span lang="fr">Design produit · Découpe laser</span><span lang="en">Product design · Laser cutting</span></span>
+        <span class="row-y mono">2026</span>
+        <span class="row-s mono"><span lang="fr">Terminé</span><span lang="en">Completed</span></span>
+        <span class="row-a" aria-hidden="true">→</span>
+        <span class="row-thumb media"><img src="abat-jour/img/final-1.jpg" width="1350" height="1800" alt="" loading="lazy"></span>
+      </a>
+    </li>
+  </ol>
+  <div class="preview" data-preview-box aria-hidden="true">
+    <div class="preview-in">
+      <img src="assets/img/rc-plaque-1.jpg" alt="" width="1800" height="1790" loading="lazy">
+      <img src="assets/img/ecg-dashboard.jpg" alt="" width="1800" height="1350" loading="lazy">
+      <img src="assets/img/son-carte.jpg" alt="" width="1350" height="1800" loading="lazy">
+      <img src="abat-jour/img/final-1.jpg" alt="" width="1350" height="1800" loading="lazy">
+    </div>
+    <span class="preview-tag mono" data-preview-tag>01/</span>
+  </div>
+</section>
+
+<!-- ═══════════ 03 · PROFIL ═══════════ -->
+<section class="sec wrap profile" id="profil" aria-labelledby="profile-title">
+  <div class="sec-head">
+    <div class="tag-col mono"><span class="idx">03</span><span class="mute" lang="fr">Profil</span><span class="mute" lang="en">Profile</span></div>
+    <h2 class="h2" id="profile-title" data-reveal="lines">
+      <span class="ln" lang="fr"><span>D'où je viens,</span></span><span class="ln" lang="fr"><span>où je vais.</span></span>
+      <span class="ln" lang="en"><span>Where I come from,</span></span><span class="ln" lang="en"><span>where I'm going.</span></span>
+    </h2>
+  </div>
+
+  <ol class="timeline">
+    <li class="grid" data-reveal>
+      <span class="tl-y mono">2025 — 2028</span>
+      <div class="tl-b"><h3 class="h3">ESILV</h3>
+        <p class="prose" lang="fr">Cycle ingénieur, majeure Creative Technology. Intérêt pour les parcours Recherche et Start-up.</p>
+        <p class="prose" lang="en">Engineering degree, Creative Technology major. Interested in the Research and Start-up tracks.</p></div>
+      <span class="tl-p mono mute">Paris La Défense</span>
+    </li>
+    <li class="grid" data-reveal>
+      <span class="tl-y mono">2026</span>
+      <div class="tl-b"><h3 class="h3" lang="fr">DeVinci Fablab — membre</h3><h3 class="h3" lang="en">DeVinci Fablab — member</h3>
+        <p class="prose" lang="fr">Prototypes hardware&nbsp;: impression 3D, usinage CNC 4 axes, intégration électronique.</p>
+        <p class="prose" lang="en">Hardware prototypes: 3D printing, 4-axis CNC machining, electronics integration.</p></div>
+      <span class="tl-p mono mute">Nantes</span>
+    </li>
+    <li class="grid" data-reveal>
+      <span class="tl-y mono">2024 — 2025</span>
+      <div class="tl-b"><h3 class="h3">EPF Engineering School</h3>
+        <p class="prose" lang="fr">Formation d'ingénieur. Président du Bureau des Sports (budget, événements, équipe) puis responsable partenariats du BDE (prospection, négociation, suivi des sponsors).</p>
+        <p class="prose" lang="en">Engineering programme. President of the Sports Union (budget, events, team), previously head of partnerships for the Student Union (prospecting, negotiating, sponsor follow-up).</p></div>
+      <span class="tl-p mono mute">Saint-Nazaire</span>
+    </li>
+    <li class="grid" data-reveal>
+      <span class="tl-y mono">2023 · 2024</span>
+      <div class="tl-b"><h3 class="h3" lang="fr">Stages</h3><h3 class="h3" lang="en">Internships</h3>
+        <p class="prose" lang="fr">GALVA METAL, Groupe Louis (juil. 2024) · Le Fourgon (juil. 2023).</p>
+        <p class="prose" lang="en">GALVA METAL, Groupe Louis (Jul. 2024) · Le Fourgon (Jul. 2023).</p></div>
+      <span class="tl-p mono mute">Angers</span>
+    </li>
+    <li class="grid" data-reveal>
+      <span class="tl-y mono">2022 — 2024</span>
+      <div class="tl-b"><h3 class="h3" lang="fr">Classes préparatoires</h3><h3 class="h3" lang="en">Preparatory classes (CPGE)</h3>
+        <p class="prose" lang="fr">Mathématiques, physique, sciences de l'ingénieur.</p>
+        <p class="prose" lang="en">Intensive mathematics, physics and engineering science.</p></div>
+      <span class="tl-p mono mute">Lycée Mongazon, Angers</span>
+    </li>
   </ol>
 
-  <div class="skills">
-    <div class="rv"><span class="mono mute">01</span><h3 lang="fr">Électronique &amp; embarqué</h3><h3 lang="en">Electronics &amp; embedded</h3><ul><li lang="fr">KiCad, schéma &amp; routage</li><li lang="en">KiCad, schematic &amp; layout</li><li>ESP32 / ESP32-S3</li><li lang="fr">Prototypage hardware</li><li lang="en">Hardware prototyping</li></ul></div>
-    <div class="rv d1"><span class="mono mute">02</span><h3 lang="fr">Mécanique &amp; fabrication</h3><h3 lang="en">Mechanics &amp; fabrication</h3><ul><li>SolidWorks, Fusion 360</li><li lang="fr">Usinage CNC 4 axes</li><li lang="en">4-axis CNC machining</li><li lang="fr">Impression 3D</li><li lang="en">3D printing</li></ul></div>
-    <div class="rv d2"><span class="mono mute">03</span><h3 lang="fr">Matériaux &amp; R&amp;D</h3><h3 lang="en">Materials &amp; R&amp;D</h3><ul><li lang="fr">Caractérisation mécanique</li><li lang="en">Mechanical characterisation</li><li>Bio-composites</li><li lang="fr">Expérimentation en laboratoire</li><li lang="en">Lab experimentation</li></ul></div>
-    <div class="rv d3"><span class="mono mute">04</span><h3 lang="fr">Programmation &amp; IA</h3><h3 lang="en">Code &amp; AI</h3><ul><li lang="fr">Python (analyse numérique, optimisation)</li><li lang="en">Python (numerical analysis, optimisation)</li><li>PyTorch, ONNX</li><li>LaTeX</li></ul></div>
+  <div class="grid skills">
+    <div class="skills-label mono mute" lang="fr">(Compétences)</div><div class="skills-label mono mute" lang="en">(Skills)</div>
+    <div class="skill" data-reveal><span class="mono acc">S.01</span><h3 class="h3" lang="fr">Électronique &amp; embarqué</h3><h3 class="h3" lang="en">Electronics &amp; embedded</h3>
+      <ul class="mono"><li lang="fr">KiCad — schéma &amp; routage</li><li lang="en">KiCad — schematic &amp; layout</li><li>ESP32 / ESP32-S3</li><li lang="fr">Prototypage hardware</li><li lang="en">Hardware prototyping</li></ul></div>
+    <div class="skill" data-reveal><span class="mono acc">S.02</span><h3 class="h3" lang="fr">Mécanique &amp; fabrication</h3><h3 class="h3" lang="en">Mechanics &amp; fabrication</h3>
+      <ul class="mono"><li>SolidWorks · Fusion 360</li><li lang="fr">Usinage CNC 4 axes</li><li lang="en">4-axis CNC machining</li><li lang="fr">Impression 3D · laser</li><li lang="en">3D printing · laser</li></ul></div>
+    <div class="skill" data-reveal><span class="mono acc">S.03</span><h3 class="h3" lang="fr">Matériaux &amp; R&amp;D</h3><h3 class="h3" lang="en">Materials &amp; R&amp;D</h3>
+      <ul class="mono"><li lang="fr">Caractérisation mécanique</li><li lang="en">Mechanical characterisation</li><li>Bio-composites</li><li lang="fr">Expérimentation en labo</li><li lang="en">Lab experimentation</li></ul></div>
+    <div class="skill" data-reveal><span class="mono acc">S.04</span><h3 class="h3" lang="fr">Programmation &amp; IA</h3><h3 class="h3" lang="en">Code &amp; AI</h3>
+      <ul class="mono"><li lang="fr">Python — analyse numérique</li><li lang="en">Python — numerical analysis</li><li>PyTorch · ONNX</li><li>LaTeX</li></ul></div>
   </div>
 
-  <div class="extra">
-    <div>
-      <p class="mono mute" style="margin-bottom:16px">(<span lang="fr">Distinctions</span><span lang="en">Awards</span>)</p>
-      <div class="award rv"><span class="ico">★</span><div><b>Galactic Problem Solver</b><span class="mute">NASA International Space Apps Challenge</span></div></div>
-      <div class="award rv"><span class="ico">✳</span><div><b lang="fr">Prix Cahier des Charges</b><b lang="en">Specifications Award</b><span class="mute" lang="fr">Konkours IBM du numérique</span><span class="mute" lang="en">IBM Digital “Konkours”</span></div></div>
-      <div class="award rv"><span class="ico">Aa</span><div><b lang="fr">Langues</b><b lang="en">Languages</b><span class="mute" lang="fr">Français (natif) · Anglais (professionnel) · Espagnol (notions)</span><span class="mute" lang="en">French (native) · English (professional) · Spanish (basic)</span></div></div>
-      <div class="award rv"><span class="ico">+</span><div><b lang="fr">Certifications</b><b lang="en">Certifications</b><span class="mute" lang="fr">Permis B · Permis côtier · PSC1 (premiers secours)</span><span class="mute" lang="en">Driving licence · Coastal boat licence · PSC1 (first aid)</span></div></div>
+  <div class="grid extra">
+    <div class="extra-col">
+      <p class="mono mute extra-label" lang="fr">(Distinctions &amp; certifications)</p><p class="mono mute extra-label" lang="en">(Awards &amp; certifications)</p>
+      <dl class="awards">
+        <div data-reveal><dt class="mono acc">A.01</dt><dd><b>Galactic Problem Solver</b><span class="mute">NASA International Space Apps Challenge</span></dd></div>
+        <div data-reveal><dt class="mono acc">A.02</dt><dd><b lang="fr">Prix Cahier des Charges</b><b lang="en">Specifications Award</b><span class="mute" lang="fr">Konkours IBM du numérique</span><span class="mute" lang="en">IBM Digital “Konkours”</span></dd></div>
+        <div data-reveal><dt class="mono acc">L.</dt><dd><b lang="fr">Langues</b><b lang="en">Languages</b><span class="mute" lang="fr">Français (natif) · Anglais (professionnel) · Espagnol (notions)</span><span class="mute" lang="en">French (native) · English (professional) · Spanish (basic)</span></dd></div>
+        <div data-reveal><dt class="mono acc">C.</dt><dd><b>Certifications</b><span class="mute" lang="fr">Permis B · Permis côtier · PSC1 (premiers secours)</span><span class="mute" lang="en">Driving licence · Coastal boat licence · PSC1 (first aid)</span></dd></div>
+      </dl>
     </div>
-    <div>
-      <p class="mono mute" style="margin-bottom:16px">(<span lang="fr">Hors du labo</span><span lang="en">Outside the lab</span>)</p>
-      <div class="hobbies rv">
-        <div><span class="mono mute">Rugby</span><b lang="fr">Vice-champion de France</b><b lang="en">French runner-up</b><p lang="fr">Championnat inter-lycées.</p><p lang="en">National inter-high-school championship.</p></div>
-        <div><span class="mono mute">Ski</span><b lang="fr">Niveau compétition</b><b lang="en">Competition level</b><p lang="fr">Pratique en compétition.</p><p lang="en">Competitive racing.</p></div>
-        <div><span class="mono mute">Voile</span><b lang="fr">Catamaran niveau 4</b><b lang="en">Catamaran level 4</b><p lang="fr">Stage dériveur aux Glénans.</p><p lang="en">Dinghy course at Les Glénans.</p></div>
-        <div><span class="mono mute">Esport</span><b lang="fr">Top 80 mondial</b><b lang="en">World top 80</b><p lang="fr">Fortnite, mode classé.</p><p lang="en">Fortnite, ranked mode.</p></div>
+    <div class="extra-col">
+      <p class="mono mute extra-label" lang="fr">(Hors du labo)</p><p class="mono mute extra-label" lang="en">(Outside the lab)</p>
+      <div class="hobbies">
+        <div data-reveal><span class="mono mute">Rugby</span><b lang="fr">Vice-champion de France</b><b lang="en">French runner-up</b><p lang="fr">Championnat inter-lycées.</p><p lang="en">National inter-high-school championship.</p></div>
+        <div data-reveal><span class="mono mute">Ski</span><b lang="fr">Niveau compétition</b><b lang="en">Competition level</b><p lang="fr">Pratique en compétition.</p><p lang="en">Competitive racing.</p></div>
+        <div data-reveal><span class="mono mute" lang="fr">Voile</span><span class="mono mute" lang="en">Sailing</span><b lang="fr">Catamaran niveau 4</b><b lang="en">Catamaran level 4</b><p lang="fr">Stage dériveur aux Glénans.</p><p lang="en">Dinghy course at Les Glénans.</p></div>
+        <div data-reveal><span class="mono mute">Esport</span><b lang="fr">Top 80 mondial</b><b lang="en">World top 80</b><p lang="fr">Fortnite, mode classé.</p><p lang="en">Fortnite, ranked mode.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═════════ RECOMMANDATIONS ═════════ -->
-<section class="sec wrap recos" id="recommandations" aria-label="Recommandations">
+<!-- ═══════════ 04 · RÉFÉRENCES ═══════════ -->
+<section class="sec wrap refs" id="recommandations" aria-labelledby="refs-title">
   <div class="sec-head">
-    <p class="mono mute">(<span lang="fr">Recommandations</span><span lang="en">References</span>)</p>
-    <h2 lang="fr">Ce qu'ils <em>en disent</em>.</h2><h2 lang="en">What they <em>say</em>.</h2>
+    <div class="tag-col mono"><span class="idx">04</span><span class="mute" lang="fr">Recommandations</span><span class="mute" lang="en">References</span></div>
+    <h2 class="h2" id="refs-title" data-reveal="lines">
+      <span class="ln" lang="fr"><span>Ce qu'ils en disent.</span></span>
+      <span class="ln" lang="en"><span>What they say.</span></span>
+    </h2>
   </div>
-  <div class="quotes">
-    <figure class="reco rv">
-      <span class="qm" aria-hidden="true">“</span>
-      <blockquote class="keep" lang="en">His willingness to work at the intersection of different technical fields, combining electronics, sensing technologies, and biomedical applications.</blockquote>
-      <p class="tr" lang="fr">Traduction&nbsp;: «&nbsp;Sa volonté de travailler à l'intersection de différents domaines techniques, en combinant électronique, technologies de capteurs et applications biomédicales.&nbsp;»</p>
-      <figcaption><b>Marc Teyssier, Ph.D.</b><span class="mono mute"><span lang="fr">Chercheur principal · Directeur adjoint</span><span lang="en">Principal Investigator · Deputy Director</span><br>Institute for Future Technologies, De Vinci</span></figcaption>
+  <div class="grid quotes">
+    <figure class="quote" data-reveal>
+      <span class="mono acc">R.01</span>
+      <blockquote class="keep" lang="en"><p>“His willingness to work at the intersection of different technical fields, combining electronics, sensing technologies, and biomedical applications.”</p></blockquote>
+      <p class="quote-tr" lang="fr">Traduction&nbsp;: «&nbsp;Sa volonté de travailler à l'intersection de différents domaines techniques, en combinant électronique, technologies de capteurs et applications biomédicales.&nbsp;»</p>
+      <figcaption><b>Marc Teyssier, Ph.D.</b><span class="mono mute"><span lang="fr">Chercheur principal · Directeur adjoint</span><span lang="en">Principal Investigator · Deputy Director</span></span><span class="mono mute">Institute for Future Technologies, De Vinci</span></figcaption>
     </figure>
-    <figure class="reco rv d1">
-      <span class="qm" aria-hidden="true">“</span>
-      <blockquote class="keep" lang="en">His ability to reflect critically on his own work, recognize areas for development, and take initiative in addressing them.</blockquote>
-      <p class="tr" lang="fr">Traduction&nbsp;: «&nbsp;Sa capacité à porter un regard critique sur son propre travail, à identifier ses axes de progrès et à prendre l'initiative d'y remédier.&nbsp;»</p>
-      <figcaption><b>Xiao Xiao, Ph.D.</b><span class="mono mute"><span lang="fr">Directrice de l'IFT · Responsable de la majeure Creative Technology</span><span lang="en">Director, IFT · Head of the Creative Technology major</span><br>ESILV, De Vinci Higher Education</span></figcaption>
+    <figure class="quote" data-reveal>
+      <span class="mono acc">R.02</span>
+      <blockquote class="keep" lang="en"><p>“His ability to reflect critically on his own work, recognize areas for development, and take initiative in addressing them.”</p></blockquote>
+      <p class="quote-tr" lang="fr">Traduction&nbsp;: «&nbsp;Sa capacité à porter un regard critique sur son propre travail, à identifier ses axes de progrès et à prendre l'initiative d'y remédier.&nbsp;»</p>
+      <figcaption><b>Xiao Xiao, Ph.D.</b><span class="mono mute"><span lang="fr">Directrice de l'IFT · Responsable de la majeure Creative Technology</span><span lang="en">Director, IFT · Head of the Creative Technology major</span></span><span class="mono mute">ESILV, De Vinci Higher Education</span></figcaption>
     </figure>
   </div>
-  <p class="mono mute reco-note"><span lang="fr">Extraits de lettres de recommandation, octobre 2026.</span><span lang="en">Excerpts from letters of recommendation, October 2026.</span></p>
+  <p class="mono mute refs-note"><span lang="fr">Extraits de lettres de recommandation, octobre 2026.</span><span lang="en">Excerpts from letters of recommendation, October 2026.</span></p>
 </section>
 
 </main>
 
-<!-- ═════════ CONTACT ═════════ -->
-<footer class="contact" id="contact">
-  <canvas id="myco2" aria-hidden="true"></canvas>
+<!-- ═══════════ 05 · CONTACT ═══════════ -->
+<footer class="contact" id="contact" aria-labelledby="contact-title">
+  <canvas data-mycelium aria-hidden="true"></canvas>
   <div class="wrap">
-    <p class="mono mute" style="margin-bottom:22px">(Contact) — <span lang="fr">Stage R&amp;D de 4 à 5 mois, dès avril 2027</span><span lang="en">4–5 month R&amp;D internship, from April 2027</span></p>
-    <h2 lang="fr">Faisons pousser<br><em>quelque chose</em>.</h2>
-    <h2 lang="en">Let's grow<br><em>something</em>.</h2>
-    <a class="mail" href="mailto:benetreau7@gmail.com">benetreau7@gmail.com</a>
-    <div class="links">
-      <a class="btn fill" href="assets/doc/CV-Pierre-Benetreau.pdf" target="_blank" rel="noopener"><span lang="fr">Télécharger le CV</span><span lang="en">Download résumé (FR)</span></a>
-      <a class="btn" href="https://www.linkedin.com/in/pierre-b%C3%A9n%C3%A9treau-a282a0333" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn" href="https://github.com/GitWorz" target="_blank" rel="noopener">GitHub ↗</a>
+    <div class="sec-head">
+      <div class="tag-col mono"><span class="idx">05</span><span class="mute">Contact</span></div>
+      <p class="mono mute contact-status"><span class="live" aria-hidden="true"></span><span lang="fr">Stage R&amp;D de 4 à 5 mois, dès avril 2027</span><span lang="en">4–5 month R&amp;D internship, from April 2027</span></p>
     </div>
-    <div class="foot mono mute">
+    <h2 class="contact-title" id="contact-title" data-reveal="lines">
+      <span class="ln" lang="fr"><span>Faisons pousser</span></span><span class="ln" lang="fr"><span><em>quelque chose.</em></span></span>
+      <span class="ln" lang="en"><span>Let's grow</span></span><span class="ln" lang="en"><span><em>something.</em></span></span>
+    </h2>
+    <div class="grid contact-grid">
+      <a class="mail" href="mailto:benetreau7@gmail.com" data-magnetic data-strength=".18">benetreau7@gmail.com</a>
+      <div class="btns contact-links">
+        <a class="btn" href="assets/doc/CV-Pierre-Benetreau.pdf" target="_blank" rel="noopener" data-magnetic><span class="mag-in"><span lang="fr">CV — PDF</span><span lang="en">Résumé — PDF (FR)</span><span class="arr up" aria-hidden="true">↗</span></span></a>
+        <a class="btn" href="https://www.linkedin.com/in/pierre-b%C3%A9n%C3%A9treau-a282a0333" target="_blank" rel="noopener" data-magnetic><span class="mag-in">LinkedIn<span class="arr up" aria-hidden="true">↗</span></span></a>
+        <a class="btn" href="https://github.com/GitWorz" target="_blank" rel="noopener" data-magnetic><span class="mag-in">GitHub<span class="arr up" aria-hidden="true">↗</span></span></a>
+      </div>
+    </div>
+    <div class="grid foot mono mute">
       <span>© 2026 Pierre Bénétreau</span>
-      <span lang="fr">Codé sans framework · hébergé sur GitHub Pages</span><span lang="en">Hand-coded, no framework · hosted on GitHub Pages</span>
-      <a href="#top" style="text-decoration:none">↑ <span lang="fr">Haut de page</span><span lang="en">Back to top</span></a>
+      <span lang="fr">HTML · CSS · JS — GSAP, Lenis</span><span lang="en">HTML · CSS · JS — GSAP, Lenis</span>
+      <span lang="fr">Appuyez sur G : grille</span><span lang="en">Press G: grid</span>
+      <a href="#main" data-top>↑ <span lang="fr">Haut de page</span><span lang="en">Back to top</span></a>
     </div>
   </div>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Fermer">×</button><div><img alt=""><p></p></div></div>
+<!-- shared overlays -->
+<div class="lb" data-lightbox role="dialog" aria-modal="true" aria-label="Image" hidden>
+  <div class="lb-top mono"><span class="mute" data-lb-count></span><button class="lb-close" type="button" data-lb-close><span lang="fr">Fermer</span><span lang="en">Close</span> <span aria-hidden="true">[Esc]</span></button></div>
+  <div class="lb-stage"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""></div>
+  <p class="lb-cap" data-lb-cap></p>
+</div>
+<div class="shutter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><div class="shutter-label mono"><span data-shutter-kicker></span><b data-shutter-title></b></div></div>
+<div class="cursor" aria-hidden="true"><div class="cursor-ring"></div><div class="cursor-label"><b data-cursor-label></b></div><div class="cursor-dot"></div></div>
+<div class="grid-overlay" aria-hidden="true"><div class="wrap"><div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
 
-<script src="assets/js/main.js" defer></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script type="module" src="assets/js/main.js"></script>
 </body>
 </html>
