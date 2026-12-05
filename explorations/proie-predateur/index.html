@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr" data-l="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Proie–prédateur — Pierre Bénétreau</title>
+<meta name="description" content="Simulation proie–prédateur sous Unity : machines à états, embuscade avec champ de vision, populations qui oscillent. Modèle jouable dans le navigateur.">
+<meta property="og:title" content="Proie–prédateur — Pierre Bénétreau">
+<meta property="og:description" content="Simulation proie–prédateur sous Unity : machines à états, embuscade avec champ de vision, populations qui oscillent. Modèle jouable dans le navigateur.">
+<meta property="og:image" content="https://gitworz.github.io/assets/img/og.jpg">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#f1ece1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316170f'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f1ece1'%3EPB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<link rel="stylesheet" href="../../assets/css/explore.css">
+<script>
+(function(){var l;try{l=localStorage.getItem('pb-lang')}catch(e){}
+if(!l){l=(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en'}
+document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l;})();
+</script>
+</head>
+<body class="x-page" style="--x:#3f7a2c;--x-dark:#0f1f14;--x-hi:#9fe06a">
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="back mono" href="../../#explorations"><span class="arr">←</span> <span lang="fr">Explorations</span><span lang="en">Explorations</span></a>
+    <a class="mark" href="../../" aria-label="Pierre Bénétreau — accueil">PB<i>✳</i></a>
+    <nav class="nav mono" aria-label="Sections">
+      <a href="#simulation"><span lang="fr">Simulation</span><span lang="en">Simulation</span></a>
+      <a href="#regles"><span lang="fr">Règles</span><span lang="en">Rules</span></a>
+      <a href="#code"><span lang="fr">Code</span><span lang="en">Code</span></a>
+    </nav>
+    <div class="lang mono" role="group" aria-label="Langue / Language">
+      <button type="button" data-set="fr" aria-pressed="true"><span>FR</span></button>
+      <button type="button" data-set="en" aria-pressed="false"><span>EN</span></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<main id="top">
+<section class="x-hero" aria-label="Introduction">
+  <div class="wrap">
+    <div>
+      <div class="x-badges"><span class="x-badge fill"><i></i>Exploration 05 / 07</span><span class="x-badge"><span lang="fr">Cours Unity · ESILV</span><span lang="en">Unity course · ESILV</span></span><span class="x-badge"><span lang="fr">2026</span><span lang="en">2026</span></span></div>
+      <h1><span lang="fr"><span class="l"><span>Proie–</span></span><span class="l"><span><em>prédateur</em></span></span></span><span lang="en"><span class="l"><span>Predator–</span></span><span class="l"><span><em>prey</em></span></span></span></h1>
+      <p class="x-lede"><span lang="fr">Un écosystème 3D sous Unity où moutons, loups et herbe vivent selon des machines à états&nbsp;: les populations oscillent toutes seules.</span><span lang="en">A 3D ecosystem in Unity where sheep, wolves and grass follow state machines: the populations oscillate on their own.</span></p>
+    </div>
+    <div><div class="ph" style="border-radius:6px;overflow:hidden"><svg viewBox="0 0 240 180" aria-hidden="true" style="width:100%;height:auto"><rect width="240" height="180" rx="6" fill="#1c3a26"/><circle cx="20" cy="18" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="40" cy="18" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="60" cy="18" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="80" cy="18" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="100" cy="18" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="120" cy="18" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="140" cy="18" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="160" cy="18" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="180" cy="18" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="200" cy="18" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="220" cy="18" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="20" cy="38" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="40" cy="38" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="60" cy="38" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="80" cy="38" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="100" cy="38" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="120" cy="38" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="140" cy="38" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="160" cy="38" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="180" cy="38" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="200" cy="38" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="220" cy="38" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="20" cy="58" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="40" cy="58" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="60" cy="58" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="80" cy="58" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="100" cy="58" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="120" cy="58" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="140" cy="58" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="160" cy="58" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="180" cy="58" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="200" cy="58" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="220" cy="58" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="20" cy="78" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="40" cy="78" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="60" cy="78" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="80" cy="78" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="100" cy="78" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="120" cy="78" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="140" cy="78" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="160" cy="78" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="180" cy="78" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="200" cy="78" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="220" cy="78" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="20" cy="98" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="40" cy="98" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="60" cy="98" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="80" cy="98" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="100" cy="98" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="120" cy="98" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="140" cy="98" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="160" cy="98" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="180" cy="98" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="200" cy="98" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="220" cy="98" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="20" cy="118" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="40" cy="118" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="60" cy="118" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="80" cy="118" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="100" cy="118" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="120" cy="118" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="140" cy="118" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="160" cy="118" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="180" cy="118" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="200" cy="118" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="220" cy="118" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="20" cy="138" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="40" cy="138" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="60" cy="138" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="80" cy="138" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="100" cy="138" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="120" cy="138" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="140" cy="138" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="160" cy="138" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="180" cy="138" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="200" cy="138" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="220" cy="138" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="20" cy="158" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="40" cy="158" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="60" cy="158" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="80" cy="158" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="100" cy="158" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="120" cy="158" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="140" cy="158" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="160" cy="158" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="180" cy="158" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="200" cy="158" r="3.2" fill="rgba(120,200,90,.6)"/><circle cx="220" cy="158" r="3.2" fill="rgba(120,200,90,.6)"/><path d="M150 92 L196 66 A54 54 0 0 1 200 120 Z" fill="rgba(255,207,74,.15)"/><ellipse cx="150" cy="92" rx="8" ry="6" fill="#f4f1e8"/><ellipse cx="120" cy="70" rx="6.5" ry="5" fill="#f4f1e8"/><ellipse cx="88" cy="120" rx="6.5" ry="5" fill="#f4f1e8"/><ellipse cx="60" cy="60" rx="9" ry="7" fill="#ff6b5b"/><ellipse cx="200" cy="140" rx="9" ry="7" fill="#ff6b5b"/></svg></div></div>
+    <dl class="meta">
+<div><dt class="mono mute"><span lang="fr">Moteur</span><span lang="en">Engine</span></dt><dd>Unity 6 (6000.3), URP</dd></div>
+<div><dt class="mono mute"><span lang="fr">Langage</span><span lang="en">Language</span></dt><dd>C#</dd></div>
+<div><dt class="mono mute"><span lang="fr">Agents</span><span lang="en">Agents</span></dt><dd><span lang="fr">moutons, loups, herbe</span><span lang="en">sheep, wolves, grass</span></dd></div>
+<div><dt class="mono mute"><span lang="fr">Code</span><span lang="en">Code</span></dt><dd><span>GitWorz/Unity-Projet-1-PB</span> <span class="mute">(<span lang="fr">dépôt privé</span><span lang="en">private repo</span>)</span></dd></div>
+    </dl>
+  </div>
+</section>
+<section class="xs" id="simulation">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">À essayer</span><span lang="en">Try it</span>)</p><h2 lang="fr">Regardez la <em>population</em> respirer.</h2><h2 lang="en">Watch the <em>population</em> breathe.</h2></div>
+
+    <div class="x-lab rv" id="eco" style="--x-hi:#9fe06a">
+      <div class="x-lab-top"><span><b>●</b> <span lang="fr">Modèle 2D de la simulation</span><span lang="en">2D model of the simulation</span></span>
+        <span><span lang="fr">Moutons</span><span lang="en">Sheep</span> <b id="eco-s">0</b> · <span lang="fr">Loups</span><span lang="en">Wolves</span> <b id="eco-w" style="color:#ff6b5b">0</b> · <span lang="fr">Herbe</span><span lang="en">Grass</span> <b id="eco-g">0</b> · <b id="eco-t">0 s</b></span></div>
+      <canvas id="eco-field" aria-label="Champ de la simulation"></canvas>
+      <canvas id="eco-plot" aria-label="Courbe des populations" style="margin-top:10px;background:#0b0d0c"></canvas>
+      <div class="x-controls">
+        <button type="button" class="x-btn" data-speed="1" aria-pressed="true">×1</button>
+        <button type="button" class="x-btn" data-speed="2" aria-pressed="false">×2</button>
+        <button type="button" class="x-btn" data-speed="4" aria-pressed="false">×4</button>
+        <button type="button" class="x-btn" id="eco-reset"><span lang="fr">Relancer</span><span lang="en">Restart</span></button>
+        <span><span lang="fr">État d’un mouton</span><span lang="en">One sheep’s state</span>&nbsp;:</span><div class="fsm" style="margin:0"><span data-s="Wander">Wander</span><span data-s="SearchFood">SearchFood</span><span data-s="Eat">Eat</span><span data-s="Flee">Flee</span><span data-s="Mate">Mate</span></div>
+      </div>
+      <p class="x-note"><span lang="fr">Réécriture simplifiée en 2D, avec les règles et les paramètres du projet Unity (vision 120°, fuite ×2,5, loup jusqu’à ×5 quand il a faim, repousse de l’herbe en 5&nbsp;s).</span><span lang="en">Simplified 2D rewrite using the Unity project’s rules and parameters (120° vision, ×2.5 flight, wolf up to ×5 when starving, grass regrows in 5 s).</span></p>
+    </div>
+  </div>
+</section>
+<section class="xs" id="regles">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Comportements</span><span lang="en">Behaviours</span>)</p><h2 lang="fr">Une machine à états, <em>des priorités</em>.</h2><h2 lang="en">One state machine, <em>clear priorities</em>.</h2></div>
+
+    <div class="x-two">
+      <div class="x-prose">
+        <p class="big" lang="fr">Moutons et loups partagent <em>exactement les mêmes scripts</em>&nbsp;: seuls l’espèce et les réglages changent. À chaque image, l’agent choisit son état en testant des règles dans l’ordre&nbsp;; la première vraie l’emporte.</p><p class="big" lang="en">Sheep and wolves share <em>exactly the same scripts</em>: only the species and settings differ. Each frame, the agent picks its state by testing rules in order; the first true one wins.</p>
+        <p lang="fr">Extension choisie, l’<b>embuscade</b>&nbsp;: un mouton ne voit les loups que dans un cône de 120° devant lui. Un loup ne peut l’attraper que par derrière&nbsp;; s’il est vu, le mouton fuit. Vigilance de la proie contre faim du prédateur.</p><p lang="en">Chosen extension, the <b>ambush</b>: a sheep only sees wolves in a 120° cone in front of it. A wolf can only catch it from behind; if seen, the sheep runs. Prey vigilance against predator hunger.</p>
+      </div>
+      <dl class="x-facts"><div><dt><span lang="fr">0</span><span lang="en">0</span></dt><dd><span lang="fr">énergie nulle ou attrapé → Dead</span><span lang="en">no energy or caught → Dead</span></dd></div><div><dt><span lang="fr">1</span><span lang="en">1</span></dt><dd><span lang="fr">mouton qui voit un loup → Flee</span><span lang="en">sheep that sees a wolf → Flee</span></dd></div><div><dt><span lang="fr">2</span><span lang="en">2</span></dt><dd><span lang="fr">action en cours → même état</span><span lang="en">action in progress → same state</span></dd></div><div><dt><span lang="fr">3</span><span lang="en">3</span></dt><dd><span lang="fr">prêt et partenaire à moins de 3 m → Mate</span><span lang="en">ready and partner within 3 m → Mate</span></dd></div><div><dt><span lang="fr">4</span><span lang="en">4</span></dt><dd><span lang="fr">loup prêt, partenaire en vue → SeekMate</span><span lang="en">ready wolf, partner in sight → SeekMate</span></dd></div><div><dt><span lang="fr">5</span><span lang="en">5</span></dt><dd><span lang="fr">faim et nourriture en vue → Hunt / SearchFood</span><span lang="en">hungry and food in sight → Hunt / SearchFood</span></dd></div><div><dt><span lang="fr">6</span><span lang="en">6</span></dt><dd><span lang="fr">sinon → Wander</span><span lang="en">otherwise → Wander</span></dd></div></dl>
+    </div>
+  </div>
+</section>
+<section class="xs" id="code">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Architecture</span><span lang="en">Architecture</span>)</p><h2 lang="fr">Un script, <em>un rôle</em>.</h2><h2 lang="en">One script, <em>one job</em>.</h2></div>
+
+    <ol class="x-steps" style="--n:3"><li class="rv"><h4 lang="fr">Le cerveau</h4><h4 lang="en">The brain</h4><p lang="fr"><span class="x-code">AgentBehaviour</span>&nbsp;: choisit, change et exécute l’état. Seul script qui décide.</p><p lang="en"><span class="x-code">AgentBehaviour</span>: picks, changes and runs the state. The only script that decides.</p></li><li class="rv"><h4 lang="fr">Les yeux</h4><h4 lang="en">The eyes</h4><p lang="fr"><span class="x-code">AgentPerception</span>&nbsp;: voisins, loup en vue, herbe la plus proche, partenaire prêt.</p><p lang="en"><span class="x-code">AgentPerception</span>: neighbours, wolf in sight, nearest grass, ready partner.</p></li><li class="rv"><h4 lang="fr">Les jambes</h4><h4 lang="en">The legs</h4><p lang="fr"><span class="x-code">AgentMovement</span>&nbsp;: errer, poursuivre, fuir, rester dans le terrain.</p><p lang="en"><span class="x-code">AgentMovement</span>: wander, chase, flee, stay on the terrain.</p></li></ol>
+    <div style="margin-top:clamp(30px,4vw,50px)"><h3 style="font:400 30px/1.1 var(--display);margin-bottom:14px" lang="fr">Optimisations</h3><h3 style="font:400 30px/1.1 var(--display);margin-bottom:14px" lang="en">Optimisations</h3>
+    <dl class="x-facts"><div><dt><span lang="fr">Physique</span><span lang="en">Physics</span></dt><dd><span lang="fr"><span class="x-code">OverlapSphereNonAlloc</span> avec un tableau partagé&nbsp;: aucune allocation, pas de pics du ramasse-miettes</span><span lang="en"><span class="x-code">OverlapSphereNonAlloc</span> with one shared array: no allocation, no GC spikes</span></dd></div><div><dt><span lang="fr">Perception</span><span lang="en">Perception</span></dt><dd><span lang="fr">scan toutes les 0,1&nbsp;s avec départ aléatoire, pas à chaque image</span><span lang="en">scan every 0.1 s with a random start, not every frame</span></dd></div><div><dt><span lang="fr">Calques</span><span lang="en">Layers</span></dt><dd><span lang="fr">Animals et Food pour ne chercher que ce qui compte</span><span lang="en">Animals and Food so each search only sees what it needs</span></dd></div><div><dt><span lang="fr">Herbe</span><span lang="en">Grass</span></dt><dd><span lang="fr"><span class="x-code">Update</span> désactivé tant qu’une touffe a repoussé</span><span lang="en"><span class="x-code">Update</span> disabled while a tuft is grown</span></dd></div><div><dt><span lang="fr">Rendu</span><span lang="en">Rendering</span></dt><dd><span lang="fr">un matériau partagé + <span class="x-code">MaterialPropertyBlock</span> pour les barres d’énergie</span><span lang="en">one shared material + <span class="x-code">MaterialPropertyBlock</span> for energy bars</span></dd></div></dl></div>
+  </div>
+</section>
+
+<nav class="pn wrap" aria-label="Explorations">
+  <a href="../tir-a-la-corde/"><span class="mono mute">← <span lang="fr">Exploration précédente</span><span lang="en">Previous exploration</span></span><b><span lang="fr">Tir à la corde</span><span lang="en">Tug of war</span></b></a>
+  <a href="../image-in/"><span class="mono mute"><span lang="fr">Exploration suivante</span><span lang="en">Next exploration</span> →</span><b><span lang="fr">Image-in</span><span lang="en">Image-in</span></b></a>
+</nav>
+</main>
+
+<footer class="p-foot">
+  <div class="wrap">
+    <div class="row">
+      <h2><span lang="fr">Un stage R&amp;D <em>dès avril 2027</em>.</span><span lang="en">An R&amp;D internship <em>from April 2027</em>.</span></h2>
+      <div class="links" style="margin-top:0">
+        <a class="btn fill" href="mailto:benetreau7@gmail.com">benetreau7@gmail.com</a>
+        <a class="btn" href="../../#contact">Contact</a>
+      </div>
+    </div>
+    <div class="foot mono mute">
+      <span>© 2026 Pierre Bénétreau</span>
+      <a href="../../" style="text-decoration:none">← <span lang="fr">Tous les travaux</span><span lang="en">All work</span></a>
+      <a href="#top" style="text-decoration:none">↑ <span lang="fr">Haut de page</span><span lang="en">Back to top</span></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Fermer">×</button><div><img alt=""><p></p></div></div>
+
+<script src="../../assets/js/main.js" defer></script>
+<script src="../../assets/js/project.js" defer></script>
+<script src="../../assets/js/explore.js" defer></script>
+</body>
+</html>

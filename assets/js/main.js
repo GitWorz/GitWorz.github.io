@@ -267,7 +267,7 @@
     });
     const show = n => [Math.floor(n / 10), n % 10].forEach((d, i) => { for (const k in SEG) digits[i][k].style.opacity = DIG[d].includes(k) ? 1 : .08; });
     let n = 0; show(0);
-    const card = svg.closest('.board');
+    const card = svg.closest('.board, .xcard');
     card.addEventListener('click', () => { n = (n + 1) % 100; show(n); });
     card.style.cursor = 'pointer'; card.title = 'Cliquez pour compter / Click to count';
     if (!reduce) setInterval(() => { if (card.matches(':hover')) return; n = (n + 1) % 100; show(n); }, 900);

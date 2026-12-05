@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr" data-l="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>API wiki — Pierre Bénétreau</title>
+<meta name="description" content="Back-end de wiki en FastAPI : articles Markdown en fichiers, import Wikipédia, commentaires, validation Pydantic et rendu nettoyé par bleach.">
+<meta property="og:title" content="API wiki — Pierre Bénétreau">
+<meta property="og:description" content="Back-end de wiki en FastAPI : articles Markdown en fichiers, import Wikipédia, commentaires, validation Pydantic et rendu nettoyé par bleach.">
+<meta property="og:image" content="https://gitworz.github.io/assets/img/og.jpg">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#f1ece1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316170f'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f1ece1'%3EPB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<link rel="stylesheet" href="../../assets/css/explore.css">
+<script>
+(function(){var l;try{l=localStorage.getItem('pb-lang')}catch(e){}
+if(!l){l=(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en'}
+document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l;})();
+</script>
+</head>
+<body class="x-page" style="--x:#2a6fb0;--x-dark:#0b1420;--x-hi:#6ad3ff">
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="back mono" href="../../#explorations"><span class="arr">←</span> <span lang="fr">Explorations</span><span lang="en">Explorations</span></a>
+    <a class="mark" href="../../" aria-label="Pierre Bénétreau — accueil">PB<i>✳</i></a>
+    <nav class="nav mono" aria-label="Sections">
+      <a href="#endpoints"><span lang="fr">Routes</span><span lang="en">Routes</span></a>
+      <a href="#architecture"><span lang="fr">Architecture</span><span lang="en">Architecture</span></a>
+    </nav>
+    <div class="lang mono" role="group" aria-label="Langue / Language">
+      <button type="button" data-set="fr" aria-pressed="true"><span>FR</span></button>
+      <button type="button" data-set="en" aria-pressed="false"><span>EN</span></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<main id="top">
+<section class="x-hero" aria-label="Introduction">
+  <div class="wrap">
+    <div>
+      <div class="x-badges"><span class="x-badge fill"><i></i>Exploration 07 / 07</span><span class="x-badge"><span lang="fr">Projet web · back-end</span><span lang="en">Web project · back-end</span></span><span class="x-badge"><span lang="fr">2026</span><span lang="en">2026</span></span></div>
+      <h1><span lang="fr"><span class="l"><span>API</span></span><span class="l"><span><em>wiki</em></span></span></span><span lang="en"><span class="l"><span>Wiki</span></span><span class="l"><span><em>API</em></span></span></span></h1>
+      <p class="x-lede"><span lang="fr">Le back-end d’un wiki en FastAPI&nbsp;: des articles Markdown stockés en fichiers, un import Wikipédia, des commentaires, et la sécurité pensée dès le départ.</span><span lang="en">The back-end of a wiki in FastAPI: Markdown articles stored as files, a Wikipedia import, comments, and security built in from the start.</span></p>
+    </div>
+    <div><div class="x-lab" style="--x-hi:#6ad3ff"><pre class="x-pre" style="background:transparent;border:0;padding:0">$ uv run fastapi dev main.py
+
+<span class="k">GET</span>  /list
+<span class="k">GET</span>  /article/{url}
+<span class="k">POST</span> /create
+<span class="k">POST</span> /import-wikipedia
+<span class="k">PUT</span>  /article/{url}
+<span class="k">DEL</span>  /article/{url}
+<span class="k">GET</span>  /media/{file}
+<span class="k">POST</span> /comments</pre></div></div>
+    <dl class="meta">
+<div><dt class="mono mute"><span lang="fr">Framework</span><span lang="en">Framework</span></dt><dd>FastAPI, Pydantic</dd></div>
+<div><dt class="mono mute"><span lang="fr">Rendu</span><span lang="en">Rendering</span></dt><dd>markdown2 + bleach</dd></div>
+<div><dt class="mono mute"><span lang="fr">Stockage</span><span lang="en">Storage</span></dt><dd><span lang="fr">fichiers Markdown + métadonnées, corbeille</span><span lang="en">Markdown files + metadata, trash folder</span></dd></div>
+<div><dt class="mono mute"><span lang="fr">Code</span><span lang="en">Code</span></dt><dd><span>GitWorz/Backend-Pierre</span> <span class="mute">(<span lang="fr">dépôt privé</span><span lang="en">private repo</span>)</span></dd></div>
+    </dl>
+  </div>
+</section>
+<section class="xs" id="endpoints">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">À essayer</span><span lang="en">Try it</span>)</p><h2 lang="fr">Parcourez les <em>routes</em>.</h2><h2 lang="en">Browse the <em>routes</em>.</h2></div>
+
+    <div class="x-lab rv" id="api" style="--x-hi:#6ad3ff">
+      <div class="x-lab-top"><span><b>●</b> <span lang="fr">Explorateur d’API</span><span lang="en">API explorer</span></span><span><span lang="fr">Réponses d’exemple</span><span lang="en">Example responses</span></span></div>
+      <div class="api"><div class="api-list"><button type="button" data-ep="list"><span class="m get">GET</span>/list</button><button type="button" data-ep="get"><span class="m get">GET</span>/article/{url}</button><button type="button" data-ep="create"><span class="m post">POST</span>/create</button><button type="button" data-ep="wiki"><span class="m post">POST</span>/import-wikipedia</button><button type="button" data-ep="put"><span class="m put">PUT</span>/article/{url}</button><button type="button" data-ep="del"><span class="m del">DELETE</span>/article/{url}</button><button type="button" data-ep="media"><span class="m get">GET</span>/media/{file}</button><button type="button" data-ep="com"><span class="m post">POST</span>/comments</button></div><div class="api-out"></div></div>
+      <template data-ep="list"><span class="mono"><span class="m get">GET</span> /list</span><h4 lang="fr">Lister les articles</h4><h4 lang="en">List articles</h4><p lang="fr">Renvoie tous les articles avec leurs métadonnées (auteur, catégorie, tags, sources).</p><p lang="en">Returns every article with its metadata (author, category, tags, sources).</p><pre class="x-pre">[
+  {
+    <span class="k">"url"</span>: "exemple",
+    <span class="k">"title"</span>: "Exemple",
+    <span class="k">"author"</span>: "…",
+    <span class="k">"category"</span>: "…",
+    <span class="k">"tags"</span>: ["…"]
+  }
+]</pre></template><template data-ep="get"><span class="mono"><span class="m get">GET</span> /article/{url}</span><h4 lang="fr">Lire un article</h4><h4 lang="en">Read an article</h4><p lang="fr">Le Markdown est converti en HTML (markdown2) puis nettoyé avec bleach avant d’être renvoyé&nbsp;: pas de HTML injecté.</p><p lang="en">Markdown is converted to HTML (markdown2) then sanitised with bleach before it is returned: no injected HTML.</p><pre class="x-pre">{
+  <span class="k">"title"</span>: "Exemple",
+  <span class="k">"content"</span>: "&lt;h1&gt;…&lt;/h1&gt;&lt;p&gt;…&lt;/p&gt;",
+  <span class="k">"metadata"</span>: { … }
+}</pre></template><template data-ep="create"><span class="mono"><span class="m post">POST</span> /create</span><h4 lang="fr">Créer un article</h4><h4 lang="en">Create an article</h4><p lang="fr">Validation Pydantic&nbsp;: nom sans caractères interdits dans un nom de fichier, contenu ≤ 100&nbsp;000 caractères, 20 tags maximum. 409 si l’article existe déjà.</p><p lang="en">Pydantic validation: name without filename-forbidden characters, content ≤ 100,000 characters, 20 tags max. 409 if the article already exists.</p><pre class="x-pre"><span class="k">// corps</span>
+{
+  <span class="k">"name"</span>: "Mon article",
+  <span class="k">"content"</span>: "# Titre\n…",
+  <span class="k">"tags"</span>: ["…"]
+}</pre></template><template data-ep="wiki"><span class="mono"><span class="m post">POST</span> /import-wikipedia</span><h4 lang="fr">Importer depuis Wikipédia</h4><h4 lang="en">Import from Wikipedia</h4><p lang="fr">Récupère le résumé d’une page via l’API REST de Wikipédia et en fait un article, avec la source. 502 si Wikipédia ne répond pas.</p><p lang="en">Fetches a page summary through the Wikipedia REST API and turns it into an article, with its source. 502 if Wikipedia does not answer.</p><pre class="x-pre">{
+  <span class="k">"title"</span>: "…",
+  <span class="k">"language"</span>: "fr"
+}</pre></template><template data-ep="put"><span class="mono"><span class="m put">PUT</span> /article/{url}</span><h4 lang="fr">Modifier un article</h4><h4 lang="en">Edit an article</h4><p lang="fr">Remplace le contenu Markdown et, si fournis, les métadonnées.</p><p lang="en">Replaces the Markdown content and, if given, the metadata.</p><pre class="x-pre">{ <span class="k">"status"</span>: "updated" }</pre></template><template data-ep="del"><span class="mono"><span class="m del">DELETE</span> /article/{url}</span><h4 lang="fr">Supprimer</h4><h4 lang="en">Delete</h4><p lang="fr">L’article et ses métadonnées partent dans une corbeille, pas à la poubelle&nbsp;: rien n’est effacé définitivement.</p><p lang="en">The article and its metadata go to a trash folder, not to oblivion: nothing is permanently erased.</p><pre class="x-pre">{ <span class="k">"status"</span>: "deleted", <span class="k">"deleted"</span>: true }</pre></template><template data-ep="media"><span class="mono"><span class="m get">GET</span> /media/{file}</span><h4 lang="fr">Servir une image</h4><h4 lang="en">Serve an image</h4><p lang="fr">Ne sert que des images (gif, jpeg, png, webp) situées directement dans le dossier des articles&nbsp;: un chemin du type <span class="x-code">../</span> est refusé.</p><p lang="en">Only serves images (gif, jpeg, png, webp) located directly in the articles folder: a path like <span class="x-code">../</span> is refused.</p><pre class="x-pre">404 { <span class="k">"detail"</span>: "Media not found" }</pre></template><template data-ep="com"><span class="mono"><span class="m post">POST</span> /comments</span><h4 lang="fr">Commenter</h4><h4 lang="en">Comment</h4><p lang="fr">Commentaires partagés par tout le site, stockés en JSON, avec identifiant et date.</p><p lang="en">Site-wide comments stored as JSON, with an ID and a timestamp.</p><pre class="x-pre">{
+  <span class="k">"id"</span>: "uuid",
+  <span class="k">"author"</span>: "…",
+  <span class="k">"content"</span>: "…",
+  <span class="k">"createdAt"</span>: "2026-…"
+}</pre></template>
+    </div>
+  </div>
+</section>
+<section class="xs" id="architecture">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Architecture</span><span lang="en">Architecture</span>)</p><h2 lang="fr">Des couches <em>qui ne se mélangent pas</em>.</h2><h2 lang="en">Layers <em>that don’t mix</em>.</h2></div>
+
+    <ol class="x-steps" style="--n:4"><li class="rv"><h4 lang="fr">Routes</h4><h4 lang="en">Routes</h4><p lang="fr"><span class="x-code">main.py</span> ne fait que traduire HTTP&nbsp;: chaque erreur métier devient le bon code (400, 404, 409, 502).</p><p lang="en"><span class="x-code">main.py</span> only translates HTTP: each domain error becomes the right status (400, 404, 409, 502).</p></li><li class="rv"><h4 lang="fr">Service</h4><h4 lang="en">Service</h4><p lang="fr"><span class="x-code">ArticleService</span> porte la logique&nbsp;: création, import Wikipédia, rendu et nettoyage du Markdown.</p><p lang="en"><span class="x-code">ArticleService</span> holds the logic: creation, Wikipedia import, Markdown rendering and sanitising.</p></li><li class="rv"><h4 lang="fr">Dépôt</h4><h4 lang="en">Repository</h4><p lang="fr"><span class="x-code">ArticleRepository</span> lit et écrit les fichiers, et déplace les articles supprimés vers la corbeille.</p><p lang="en"><span class="x-code">ArticleRepository</span> reads and writes files, and moves deleted articles to the trash.</p></li><li class="rv"><h4 lang="fr">Modèles</h4><h4 lang="en">Models</h4><p lang="fr"><span class="x-code">models.py</span>&nbsp;: Pydantic valide chaque entrée avant qu’elle n’atteigne le disque.</p><p lang="en"><span class="x-code">models.py</span>: Pydantic validates every input before it reaches the disk.</p></li></ol>
+  </div>
+</section>
+
+<nav class="pn wrap" aria-label="Explorations">
+  <a href="../image-in/"><span class="mono mute">← <span lang="fr">Exploration précédente</span><span lang="en">Previous exploration</span></span><b><span lang="fr">Image-in</span><span lang="en">Image-in</span></b></a>
+  <a href="../../abat-jour/"><span class="mono mute"><span lang="fr">Exploration suivante</span><span lang="en">Next exploration</span> →</span><b><span lang="fr">Abat-jour modulaire</span><span lang="en">Modular lampshade</span></b></a>
+</nav>
+</main>
+
+<footer class="p-foot">
+  <div class="wrap">
+    <div class="row">
+      <h2><span lang="fr">Un stage R&amp;D <em>dès avril 2027</em>.</span><span lang="en">An R&amp;D internship <em>from April 2027</em>.</span></h2>
+      <div class="links" style="margin-top:0">
+        <a class="btn fill" href="mailto:benetreau7@gmail.com">benetreau7@gmail.com</a>
+        <a class="btn" href="../../#contact">Contact</a>
+      </div>
+    </div>
+    <div class="foot mono mute">
+      <span>© 2026 Pierre Bénétreau</span>
+      <a href="../../" style="text-decoration:none">← <span lang="fr">Tous les travaux</span><span lang="en">All work</span></a>
+      <a href="#top" style="text-decoration:none">↑ <span lang="fr">Haut de page</span><span lang="en">Back to top</span></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Fermer">×</button><div><img alt=""><p></p></div></div>
+
+<script src="../../assets/js/main.js" defer></script>
+<script src="../../assets/js/project.js" defer></script>
+<script src="../../assets/js/explore.js" defer></script>
+</body>
+</html>

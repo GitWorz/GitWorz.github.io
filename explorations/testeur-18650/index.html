@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr" data-l="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Testeur 18650 — Pierre Bénétreau</title>
+<meta name="description" content="Charge électronique active pour tester des cellules Li-ion 18650 : MOSFET IRLZ44N, LM358, shunt 0,1 Ω, thermistance NTC, PCB KiCad en T.">
+<meta property="og:title" content="Testeur 18650 — Pierre Bénétreau">
+<meta property="og:description" content="Charge électronique active pour tester des cellules Li-ion 18650 : MOSFET IRLZ44N, LM358, shunt 0,1 Ω, thermistance NTC, PCB KiCad en T.">
+<meta property="og:image" content="https://gitworz.github.io/assets/img/x/bat-3d-face.jpg">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#f1ece1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316170f'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f1ece1'%3EPB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<link rel="stylesheet" href="../../assets/css/explore.css">
+<script>
+(function(){var l;try{l=localStorage.getItem('pb-lang')}catch(e){}
+if(!l){l=(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en'}
+document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l;})();
+</script>
+</head>
+<body class="x-page" style="--x:#c2702a;--x-dark:#1d1510;--x-hi:#ffb547">
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="back mono" href="../../#explorations"><span class="arr">←</span> <span lang="fr">Explorations</span><span lang="en">Explorations</span></a>
+    <a class="mark" href="../../" aria-label="Pierre Bénétreau — accueil">PB<i>✳</i></a>
+    <nav class="nav mono" aria-label="Sections">
+      <a href="#principe"><span lang="fr">Principe</span><span lang="en">Idea</span></a>
+      <a href="#banc"><span lang="fr">Banc</span><span lang="en">Bench</span></a>
+      <a href="#carte"><span lang="fr">Carte</span><span lang="en">Board</span></a>
+    </nav>
+    <div class="lang mono" role="group" aria-label="Langue / Language">
+      <button type="button" data-set="fr" aria-pressed="true"><span>FR</span></button>
+      <button type="button" data-set="en" aria-pressed="false"><span>EN</span></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<main id="top">
+<section class="x-hero" aria-label="Introduction">
+  <div class="wrap">
+    <div>
+      <div class="x-badges"><span class="x-badge fill"><i></i>Exploration 03 / 07</span><span class="x-badge"><span lang="fr">Projet KiCad</span><span lang="en">KiCad project</span></span><span class="x-badge"><span lang="fr">2026</span><span lang="en">2026</span></span></div>
+      <h1><span lang="fr"><span class="l"><span>Testeur</span></span><span class="l"><span><em>18650</em></span></span></span><span lang="en"><span class="l"><span>18650</span></span><span class="l"><span><em>tester</em></span></span></span></h1>
+      <p class="x-lede"><span lang="fr">Une charge électronique active pour décharger une cellule Li-ion à courant constant et mesurer sa vraie capacité.</span><span lang="en">An active electronic load that discharges a Li-ion cell at constant current to measure its real capacity.</span></p>
+    </div>
+    <div><figure class="ph" style="--ar:838/684"><img src="../../assets/img/x/bat-3d-face.jpg" width="838" height="684" alt="Vue 3D KiCad du testeur avec le support de pile 18650" fetchpriority="high"></figure></div>
+    <dl class="meta">
+<div><dt class="mono mute"><span lang="fr">Type</span><span lang="en">Type</span></dt><dd><span lang="fr">Charge électronique active</span><span lang="en">Active electronic load</span></dd></div>
+<div><dt class="mono mute"><span lang="fr">Puissance</span><span lang="en">Power</span></dt><dd>IRLZ44N, shunt 0,1 Ω</dd></div>
+<div><dt class="mono mute"><span lang="fr">Mesures</span><span lang="en">Sensing</span></dt><dd>I_SENSE, V_SENSE, TEMP_SENSE</dd></div>
+<div><dt class="mono mute"><span lang="fr">Code</span><span lang="en">Code</span></dt><dd><span>GitWorz/Battery-Test</span> <span class="mute">(<span lang="fr">dépôt privé</span><span lang="en">private repo</span>)</span></dd></div>
+    </dl>
+  </div>
+</section>
+<section class="xs" id="principe">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Le principe</span><span lang="en">The idea</span>)</p><h2 lang="fr">Une boucle qui <em>tient le courant</em>.</h2><h2 lang="en">A loop that <em>holds the current</em>.</h2></div>
+
+    <div class="x-two">
+      <div class="x-prose">
+        <p class="big" lang="fr">Un microcontrôleur externe envoie une consigne en PWM. Filtrée en tension continue, elle pilote un ampli op qui ajuste la grille du MOSFET jusqu’à ce que la tension du shunt <em>égale la consigne</em>&nbsp;: le courant de décharge reste constant.</p><p class="big" lang="en">An external microcontroller sends a PWM setpoint. Filtered into a DC voltage, it drives an op-amp that adjusts the MOSFET gate until the shunt voltage <em>matches the setpoint</em>: the discharge current stays constant.</p>
+        <p lang="fr">La carte renvoie trois mesures analogiques&nbsp;: le courant (shunt), la tension de la cellule (pont diviseur) et sa température, lue par une thermistance NTC placée au centre du support, au contact de la pile.</p><p lang="en">The board returns three analog readings: current (shunt), cell voltage (divider) and temperature, read by an NTC thermistor placed at the centre of the holder, touching the cell.</p>
+      </div>
+      <dl class="x-facts"><div><dt><span lang="fr">Topologie</span><span lang="en">Topology</span></dt><dd><span lang="fr">commande côté bas (low-side)</span><span lang="en">low-side control</span></dd></div><div><dt><span lang="fr">Ampli op</span><span lang="en">Op-amp</span></dt><dd><span lang="fr">LM358&nbsp;: canal 1 asservit la grille, canal 2 en suiveur à la masse pour éviter les oscillations</span><span lang="en">LM358: channel 1 drives the gate, channel 2 as a grounded follower to avoid oscillation</span></dd></div><div><dt><span lang="fr">Consigne</span><span lang="en">Setpoint</span></dt><dd><span lang="fr">PWM filtrée par un passe-bas RC</span><span lang="en">PWM through an RC low-pass</span></dd></div><div><dt><span lang="fr">Sécurité</span><span lang="en">Safety</span></dt><dd><span lang="fr">NTC en pont diviseur au centre du support</span><span lang="en">NTC divider at the centre of the holder</span></dd></div><div><dt><span lang="fr">Interface</span><span lang="en">Interface</span></dt><dd><span lang="fr">connecteur 6 broches vers le microcontrôleur</span><span lang="en">6-pin header to the microcontroller</span></dd></div></dl>
+    </div>
+  </div>
+</section>
+<section class="xs" id="banc">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">À essayer</span><span lang="en">Try it</span>)</p><h2 lang="fr">Un banc de décharge, <em>simulé</em>.</h2><h2 lang="en">A discharge bench, <em>simulated</em>.</h2></div>
+
+    <div class="x-lab rv" id="bat">
+      <div class="x-lab-top"><span><b>●</b> <span lang="fr">Modèle de décharge — cellule 2600 mAh</span><span lang="en">Discharge model — 2600 mAh cell</span></span><span><span lang="fr">1 s à l’écran = 30 min de test</span><span lang="en">1 s on screen = 30 min of test</span></span></div>
+      <canvas aria-label="Courbe tension–capacité"></canvas>
+      <div class="x-readouts">
+        <div><span><span lang="fr">Tension</span><span lang="en">Voltage</span> (V)</span><b id="bat-v">4.20</b></div>
+        <div><span><span lang="fr">Courant</span><span lang="en">Current</span> (A)</span><b id="bat-ia">0.00</b></div>
+        <div><span><span lang="fr">Température</span><span lang="en">Temperature</span> (°C)</span><b id="bat-t">22.0</b></div>
+        <div><span><span lang="fr">Capacité</span><span lang="en">Capacity</span> (mAh)</span><b id="bat-c">0</b></div>
+      </div>
+      <div class="x-controls">
+        <label><span lang="fr">Consigne</span><span lang="en">Setpoint</span> <input type="range" id="bat-i" min="20" max="200" value="100"> <b id="bat-iv">1.00 A</b></label>
+        <button type="button" class="x-btn" id="bat-go" aria-pressed="false"><span>Lancer</span></button>
+      </div>
+      <p class="x-note"><span lang="fr">Modèle simplifié (résistance interne fixe, coupure à 3,0&nbsp;V) pour montrer ce que la carte mesure&nbsp;; ce ne sont pas des mesures réelles.</span><span lang="en">Simplified model (fixed internal resistance, 3.0 V cut-off) to show what the board measures; these are not real measurements.</span></p>
+    </div>
+  </div>
+</section>
+<section class="xs" id="carte">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">La carte</span><span lang="en">The board</span>)</p><h2 lang="fr">Une forme en T, <em>pensée pour la chaleur</em>.</h2><h2 lang="en">A T shape, <em>designed for heat</em>.</h2></div>
+
+    <div class="x-gal">
+      <div class="g w6 rv"><figure class="ph contain" style="aspect-ratio:613/562"><img src="../../assets/img/x/bat-schema.jpg" width="613" height="562" loading="lazy" alt="Schéma électrique KiCad du testeur"></figure>
+        <div class="cap"><span class="mono">Fig. 1</span><span lang="fr">Schéma&nbsp;: boucle de puissance, AOP, diviseurs, thermistance.</span><span lang="en">Schematic: power loop, op-amp, dividers, thermistor.</span></div></div>
+      <div class="g w6 rv"><figure class="ph contain" style="aspect-ratio:525/479"><img src="../../assets/img/x/bat-pcb.jpg" width="525" height="479" loading="lazy" alt="Routage KiCad en forme de T"></figure>
+        <div class="cap"><span class="mono">Fig. 2</span><span lang="fr">Routage&nbsp;: pistes de puissance 0,8&nbsp;mm, signaux 0,2&nbsp;mm.</span><span lang="en">Layout: 0.8 mm power tracks, 0.2 mm signals.</span></div></div>
+      <div class="g w6 rv"><figure class="ph" style="aspect-ratio:838/684"><img src="../../assets/img/x/bat-3d-face.jpg" width="838" height="684" loading="lazy" alt="Vue 3D face supérieure"></figure>
+        <div class="cap"><span class="mono">Fig. 3</span><span lang="fr">Face composants&nbsp;: tout en traversant.</span><span lang="en">Component side: all through-hole.</span></div></div>
+      <div class="g w6 rv"><figure class="ph" style="aspect-ratio:838/684"><img src="../../assets/img/x/bat-3d-dos.jpg" width="882" height="500" loading="lazy" alt="Vue 3D face inférieure"></figure>
+        <div class="cap"><span class="mono">Fig. 4</span><span lang="fr">Face soudures et profil mécanique.</span><span lang="en">Solder side and mechanical profile.</span></div></div>
+    </div>
+    <div style="margin-top:clamp(30px,4vw,56px)">
+    <ol class="x-steps" style="--n:3"><li class="rv"><h4 lang="fr">Séparer</h4><h4 lang="en">Separate</h4><p lang="fr">Le profil en T isole la zone qui chauffe (MOSFET, contrôle) de la zone qui stocke l’énergie (pile).</p><p lang="en">The T profile keeps the hot zone (MOSFET, control) apart from the energy zone (cell).</p></li><li class="rv"><h4 lang="fr">Dimensionner</h4><h4 lang="en">Size</h4><p lang="fr">Boucle de puissance en 0,8&nbsp;mm pour le courant de décharge, signaux en 0,2&nbsp;mm.</p><p lang="en">Power loop at 0.8 mm for the discharge current, signals at 0.2 mm.</p></li><li class="rv"><h4 lang="fr">Dissiper</h4><h4 lang="en">Dissipate</h4><p lang="fr">Plans de masse cuivre sur les deux faces&nbsp;: retour basse impédance et meilleure dissipation.</p><p lang="en">Copper ground pours on both sides: low-impedance return and better heat spreading.</p></li></ol>
+    </div>
+  </div>
+</section>
+
+<nav class="pn wrap" aria-label="Explorations">
+  <a href="../synthe/"><span class="mono mute">← <span lang="fr">Exploration précédente</span><span lang="en">Previous exploration</span></span><b><span lang="fr">Synthé logique</span><span lang="en">Logic-noise synth</span></b></a>
+  <a href="../tir-a-la-corde/"><span class="mono mute"><span lang="fr">Exploration suivante</span><span lang="en">Next exploration</span> →</span><b><span lang="fr">Tir à la corde</span><span lang="en">Tug of war</span></b></a>
+</nav>
+</main>
+
+<footer class="p-foot">
+  <div class="wrap">
+    <div class="row">
+      <h2><span lang="fr">Un stage R&amp;D <em>dès avril 2027</em>.</span><span lang="en">An R&amp;D internship <em>from April 2027</em>.</span></h2>
+      <div class="links" style="margin-top:0">
+        <a class="btn fill" href="mailto:benetreau7@gmail.com">benetreau7@gmail.com</a>
+        <a class="btn" href="../../#contact">Contact</a>
+      </div>
+    </div>
+    <div class="foot mono mute">
+      <span>© 2026 Pierre Bénétreau</span>
+      <a href="../../" style="text-decoration:none">← <span lang="fr">Tous les travaux</span><span lang="en">All work</span></a>
+      <a href="#top" style="text-decoration:none">↑ <span lang="fr">Haut de page</span><span lang="en">Back to top</span></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Fermer">×</button><div><img alt=""><p></p></div></div>
+
+<script src="../../assets/js/main.js" defer></script>
+<script src="../../assets/js/project.js" defer></script>
+<script src="../../assets/js/explore.js" defer></script>
+</body>
+</html>

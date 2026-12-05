@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/explore.css">
 <script>
 (function(){var l;try{l=localStorage.getItem('pb-lang')}catch(e){}
 if(!l){l=(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en'}
@@ -31,7 +32,8 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
     <a class="mark" href="#top" aria-label="Pierre Bénétreau">PB<i>✳</i></a>
     <div class="status mono"><span class="dot" aria-hidden="true"></span><span class="txt"><span lang="fr">Stage R&amp;D · avril 2027</span><span lang="en">R&amp;D internship · April 2027</span></span></div>
     <nav class="nav mono" aria-label="Navigation">
-      <a href="#index"><span lang="fr">Travaux</span><span lang="en">Work</span></a>
+      <a href="#index"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+      <a href="#explorations">Explorations</a>
       <a href="#parcours"><span lang="fr">Parcours</span><span lang="en">Path</span></a>
       <a href="#contact">Contact</a>
     </nav>
@@ -116,8 +118,8 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
 <!-- ═════════ INDEX ═════════ -->
 <section class="wrap" id="index" aria-label="Index">
   <div class="sec-head">
-    <p class="mono mute">(Index)</p>
-    <h2 lang="fr">Quatre travaux, <em>un fil</em>.</h2><h2 lang="en">Four works, <em>one thread</em>.</h2>
+    <p class="mono mute">(<span lang="fr">Projets</span><span lang="en">Projects</span>)</p>
+    <h2 lang="fr">Deux projets <em>de fond</em>.</h2><h2 lang="en">Two <em>in-depth</em> projects.</h2>
   </div>
   <div class="index">
     <a href="rugbycelium/" data-peek="assets/img/rc-plaque-1.jpg">
@@ -130,18 +132,68 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
       <span class="x mono mute"><span lang="fr">Biomédical · IA embarquée</span><span lang="en">Biomedical · Embedded AI</span></span>
       <span class="y mono mute">2026</span><span class="arr">↗</span>
     </a>
-    <a href="hardware/" data-peek="assets/img/son-carte.jpg">
-      <span class="mono mute">03</span><span class="t"><span lang="fr">Cartes &amp; systèmes</span><span lang="en">Boards &amp; systems</span><span class="d"><span lang="fr">Du breadboard au PCB&nbsp;: synthé logique et cartes.</span><span lang="en">From breadboard to PCB: logic synth and boards.</span></span></span>
-      <span class="x mono mute">KiCad · ESP32 · <span lang="fr">Analogique</span><span lang="en">Analog</span></span>
-      <span class="y mono mute">2025–26</span><span class="arr">↗</span>
-    </a>
-    <a href="abat-jour/" data-peek="abat-jour/img/final-1.jpg">
-      <span class="mono mute">04</span><span class="t"><span lang="fr">Abat-jour modulaire</span><span lang="en">Modular lampshade</span><span class="d"><span lang="fr">Un abat-jour né d’une seule pièce répétée.</span><span lang="en">A lampshade made from one repeated part.</span></span></span>
-      <span class="x mono mute"><span lang="fr">Design produit · Découpe laser</span><span lang="en">Product design · Laser cutting</span></span>
-      <span class="y mono mute">2026</span><span class="arr">↗</span>
-    </a>
   </div>
 </section>
+
+<!-- ═════════ EXPLORATIONS ═════════ -->
+<section class="sec wrap" id="explorations" aria-label="Explorations">
+  <div class="sec-head">
+    <p class="mono mute">(Explorations)</p>
+    <h2 lang="fr">Projets courts, <em>idées testées</em>.</h2><h2 lang="en">Short projects, <em>ideas tested</em>.</h2>
+  </div>
+  <p class="mute" style="max-width:56ch;margin:-10px 0 clamp(30px,4vw,50px)" lang="fr">Exercices de cours d’une semaine, prototypes et code&nbsp;: chacun a sa page, avec une démo à essayer.</p><p class="mute" style="max-width:56ch;margin:-10px 0 clamp(30px,4vw,50px)" lang="en">One-week course exercises, prototypes and code: each has its own page, with a demo to try.</p>
+  <div class="xgrid">
+    <a class="xcard rv" href="abat-jour/">
+      <div class="thumb"><img src="abat-jour/img/final-1.jpg" loading="lazy" alt=""></div>
+      <div class="top"><span>E01</span><span><span lang="fr">Cours · 1 semaine</span><span lang="en">Course · 1 week</span></span></div>
+      <h3><span><span lang="fr">Abat-jour modulaire</span><span lang="en">Modular lampshade</span></span><span class="arr">↗</span></h3>
+      <p lang="fr">Une seule pièce répétée, découpée au laser dans du carton.</p><p lang="en">One repeated part, laser-cut from cardboard.</p>
+    </a>
+    <a class="xcard rv" href="explorations/synthe/">
+      <div class="thumb"><img src="assets/img/x/syn-pcb-3d.jpg" loading="lazy" alt=""></div>
+      <div class="top"><span>E02</span><span><span lang="fr">Cours · ≈ 1 semaine</span><span lang="en">Course · ≈ 1 week</span></span></div>
+      <h3><span><span lang="fr">Synthé logique</span><span lang="en">Logic-noise synth</span></span><span class="arr">↗</span></h3>
+      <p lang="fr">Portes logiques qui oscillent, du breadboard au PCB.</p><p lang="en">Oscillating logic gates, from breadboard to PCB.</p>
+    </a>
+    <a class="xcard rv" href="explorations/testeur-18650/">
+      <div class="thumb"><img src="assets/img/x/bat-3d-face.jpg" loading="lazy" alt=""></div>
+      <div class="top"><span>E03</span><span>KiCad · 2026</span></div>
+      <h3><span><span lang="fr">Testeur 18650</span><span lang="en">18650 tester</span></span><span class="arr">↗</span></h3>
+      <p lang="fr">Charge active à courant constant pour mesurer une cellule.</p><p lang="en">Constant-current active load to measure a cell.</p>
+    </a>
+    <a class="xcard rv" href="explorations/tir-a-la-corde/">
+      <div class="thumb svg" style="background:#071417"><svg viewBox="0 0 220 110" fill="none" stroke="#7fe8ff" stroke-width="1.6"><rect x="10" y="22" width="78" height="66" rx="8"/><rect x="20" y="32" width="58" height="30" rx="2"/><path d="M26 47h46M26 50h46"/><rect x="45" y="43" width="6" height="11" fill="#7fe8ff"/><circle cx="34" cy="75" r="6"/><rect x="132" y="22" width="78" height="66" rx="8"/><rect x="142" y="32" width="58" height="30" rx="2"/><path d="M148 47h46M148 50h46"/><rect x="160" y="43" width="6" height="11" fill="#7fe8ff"/><circle cx="156" cy="75" r="6"/><path d="M96 46c8-8 20-8 28 0" stroke-dasharray="3 3"/></svg></div>
+      <div class="top"><span>E04</span><span>ESP32 · 2026</span></div>
+      <h3><span><span lang="fr">Tir à la corde</span><span lang="en">Tug of war</span></span><span class="arr">↗</span></h3>
+      <p lang="fr">Deux consoles ESP32 qui s’affrontent sans fil. Jouable.</p><p lang="en">Two ESP32 consoles playing wirelessly. Playable.</p>
+    </a>
+    <a class="xcard rv" href="explorations/proie-predateur/">
+      <div class="thumb svg" style="background:#1c3a26"><svg viewBox="0 0 220 150"><circle cx="14" cy="14" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="33" cy="14" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="52" cy="14" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="71" cy="14" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="90" cy="14" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="109" cy="14" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="128" cy="14" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="147" cy="14" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="166" cy="14" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="185" cy="14" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="204" cy="14" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="14" cy="33" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="33" cy="33" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="52" cy="33" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="71" cy="33" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="90" cy="33" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="109" cy="33" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="128" cy="33" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="147" cy="33" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="166" cy="33" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="185" cy="33" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="204" cy="33" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="14" cy="52" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="33" cy="52" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="52" cy="52" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="71" cy="52" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="90" cy="52" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="109" cy="52" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="128" cy="52" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="147" cy="52" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="166" cy="52" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="185" cy="52" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="204" cy="52" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="14" cy="71" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="33" cy="71" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="52" cy="71" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="71" cy="71" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="90" cy="71" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="109" cy="71" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="128" cy="71" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="147" cy="71" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="166" cy="71" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="185" cy="71" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="204" cy="71" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="14" cy="90" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="33" cy="90" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="52" cy="90" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="71" cy="90" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="90" cy="90" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="109" cy="90" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="128" cy="90" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="147" cy="90" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="166" cy="90" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="185" cy="90" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="204" cy="90" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="14" cy="109" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="33" cy="109" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="52" cy="109" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="71" cy="109" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="90" cy="109" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="109" cy="109" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="128" cy="109" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="147" cy="109" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="166" cy="109" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="185" cy="109" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="204" cy="109" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="14" cy="128" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="33" cy="128" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="52" cy="128" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="71" cy="128" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="90" cy="128" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="109" cy="128" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="128" cy="128" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="147" cy="128" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="166" cy="128" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="185" cy="128" r="2.8" fill="rgba(120,200,90,.55)"/><circle cx="204" cy="128" r="2.8" fill="rgba(120,200,90,.55)"/><path d="M130 78 L170 56 A46 46 0 0 1 174 102 Z" fill="rgba(255,207,74,.18)"/><ellipse cx="130" cy="78" rx="8" ry="6" fill="#f4f1e8"/><ellipse cx="96" cy="52" rx="6" ry="4.5" fill="#f4f1e8"/><ellipse cx="70" cy="104" rx="6" ry="4.5" fill="#f4f1e8"/><ellipse cx="48" cy="46" rx="9" ry="7" fill="#ff6b5b"/><ellipse cx="184" cy="122" rx="9" ry="7" fill="#ff6b5b"/></svg></div>
+      <div class="top"><span>E05</span><span><span lang="fr">Cours Unity · 2026</span><span lang="en">Unity course · 2026</span></span></div>
+      <h3><span><span lang="fr">Proie–prédateur</span><span lang="en">Predator–prey</span></span><span class="arr">↗</span></h3>
+      <p lang="fr">Écosystème Unity piloté par des machines à états.</p><p lang="en">A Unity ecosystem driven by state machines.</p>
+    </a>
+    <a class="xcard rv" href="explorations/image-in/">
+      <div class="thumb"><img src="assets/img/x/img-selective.jpg" loading="lazy" alt=""></div>
+      <div class="top"><span>E06</span><span>Python · 2026</span></div>
+      <h3><span><span lang="fr">Image-in</span><span lang="en">Image-in</span></span><span class="arr">↗</span></h3>
+      <p lang="fr">Moteur de calques et de filtres piloté par une config.</p><p lang="en">A config-driven layer and filter engine.</p>
+    </a>
+    <a class="xcard rv" href="explorations/wiki-api/">
+      <div class="thumb svg" style="background:#0b1420"><svg viewBox="0 0 220 130" font-family="Geist Mono,monospace" font-size="10"><text x="16" y="28" fill="#6ad3ff">GET</text><text x="54" y="28" fill="#cfe3d6">/list</text><text x="16" y="48" fill="#46e68c">POST</text><text x="54" y="48" fill="#cfe3d6">/create</text><text x="16" y="68" fill="#46e68c">POST</text><text x="54" y="68" fill="#cfe3d6">/import-wikipedia</text><text x="16" y="88" fill="#ffcf4a">PUT</text><text x="54" y="88" fill="#cfe3d6">/article/{url}</text><text x="16" y="108" fill="#ff6b5b">DEL</text><text x="54" y="108" fill="#cfe3d6">/article/{url}</text></svg></div>
+      <div class="top"><span>E07</span><span>FastAPI · 2026</span></div>
+      <h3><span><span lang="fr">API wiki</span><span lang="en">Wiki API</span></span><span class="arr">↗</span></h3>
+      <p lang="fr">Back-end FastAPI&nbsp;: Markdown, import Wikipédia, sécurité.</p><p lang="en">FastAPI back-end: Markdown, Wikipedia import, security.</p>
+    </a>
+    <div class="xcard static rv">
+      <div class="thumb svg" style="background:#16170f;color:#ff5240"><svg viewBox="0 0 220 110" id="seg" aria-hidden="true" style="width:80%"></svg></div>
+      <div class="top"><span>E08</span><span><span lang="fr">Cours · CMOS</span><span lang="en">Course · CMOS</span></span></div>
+      <h3><span><span lang="fr">Compteur 0–99</span><span lang="en">0–99 counter</span></span></h3>
+      <p lang="fr">Compteur de clics à deux digits en logique CMOS (CD4033B), sur afficheurs 7 segments.</p><p lang="en">Two-digit click counter in CMOS logic (CD4033B), on 7-segment displays.</p>
+    </div>
+  </div>
+</section>
+
 <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
 
 <!-- ═════════ PARCOURS ═════════ -->

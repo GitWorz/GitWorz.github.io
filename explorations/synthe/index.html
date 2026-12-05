@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr" data-l="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Synthé logique — Pierre Bénétreau</title>
+<meta name="description" content="Synthétiseur génératif en portes logiques (74HC14, 74HC595) : breadboard, carte soudée, puis PCB KiCad 100 × 100 mm. Cours Circuits, ESILV.">
+<meta property="og:title" content="Synthé logique — Pierre Bénétreau">
+<meta property="og:description" content="Synthétiseur génératif en portes logiques (74HC14, 74HC595) : breadboard, carte soudée, puis PCB KiCad 100 × 100 mm. Cours Circuits, ESILV.">
+<meta property="og:image" content="https://gitworz.github.io/assets/img/x/syn-pcb-3d.jpg">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#f1ece1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316170f'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f1ece1'%3EPB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<link rel="stylesheet" href="../../assets/css/explore.css">
+<script>
+(function(){var l;try{l=localStorage.getItem('pb-lang')}catch(e){}
+if(!l){l=(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en'}
+document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l;})();
+</script>
+</head>
+<body class="x-page" style="--x:#b8622a;--x-dark:#122a1f;--x-hi:#ff9a4d">
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="back mono" href="../../#explorations"><span class="arr">←</span> <span lang="fr">Explorations</span><span lang="en">Explorations</span></a>
+    <a class="mark" href="../../" aria-label="Pierre Bénétreau — accueil">PB<i>✳</i></a>
+    <nav class="nav mono" aria-label="Sections">
+      <a href="#principe"><span lang="fr">Principe</span><span lang="en">Idea</span></a>
+      <a href="#ecouter"><span lang="fr">Écouter</span><span lang="en">Listen</span></a>
+      <a href="#etapes"><span lang="fr">Étapes</span><span lang="en">Steps</span></a>
+      <a href="#v2"><span lang="fr">PCB</span><span lang="en">PCB</span></a>
+    </nav>
+    <div class="lang mono" role="group" aria-label="Langue / Language">
+      <button type="button" data-set="fr" aria-pressed="true"><span>FR</span></button>
+      <button type="button" data-set="en" aria-pressed="false"><span>EN</span></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<main id="top">
+<section class="x-hero" aria-label="Introduction">
+  <div class="wrap">
+    <div>
+      <div class="x-badges"><span class="x-badge fill"><i></i>Exploration 02 / 07</span><span class="x-badge"><span lang="fr">Cours Circuits · ESILV</span><span lang="en">Circuits course · ESILV</span></span><span class="x-badge"><span lang="fr">≈ 1 semaine</span><span lang="en">≈ 1 week</span></span></div>
+      <h1><span lang="fr"><span class="l"><span>Synthé</span></span><span class="l"><span><em>logique</em></span></span></span><span lang="en"><span class="l"><span>Logic-noise</span></span><span class="l"><span><em>synth</em></span></span></span></h1>
+      <p class="x-lede"><span lang="fr">Des portes logiques qui oscillent, un registre à décalage qui compose&nbsp;: un synthé génératif, du breadboard au PCB.</span><span lang="en">Logic gates that oscillate, a shift register that composes: a generative synth, from breadboard to PCB.</span></p>
+    </div>
+    <div><figure class="ph" style="--ar:4/5"><img src="../../assets/img/x/syn-pcb-3d.jpg" width="940" height="916" alt="Vue 3D KiCad du PCB du synthétiseur" fetchpriority="high" style="object-fit:contain;background:#fff"></figure></div>
+    <dl class="meta">
+<div><dt class="mono mute"><span lang="fr">Cadre</span><span lang="en">Context</span></dt><dd><span lang="fr">Logic Noise Workshop, cours Circuits</span><span lang="en">Logic Noise Workshop, Circuits course</span></dd></div>
+<div><dt class="mono mute"><span lang="fr">Outils</span><span lang="en">Tools</span></dt><dd>Tinkercad, KiCad, <span lang="fr">fer à souder, oscilloscope</span><span lang="en">soldering iron, oscilloscope</span></dd></div>
+<div><dt class="mono mute"><span lang="fr">Composants</span><span lang="en">Parts</span></dt><dd>74HC14, 74HC595, 741</dd></div>
+<div><dt class="mono mute"><span lang="fr">Code</span><span lang="en">Code</span></dt><dd><a href="https://github.com/GitWorz/logic-noise-synth" target="_blank" rel="noopener">GitWorz/logic-noise-synth ↗</a></dd></div>
+    </dl>
+  </div>
+</section>
+<section class="xs" id="principe">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Le principe</span><span lang="en">The idea</span>)</p><h2 lang="fr">Faire <em>chanter</em> des portes logiques.</h2><h2 lang="en">Making logic gates <em>sing</em>.</h2></div>
+
+    <div class="x-two">
+      <div class="x-prose">
+        <p class="big" lang="fr">Un inverseur rebouclé sur lui-même par une résistance, avec un condensateur à la masse, devient un <em>oscillateur</em>&nbsp;: le potentiomètre règle la hauteur, le condensateur la gamme.</p><p class="big" lang="en">An inverter fed back on itself through a resistor, with a capacitor to ground, becomes an <em>oscillator</em>: the pot sets the pitch, the capacitor sets the range.</p>
+        <p lang="fr">Deux oscillateurs de plus servent d’horloge et de données à un registre à décalage 74HC595. Comme leurs fréquences n’ont aucun rapport, le motif de bits qui défile est quasi aléatoire et change sans cesse&nbsp;: trois sons libres deviennent un rythme génératif.</p><p lang="en">Two more oscillators act as clock and data for a 74HC595 shift register. Because their rates are unrelated, the bit pattern moving through it is quasi-random and keeps evolving: three free tones become a generative rhythm.</p>
+      </div>
+      <dl class="x-facts"><div><dt><span lang="fr">Fréquence</span><span lang="en">Frequency</span></dt><dd><span class="x-code">f ≈ k / RC</span>, 0,2 &lt; k &lt; 1</dd></div><div><dt><span lang="fr">µF</span><span lang="en">µF</span></dt><dd><span lang="fr">rythme (quelques Hz)</span><span lang="en">rhythm (a few Hz)</span></dd></div><div><dt><span lang="fr">≤ 100 nF</span><span lang="en">≤ 100 nF</span></dt><dd><span lang="fr">tons audibles</span><span lang="en">audible tones</span></dd></div><div><dt><span lang="fr">Mixage</span><span lang="en">Mixing</span></dt><dd><span lang="fr">3 résistances en somme passive, liaison capacitive</span><span lang="en">3 resistors, passive sum, AC-coupled</span></dd></div><div><dt><span lang="fr">Sortie</span><span lang="en">Output</span></dt><dd><span lang="fr">ampli op 741 → piézo / haut-parleur</span><span lang="en">741 op-amp → piezo / speaker</span></dd></div></dl>
+    </div>
+  </div>
+</section>
+<section class="xs" id="ecouter">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">À essayer</span><span lang="en">Try it</span>)</p><h2 lang="fr">Tournez les <em>potentiomètres</em>.</h2><h2 lang="en">Turn the <em>pots</em>.</h2></div>
+    <div class="synth">
+      <div class="synth-box rv" id="synth">
+        <div class="synth-top mono"><span>LOGIC-NOISE · 74HC14 · 74HC595</span>
+          <button type="button" class="play" aria-pressed="false"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg><span class="play-l">Écouter</span></button></div>
+        <div class="leds seq" aria-label="LED du séquenceur"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="knobs">
+          <label class="knob"><span class="mono"><span lang="fr">Osc. 1</span><span lang="en">Osc. 1</span></span><input type="range" min="0" max="100" value="30"></label><label class="knob"><span class="mono"><span lang="fr">Osc. 2</span><span lang="en">Osc. 2</span></span><input type="range" min="0" max="100" value="55"></label><label class="knob"><span class="mono"><span lang="fr">Osc. 3</span><span lang="en">Osc. 3</span></span><input type="range" min="0" max="100" value="80"></label><label class="knob"><span class="mono"><span lang="fr">Horloge</span><span lang="en">Clock</span></span><input type="range" min="0" max="100" value="40"></label>
+        </div>
+        <div class="synth-top mono" style="margin-top:22px"><span><span lang="fr">Activité</span><span lang="en">Activity</span></span><div class="leds act" style="margin:0"><i></i><i></i><i></i><i></i></div></div>
+      </div>
+      <div class="synth-text rv d1">
+        <span class="mono mute"><span lang="fr">Modèle interactif</span><span lang="en">Interactive model</span></span>
+        <h3 lang="fr">Un synthé <em class="it">en logique pure</em>.</h3><h3 lang="en">A synth <em class="it">in pure logic</em>.</h3>
+        <p lang="fr">Des inverseurs à trigger de Schmitt 74HC14 oscillent en signaux carrés&nbsp;; un registre à décalage 74HC595, cadencé par un oscillateur d’horloge et nourri par un oscillateur de données, décide quelles voix jouent. Le rythme est génératif.</p><p lang="en">74HC14 Schmitt-trigger inverters oscillate as square waves; a 74HC595 shift register, clocked by one oscillator and fed by another, decides which voices play. The rhythm is generative.</p>
+        <p lang="fr">Ce modèle reproduit ce principe dans le navigateur&nbsp;: tournez les potentiomètres, puis appuyez sur Écouter (volume modéré).</p><p lang="en">This model reproduces the principle in the browser: turn the pots, then press Listen (moderate volume).</p>
+        <dl class="specs">
+          <div><dt><span lang="fr">Oscillateurs</span><span lang="en">Oscillators</span></dt><dd><span lang="fr">Modèle : 3 voix + horloge + données</span><span lang="en">Model: 3 voices + clock + data</span></dd></div>
+          <div><dt><span lang="fr">Séquenceur</span><span lang="en">Sequencer</span></dt><dd>74HC595, <span lang="fr">7 LED</span><span lang="en">7 LEDs</span></dd></div>
+          <div><dt><span lang="fr">Sortie</span><span lang="en">Output</span></dt><dd><span lang="fr">Ampli op 741, piézo</span><span lang="en">741 op-amp, piezo</span></dd></div>
+          <div><dt><span lang="fr">Réglages</span><span lang="en">Controls</span></dt><dd><span lang="fr">4 potentiomètres 10 kΩ</span><span lang="en">4 × 10 kΩ pots</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="xs" id="etapes">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Fabrication</span><span lang="en">Build</span>)</p><h2 lang="fr">Du breadboard <em>au son</em>.</h2><h2 lang="en">From breadboard <em>to sound</em>.</h2></div>
+    <div class="steps">
+      <div class="step rv"><figure class="ph"><img src="../../assets/img/son-breadboard.jpg" width="584" height="769" loading="lazy" alt="Prototype du synthétiseur sur breadboard"></figure>
+        <div class="cap"><span class="mono">01 — Breadboard</span></div>
+        <h4 lang="fr">Prototyper</h4><h4 lang="en">Prototype</h4>
+        <p lang="fr">Potentiomètres, ampli op et LED de contrôle câblés sur breadboard pour valider le schéma.</p>
+        <p lang="en">Potentiometers, op-amp and indicator LEDs wired on breadboard to validate the schematic.</p></div>
+      <div class="step rv d1"><figure class="ph"><img src="../../assets/img/son-carte.jpg" width="1350" height="1800" loading="lazy" alt="Carte à pastilles soudée, vue de dessus"></figure>
+        <div class="cap"><span class="mono">02 — <span lang="fr">Carte</span><span lang="en">Perfboard</span></span></div>
+        <h4 lang="fr">Souder</h4><h4 lang="en">Solder</h4>
+        <p lang="fr">Report sur carte à pastilles&nbsp;: implantation compacte, réglages en façade.</p>
+        <p lang="en">Moved to perfboard: compact layout, controls on top.</p></div>
+      <div class="step rv d2"><figure class="ph"><img src="../../assets/img/son-hautparleur.jpg" width="1350" height="1800" loading="lazy" alt="Carte finale reliée à un haut-parleur"></figure>
+        <div class="cap"><span class="mono">03 — <span lang="fr">Son</span><span lang="en">Sound</span></span></div>
+        <h4 lang="fr">Faire chanter</h4><h4 lang="en">Make it sing</h4>
+        <p lang="fr">Sortie haut-parleur. Le schéma est ensuite repris en PCB KiCad double face de 100 × 100 mm.</p>
+        <p lang="en">Speaker output. The schematic then became a 100 × 100 mm double-sided KiCad PCB.</p></div>
+    </div>
+    <div class="x-gal" style="margin-top:clamp(14px,2vw,26px)">
+      <div class="g w4 rv"><figure class="ph contain" style="aspect-ratio:1/1"><img src="../../assets/img/x/syn-tinkercad.jpg" width="742" height="745" loading="lazy" alt="Schéma de câblage Tinkercad du synthé"></figure>
+        <div class="cap"><span class="mono">Tinkercad</span><span lang="fr">Le montage Tinkercad, alimenté par un Arduino (sans code).</span><span lang="en">The Tinkercad build, powered by an Arduino (no code).</span></div></div>
+      <div class="g w8 rv"><figure class="ph contain" style="aspect-ratio:1210/935"><img src="../../assets/img/x/syn-schema.jpg" width="1210" height="935" loading="lazy" alt="Schéma électrique généré par Tinkercad"></figure>
+        <div class="cap"><span class="mono">Tinkercad</span><span lang="fr">Le schéma généré, base de la version KiCad.</span><span lang="en">The generated schematic, the basis for the KiCad version.</span></div></div>
+    </div>
+  </div>
+</section>
+<section class="xs" id="v2">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Version 2</span><span lang="en">Version 2</span>)</p><h2 lang="fr">Le même circuit, <em>en PCB</em>.</h2><h2 lang="en">The same circuit, <em>as a PCB</em>.</h2></div>
+
+    <div class="x-gal">
+      <div class="g w6 rv"><figure class="ph contain" style="aspect-ratio:1/1"><img src="../../assets/img/x/syn-pcb-layout.jpg" width="842" height="838" loading="lazy" alt="Routage KiCad du PCB 100 × 100 mm"></figure>
+        <div class="cap"><span class="mono">KiCad</span><span lang="fr">Routage double face, plans de masse sur les deux couches.</span><span lang="en">Double-sided layout, ground pours on both layers.</span></div></div>
+      <div class="g w6 rv"><figure class="ph contain" style="aspect-ratio:1/1"><img src="../../assets/img/x/syn-pcb-3d.jpg" width="940" height="916" loading="lazy" alt="Vue 3D du PCB"></figure>
+        <div class="cap"><span class="mono">KiCad 3D</span><span lang="fr">Vue 3D&nbsp;: 7 LED de séquenceur, 4 LED d’activité, 4 potentiomètres.</span><span lang="en">3D view: 7 sequencer LEDs, 4 activity LEDs, 4 pots.</span></div></div>
+    </div>
+    <div class="x-two" style="margin-top:clamp(30px,4vw,56px)">
+      <div><h3 style="font:400 30px/1.1 var(--display);margin-bottom:14px" lang="fr">Ce que la V2 ajoute</h3><h3 style="font:400 30px/1.1 var(--display);margin-bottom:14px" lang="en">What V2 adds</h3>
+      <ol class="x-steps" style="--n:1"><li class="rv"><h4 lang="fr">Séquenceur visible</h4><h4 lang="en">Visible sequencer</h4><p lang="fr">7 LED sur Q0–Q6 du 74HC595&nbsp;: on voit le rythme autant qu’on l’entend.</p><p lang="en">7 LEDs on the 74HC595 Q0–Q6: the rhythm is seen as well as heard.</p></li><li class="rv"><h4 lang="fr">Activité</h4><h4 lang="en">Activity</h4><p lang="fr">Une LED par oscillateur donne le tempo de chacun.</p><p lang="en">One LED per oscillator shows each one’s tempo.</p></li><li class="rv"><h4 lang="fr">Autonome</h4><h4 lang="en">Standalone</h4><p lang="fr">L’Arduino remplacé par un connecteur 3,3&nbsp;V / GND, 4 trous M3.</p><p lang="en">The Arduino replaced by a 3.3 V / GND header, 4 M3 holes.</p></li></ol></div>
+      <div><h3 style="font:400 30px/1.1 var(--display);margin-bottom:14px" lang="fr">Corrigé en passant à KiCad</h3><h3 style="font:400 30px/1.1 var(--display);margin-bottom:14px" lang="en">Fixed on the way to KiCad</h3>
+      <dl class="x-facts"><div><dt><span lang="fr">LED</span><span lang="en">LEDs</span></dt><dd><span lang="fr">résistances série ajoutées (220 Ω, 47 Ω pour les bleues)</span><span lang="en">series resistors added (220 Ω, 47 Ω for blue)</span></dd></div><div><dt><span lang="fr">Ampli op</span><span lang="en">Op-amp</span></dt><dd><span lang="fr">brochage corrigé (V+ broche 7, sortie broche 6)</span><span lang="en">pinout fixed (V+ pin 7, output pin 6)</span></dd></div><div><dt><span lang="fr">74HC14</span><span lang="en">74HC14</span></dt><dd><span lang="fr">entrées inutilisées reliées à la masse</span><span lang="en">unused inputs tied to ground</span></dd></div><div><dt><span lang="fr">Découplage</span><span lang="en">Decoupling</span></dt><dd><span lang="fr">100 nF au plus près des circuits intégrés</span><span lang="en">100 nF next to the ICs</span></dd></div><div><dt><span lang="fr">Carte</span><span lang="en">Board</span></dt><dd><span lang="fr">100 × 100 mm, FR-4 1,6 mm, pistes 0,4 mm, tout traversant</span><span lang="en">100 × 100 mm, 1.6 mm FR-4, 0.4 mm tracks, all through-hole</span></dd></div></dl></div>
+    </div>
+  </div>
+</section>
+
+<nav class="pn wrap" aria-label="Explorations">
+  <a href="../../abat-jour/"><span class="mono mute">← <span lang="fr">Exploration précédente</span><span lang="en">Previous exploration</span></span><b><span lang="fr">Abat-jour modulaire</span><span lang="en">Modular lampshade</span></b></a>
+  <a href="../testeur-18650/"><span class="mono mute"><span lang="fr">Exploration suivante</span><span lang="en">Next exploration</span> →</span><b><span lang="fr">Testeur 18650</span><span lang="en">18650 tester</span></b></a>
+</nav>
+</main>
+
+<footer class="p-foot">
+  <div class="wrap">
+    <div class="row">
+      <h2><span lang="fr">Un stage R&amp;D <em>dès avril 2027</em>.</span><span lang="en">An R&amp;D internship <em>from April 2027</em>.</span></h2>
+      <div class="links" style="margin-top:0">
+        <a class="btn fill" href="mailto:benetreau7@gmail.com">benetreau7@gmail.com</a>
+        <a class="btn" href="../../#contact">Contact</a>
+      </div>
+    </div>
+    <div class="foot mono mute">
+      <span>© 2026 Pierre Bénétreau</span>
+      <a href="../../" style="text-decoration:none">← <span lang="fr">Tous les travaux</span><span lang="en">All work</span></a>
+      <a href="#top" style="text-decoration:none">↑ <span lang="fr">Haut de page</span><span lang="en">Back to top</span></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Fermer">×</button><div><img alt=""><p></p></div></div>
+
+<script src="../../assets/js/main.js" defer></script>
+<script src="../../assets/js/project.js" defer></script>
+<script src="../../assets/js/explore.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr" data-l="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Image-in — Pierre Bénétreau</title>
+<meta name="description" content="Image-in : moteur de composition d’images en Python (Pillow) piloté par une configuration JSONC — calques, filtres, modes de fusion. Atelier interactif.">
+<meta property="og:title" content="Image-in — Pierre Bénétreau">
+<meta property="og:description" content="Image-in : moteur de composition d’images en Python (Pillow) piloté par une configuration JSONC — calques, filtres, modes de fusion. Atelier interactif.">
+<meta property="og:image" content="https://gitworz.github.io/assets/img/x/img-selective.jpg">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#f1ece1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316170f'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f1ece1'%3EPB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<link rel="stylesheet" href="../../assets/css/explore.css">
+<script>
+(function(){var l;try{l=localStorage.getItem('pb-lang')}catch(e){}
+if(!l){l=(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en'}
+document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l;})();
+</script>
+</head>
+<body class="x-page" style="--x:#c23a7a;--x-dark:#1a0d14;--x-hi:#ff7ab6">
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="back mono" href="../../#explorations"><span class="arr">←</span> <span lang="fr">Explorations</span><span lang="en">Explorations</span></a>
+    <a class="mark" href="../../" aria-label="Pierre Bénétreau — accueil">PB<i>✳</i></a>
+    <nav class="nav mono" aria-label="Sections">
+      <a href="#atelier"><span lang="fr">Atelier</span><span lang="en">Lab</span></a>
+      <a href="#moteur"><span lang="fr">Moteur</span><span lang="en">Engine</span></a>
+      <a href="#galerie"><span lang="fr">Résultats</span><span lang="en">Results</span></a>
+    </nav>
+    <div class="lang mono" role="group" aria-label="Langue / Language">
+      <button type="button" data-set="fr" aria-pressed="true"><span>FR</span></button>
+      <button type="button" data-set="en" aria-pressed="false"><span>EN</span></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<main id="top">
+<section class="x-hero" aria-label="Introduction">
+  <div class="wrap">
+    <div>
+      <div class="x-badges"><span class="x-badge fill"><i></i>Exploration 06 / 07</span><span class="x-badge"><span lang="fr">Projet Python</span><span lang="en">Python project</span></span><span class="x-badge"><span lang="fr">2026</span><span lang="en">2026</span></span></div>
+      <h1><span lang="fr"><span class="l"><span>Image-<em>in</em></span></span></span><span lang="en"><span class="l"><span>Image-<em>in</em></span></span></span></h1>
+      <p class="x-lede"><span lang="fr">Un moteur de composition d’images piloté par un fichier de configuration&nbsp;: des calques, des filtres, des modes de fusion.</span><span lang="en">An image-compositing engine driven by a config file: layers, filters and blend modes.</span></p>
+    </div>
+    <div><figure class="ph" style="--ar:3/4"><img src="../../assets/img/x/img-selective.jpg" width="1200" height="1600" alt="Kiosque parisien en noir et blanc, rouge conservé par le filtre de couleur sélective" fetchpriority="high"></figure></div>
+    <dl class="meta">
+<div><dt class="mono mute"><span lang="fr">Langage</span><span lang="en">Language</span></dt><dd>Python 3.14, uv</dd></div>
+<div><dt class="mono mute"><span lang="fr">Bibliothèque</span><span lang="en">Library</span></dt><dd>Pillow</dd></div>
+<div><dt class="mono mute"><span lang="fr">Entrée</span><span lang="en">Input</span></dt><dd><span lang="fr">configuration JSONC</span><span lang="en">JSONC config</span></dd></div>
+<div><dt class="mono mute"><span lang="fr">Code</span><span lang="en">Code</span></dt><dd><span>GitWorz/Image-in</span> <span class="mute">(<span lang="fr">dépôt privé</span><span lang="en">private repo</span>)</span></dd></div>
+    </dl>
+  </div>
+</section>
+<section class="xs" id="atelier">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">À essayer</span><span lang="en">Try it</span>)</p><h2 lang="fr">Empilez les <em>filtres</em>.</h2><h2 lang="en">Stack the <em>filters</em>.</h2></div>
+
+    <div class="x-lab rv" id="imgin" data-src="../../assets/img/x/img-kiosque.jpg" style="--x-hi:#ff7ab6">
+      <div class="x-lab-top"><span><b>●</b> <span lang="fr">Pipeline de filtres</span><span lang="en">Filter pipeline</span></span><span><span lang="fr">La config se met à jour en direct</span><span lang="en">The config updates live</span></span></div>
+      <div class="x-two" style="gap:18px">
+        <canvas aria-label="Image filtrée" style="height:auto"></canvas>
+        <div>
+          <div class="x-controls" style="flex-direction:column;align-items:flex-start;margin-top:0;gap:12px">
+            <label><input type="checkbox" data-f="contrast" checked> <span lang="fr">Contraste</span><span lang="en">Contrast</span> <input type="range" data-p="contrast" min="0" max="100" value="70"></label>
+            <label><input type="checkbox" data-f="saturation"> <span lang="fr">Saturation</span><span lang="en">Saturation</span> <input type="range" data-p="saturation" min="0" max="100" value="50"></label>
+            <label><input type="checkbox" data-f="selectivecolor"> <span lang="fr">Couleur sélective (rouge)</span><span lang="en">Selective colour (red)</span></label>
+            <label><input type="checkbox" data-f="grayscale"> <span lang="fr">Niveaux de gris</span><span lang="en">Grayscale</span></label>
+            <label><input type="checkbox" data-f="invert"> <span lang="fr">Inversion</span><span lang="en">Invert</span></label>
+            <label><input type="checkbox" data-f="centercirclefocus"> <span lang="fr">Mise au point centrale</span><span lang="en">Centre focus</span> <input type="range" data-p="centercirclefocus" min="10" max="100" value="50"></label>
+          </div>
+          <pre class="x-pre" style="margin-top:16px" aria-label="Configuration générée"></pre>
+        </div>
+      </div>
+      <p class="x-note"><span lang="fr">Réécriture en JavaScript des filtres principaux, appliqués dans l’ordre, comme le moteur Python le fait pour chaque calque.</span><span lang="en">JavaScript rewrite of the main filters, applied in order, as the Python engine does for each layer.</span></p>
+    </div>
+  </div>
+</section>
+<section class="xs" id="moteur">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Le moteur</span><span lang="en">The engine</span>)</p><h2 lang="fr">Une config, <em>une image</em>.</h2><h2 lang="en">One config, <em>one image</em>.</h2></div>
+
+    <div class="x-two">
+      <div class="x-prose">
+        <p class="big" lang="fr">Chaque calque désigne une image, une liste de filtres appliqués <em>dans l’ordre</em>, un mode de fusion et une opacité. Le moteur filtre puis superpose les calques et écrit le résultat.</p><p class="big" lang="en">Each layer names an image, a list of filters applied <em>in order</em>, a blend mode and an opacity. The engine filters, then stacks the layers and writes the result.</p>
+        <p lang="fr">Les filtres respectent un même contrat, <span class="x-code">Filter.apply()</span>, et sont déclarés explicitement dans des registres&nbsp;: ajouter un filtre ne touche pas au moteur.</p><p lang="en">Filters follow one contract, <span class="x-code">Filter.apply()</span>, and are declared explicitly in registries: adding a filter does not touch the engine.</p>
+      </div>
+      <dl class="x-facts"><div><dt><span lang="fr">Filtres</span><span lang="en">Filters</span></dt><dd>contrast, saturation, blend, splitblend, selectivecolor, centercirclefocus, brightness, grayscale, gaussian_blur, invert</dd></div><div><dt><span lang="fr">Fusion</span><span lang="en">Blending</span></dt><dd>Normal, Multiply, Lighter, Overlay, Difference</dd></div><div><dt><span lang="fr">Config</span><span lang="en">Config</span></dt><dd><span lang="fr">JSONC, commentaires acceptés, chemins relatifs au fichier</span><span lang="en">JSONC, comments allowed, paths relative to the file</span></dd></div><div><dt><span lang="fr">Code</span><span lang="en">Code</span></dt><dd><span class="x-code">engine</span> · <span class="x-code">configuration</span> · <span class="x-code">filter_registry</span> · <span class="x-code">blend_registry</span></dd></div></dl>
+    </div>
+  </div>
+</section>
+<section class="xs" id="galerie">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Résultats</span><span lang="en">Results</span>)</p><h2 lang="fr">Un kiosque, <em>quatre filtres</em>.</h2><h2 lang="en">One kiosk, <em>four filters</em>.</h2></div>
+
+    <div class="x-gal">
+      <div class="g w3 rv"><figure class="ph" style="aspect-ratio:3/4"><img src="../../assets/img/x/img-contrast.jpg" width="1200" height="1600" loading="lazy" alt="Kiosque, filtre contraste"></figure>
+        <div class="cap"><span class="mono">01</span><span lang="fr">contrast</span><span lang="en">contrast</span></div></div>
+      <div class="g w3 rv"><figure class="ph" style="aspect-ratio:3/4"><img src="../../assets/img/x/img-saturation.jpg" width="1200" height="1600" loading="lazy" alt="Kiosque, filtre saturation"></figure>
+        <div class="cap"><span class="mono">02</span><span lang="fr">saturation</span><span lang="en">saturation</span></div></div>
+      <div class="g w3 rv"><figure class="ph" style="aspect-ratio:3/4"><img src="../../assets/img/x/img-selective.jpg" width="1200" height="1600" loading="lazy" alt="Kiosque, couleur sélective"></figure>
+        <div class="cap"><span class="mono">03</span><span lang="fr">selectivecolor</span><span lang="en">selectivecolor</span></div></div>
+      <div class="g w3 rv"><figure class="ph" style="aspect-ratio:3/4"><img src="../../assets/img/x/img-focus.jpg" width="1200" height="1600" loading="lazy" alt="Kiosque, mise au point centrale"></figure>
+        <div class="cap"><span class="mono">04</span><span lang="fr">centercirclefocus</span><span lang="en">centercirclefocus</span></div></div>
+    </div>
+  </div>
+</section>
+
+<nav class="pn wrap" aria-label="Explorations">
+  <a href="../proie-predateur/"><span class="mono mute">← <span lang="fr">Exploration précédente</span><span lang="en">Previous exploration</span></span><b><span lang="fr">Proie–prédateur</span><span lang="en">Predator–prey</span></b></a>
+  <a href="../wiki-api/"><span class="mono mute"><span lang="fr">Exploration suivante</span><span lang="en">Next exploration</span> →</span><b><span lang="fr">API wiki</span><span lang="en">Wiki API</span></b></a>
+</nav>
+</main>
+
+<footer class="p-foot">
+  <div class="wrap">
+    <div class="row">
+      <h2><span lang="fr">Un stage R&amp;D <em>dès avril 2027</em>.</span><span lang="en">An R&amp;D internship <em>from April 2027</em>.</span></h2>
+      <div class="links" style="margin-top:0">
+        <a class="btn fill" href="mailto:benetreau7@gmail.com">benetreau7@gmail.com</a>
+        <a class="btn" href="../../#contact">Contact</a>
+      </div>
+    </div>
+    <div class="foot mono mute">
+      <span>© 2026 Pierre Bénétreau</span>
+      <a href="../../" style="text-decoration:none">← <span lang="fr">Tous les travaux</span><span lang="en">All work</span></a>
+      <a href="#top" style="text-decoration:none">↑ <span lang="fr">Haut de page</span><span lang="en">Back to top</span></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Fermer">×</button><div><img alt=""><p></p></div></div>
+
+<script src="../../assets/js/main.js" defer></script>
+<script src="../../assets/js/project.js" defer></script>
+<script src="../../assets/js/explore.js" defer></script>
+</body>
+</html>

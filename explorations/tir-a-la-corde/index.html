@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr" data-l="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tir à la corde — Pierre Bénétreau</title>
+<meta name="description" content="Jeu de tir à la corde multijoueur sur ESP32 : écran OLED SSD1306, ESP-NOW pair-à-pair, anti-écho et anti-latence. Jouable dans le navigateur.">
+<meta property="og:title" content="Tir à la corde — Pierre Bénétreau">
+<meta property="og:description" content="Jeu de tir à la corde multijoueur sur ESP32 : écran OLED SSD1306, ESP-NOW pair-à-pair, anti-écho et anti-latence. Jouable dans le navigateur.">
+<meta property="og:image" content="https://gitworz.github.io/assets/img/og.jpg">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#f1ece1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316170f'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f1ece1'%3EPB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<link rel="stylesheet" href="../../assets/css/explore.css">
+<script>
+(function(){var l;try{l=localStorage.getItem('pb-lang')}catch(e){}
+if(!l){l=(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en'}
+document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l;})();
+</script>
+</head>
+<body class="x-page" style="--x:#1f8ea3;--x-dark:#071417;--x-hi:#7fe8ff">
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="back mono" href="../../#explorations"><span class="arr">←</span> <span lang="fr">Explorations</span><span lang="en">Explorations</span></a>
+    <a class="mark" href="../../" aria-label="Pierre Bénétreau — accueil">PB<i>✳</i></a>
+    <nav class="nav mono" aria-label="Sections">
+      <a href="#jouer"><span lang="fr">Jouer</span><span lang="en">Play</span></a>
+      <a href="#reseau"><span lang="fr">Réseau</span><span lang="en">Network</span></a>
+    </nav>
+    <div class="lang mono" role="group" aria-label="Langue / Language">
+      <button type="button" data-set="fr" aria-pressed="true"><span>FR</span></button>
+      <button type="button" data-set="en" aria-pressed="false"><span>EN</span></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<main id="top">
+<section class="x-hero" aria-label="Introduction">
+  <div class="wrap">
+    <div>
+      <div class="x-badges"><span class="x-badge fill"><i></i>Exploration 04 / 07</span><span class="x-badge"><span lang="fr">Projet ESP32</span><span lang="en">ESP32 project</span></span><span class="x-badge"><span lang="fr">2026</span><span lang="en">2026</span></span></div>
+      <h1><span lang="fr"><span class="l"><span>Tir à</span></span><span class="l"><span><em>la corde</em></span></span></span><span lang="en"><span class="l"><span>Tug</span></span><span class="l"><span><em>of war</em></span></span></span></h1>
+      <p class="x-lede"><span lang="fr">Deux consoles, deux boutons, un écran OLED&nbsp;: le plus rapide tire la corde de son côté, sans fil, en pair-à-pair.</span><span lang="en">Two consoles, two buttons, an OLED screen: the fastest player pulls the rope to their side, wirelessly, peer to peer.</span></p>
+    </div>
+    <div><div class="x-lab" style="--x-hi:#7fe8ff;padding:clamp(24px,4vw,48px)"><svg viewBox="0 0 220 110" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" style="width:100%;height:auto;color:#7fe8ff"><rect x="10" y="22" width="78" height="66" rx="8"/><rect x="20" y="32" width="58" height="30" rx="2"/><path d="M26 47h46M26 50h46" stroke-width="1"/><rect x="45" y="43" width="6" height="11" fill="currentColor"/><circle cx="34" cy="75" r="6"/><circle cx="64" cy="75" r="4"/><rect x="132" y="22" width="78" height="66" rx="8"/><rect x="142" y="32" width="58" height="30" rx="2"/><path d="M148 47h46M148 50h46" stroke-width="1"/><rect x="160" y="43" width="6" height="11" fill="currentColor"/><circle cx="156" cy="75" r="6"/><circle cx="186" cy="75" r="4"/><path d="M96 46c8-8 20-8 28 0M100 52c6-5 14-5 20 0" stroke-dasharray="3 3"/></svg></div></div>
+    <dl class="meta">
+<div><dt class="mono mute"><span lang="fr">Carte</span><span lang="en">Board</span></dt><dd>ESP32 / XIAO ESP32-S3</dd></div>
+<div><dt class="mono mute"><span lang="fr">Écran</span><span lang="en">Display</span></dt><dd>OLED SSD1306 128 × 64, I²C</dd></div>
+<div><dt class="mono mute"><span lang="fr">Liaison</span><span lang="en">Link</span></dt><dd>ESP-NOW (2,4 GHz)</dd></div>
+<div><dt class="mono mute"><span lang="fr">Code</span><span lang="en">Code</span></dt><dd><a href="https://github.com/GitWorz/Jeu-ESP32" target="_blank" rel="noopener">GitWorz/Jeu-ESP32 ↗</a></dd></div>
+    </dl>
+  </div>
+</section>
+<section class="xs" id="jouer">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">À essayer</span><span lang="en">Try it</span>)</p><h2 lang="fr">Tirez <em>plus vite</em>.</h2><h2 lang="en">Pull <em>faster</em>.</h2></div>
+
+    <div class="x-two">
+      <div class="x-lab rv" id="tug" style="--x-hi:#7fe8ff">
+        <div class="x-lab-top"><span><b>●</b> SSD1306 · 128 × 64</span><span><span lang="fr">Premier à 25 d’écart</span><span lang="en">First to a 25 gap</span></span></div>
+        <canvas aria-label="Écran du jeu" style="image-rendering:pixelated;aspect-ratio:2/1"></canvas>
+        <div class="x-controls">
+          <button type="button" class="x-btn" id="tug-pull"><span lang="fr">Tirer (A / Q)</span><span lang="en">Pull (A / Q)</span></button>
+          <button type="button" class="x-btn" id="tug-reset">Reset (R)</button>
+          <button type="button" class="x-btn" data-mode="cpu" aria-pressed="true"><span lang="fr">Contre l’ordi</span><span lang="en">Vs computer</span></button>
+          <button type="button" class="x-btn" data-mode="duo" aria-pressed="false"><span lang="fr">2 joueurs (A / L)</span><span lang="en">2 players (A / L)</span></button>
+        </div>
+      </div>
+      <div class="x-prose">
+        <p class="big" lang="fr">Le rendu reprend celui du code&nbsp;: corde en double ligne, repère central, curseur placé avec <span class="x-code">map(écart, -25, 25, 15, 113)</span> et écart affiché en direct. À ±25, la partie se verrouille sur VICTOIRE ou DÉFAITE.</p><p class="big" lang="en">The screen follows the code: double-line rope, centre mark, cursor placed with <span class="x-code">map(gap, -25, 25, 15, 113)</span> and the gap shown live. At ±25 the game locks on VICTORY or DEFEAT.</p>
+        <p lang="fr">Un anti-rebond de 50&nbsp;ms filtre les faux contacts des boutons, comme sur les consoles.</p><p lang="en">A 50 ms debounce filters button bounce, as on the consoles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="xs" id="reseau">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Sous le capot</span><span lang="en">Under the hood</span>)</p><h2 lang="fr">Un réseau <em>sans routeur</em>.</h2><h2 lang="en">A network <em>with no router</em>.</h2></div>
+
+    <ol class="x-steps" style="--n:4"><li class="rv"><h4 lang="fr">ESP-NOW</h4><h4 lang="en">ESP-NOW</h4><p lang="fr">Les cartes utilisent l’antenne Wi-Fi sans réseau local&nbsp;: chaque tir est diffusé à l’adresse FF:FF:FF:FF:FF:FF.</p><p lang="en">The boards use the Wi-Fi radio with no local network: each pull is broadcast to FF:FF:FF:FF:FF:FF.</p></li><li class="rv"><h4 lang="fr">Anti-écho</h4><h4 lang="en">Anti-echo</h4><p lang="fr">La diffusion renvoie aussi le message à l’émetteur&nbsp;: un identifiant aléatoire par carte permet d’ignorer ses propres paquets.</p><p lang="en">Broadcast also echoes back to the sender: a random ID per board lets it ignore its own packets.</p></li><li class="rv"><h4 lang="fr">Anti-latence</h4><h4 lang="en">Anti-lag</h4><p lang="fr">Un identifiant de manche, incrémenté à chaque Reset, rejette les paquets en retard d’une partie précédente.</p><p lang="en">A round ID, incremented at each Reset, rejects late packets from a previous game.</p></li><li class="rv"><h4 lang="fr">Calibrage</h4><h4 lang="en">Calibration</h4><p lang="fr">Aucun brochage imposé&nbsp;: au démarrage, on appuie sur Tirer puis Reset et la carte détecte les broches.</p><p lang="en">No fixed pinout: at start-up you press Pull then Reset and the board finds the pins.</p></li></ol>
+  </div>
+</section>
+
+<nav class="pn wrap" aria-label="Explorations">
+  <a href="../testeur-18650/"><span class="mono mute">← <span lang="fr">Exploration précédente</span><span lang="en">Previous exploration</span></span><b><span lang="fr">Testeur 18650</span><span lang="en">18650 tester</span></b></a>
+  <a href="../proie-predateur/"><span class="mono mute"><span lang="fr">Exploration suivante</span><span lang="en">Next exploration</span> →</span><b><span lang="fr">Proie–prédateur</span><span lang="en">Predator–prey</span></b></a>
+</nav>
+</main>
+
+<footer class="p-foot">
+  <div class="wrap">
+    <div class="row">
+      <h2><span lang="fr">Un stage R&amp;D <em>dès avril 2027</em>.</span><span lang="en">An R&amp;D internship <em>from April 2027</em>.</span></h2>
+      <div class="links" style="margin-top:0">
+        <a class="btn fill" href="mailto:benetreau7@gmail.com">benetreau7@gmail.com</a>
+        <a class="btn" href="../../#contact">Contact</a>
+      </div>
+    </div>
+    <div class="foot mono mute">
+      <span>© 2026 Pierre Bénétreau</span>
+      <a href="../../" style="text-decoration:none">← <span lang="fr">Tous les travaux</span><span lang="en">All work</span></a>
+      <a href="#top" style="text-decoration:none">↑ <span lang="fr">Haut de page</span><span lang="en">Back to top</span></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Fermer">×</button><div><img alt=""><p></p></div></div>
+
+<script src="../../assets/js/main.js" defer></script>
+<script src="../../assets/js/project.js" defer></script>
+<script src="../../assets/js/explore.js" defer></script>
+</body>
+</html>
