@@ -378,3 +378,4 @@ figure.ph:hover img{transform:scale(1.035)}
   html{scroll-behavior:auto}
 }
 @media print{.bar,.ticker,#myco,#myco2,#pulse{display:none}.rv{opacity:1;transform:none}}
+.index .d{display:block;margin-top:8px;font:400 15px/1.4 var(--sans);letter-spacing:0;color:var(--mute)}

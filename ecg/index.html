@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fr" data-l="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ECG sans fil — Pierre Bénétreau</title>
+<meta name="description" content="ECG sans fil pour le bloc opératoire : AD8232, XIAO ESP32-S3, Bluetooth Low Energy et débruitage par U-Net 1D (PyTorch, ONNX).">
+<meta property="og:title" content="ECG sans fil — Pierre Bénétreau">
+<meta property="og:description" content="ECG sans fil pour le bloc opératoire : AD8232, XIAO ESP32-S3, Bluetooth Low Energy et débruitage par U-Net 1D (PyTorch, ONNX).">
+<meta property="og:image" content="https://gitworz.github.io/assets/img/ecg-dashboard.jpg">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#0c0f0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316170f'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f1ece1'%3EPB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/project.css">
+<script>
+(function(){var l;try{l=localStorage.getItem('pb-lang')}catch(e){}
+if(!l){l=(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en'}
+document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l;})();
+</script>
+</head>
+<body class="night-page">
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="back mono" href="../#index"><span class="arr">←</span> Portfolio</a>
+    <a class="mark" href="../" aria-label="Pierre Bénétreau — accueil">PB<i>✳</i></a>
+    <nav class="nav mono" aria-label="Sections">
+      <a href="#quoi"><span lang="fr">Projet</span><span lang="en">Project</span></a>
+      <a href="#demo"><span lang="fr">Démo</span><span lang="en">Demo</span></a>
+      <a href="#modele"><span lang="fr">Modèle</span><span lang="en">Model</span></a>
+      <a href="#galerie"><span lang="fr">Galerie</span><span lang="en">Gallery</span></a>
+    </nav>
+    <div class="lang mono" role="group" aria-label="Langue / Language">
+      <button type="button" data-set="fr" aria-pressed="true"><span>FR</span></button>
+      <button type="button" data-set="en" aria-pressed="false"><span>EN</span></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<main id="top" class="night">
+<section class="p-hero" aria-label="Introduction">
+  <div class="wrap">
+    <div>
+      <div class="count mono mute"><b aria-hidden="true">02</b><span>/ 04</span></div>
+      <div class="kicker mono mute"><span lang="fr">Projet personnel — Biomédical</span><span lang="en">Personal project — Biomedical</span><span>2026</span></div>
+      <h1><span class="l" lang="fr"><span>ECG <em>sans fil</em></span></span><span class="l" lang="en"><span>Wireless <em>ECG</em></span></span></h1>
+      <div class="sub"><p lang="fr">Un électrocardiogramme sans câble pour le bloc opératoire.</p><p lang="en">A cable-free electrocardiogram for the operating room.</p><p lang="fr">Un réseau de neurones retire les interférences sans toucher au battement.</p><p lang="en">A neural network removes the interference without touching the heartbeat.</p></div>
+      <ul class="tags mono"><li lang="fr">Biomédical</li><li lang="en">Biomedical</li><li lang="fr">IA embarquée</li><li lang="en">Embedded AI</li><li lang="fr">Traitement du signal</li><li lang="en">Signal processing</li></ul>
+    </div>
+    <div>
+      <figure class="ph" style="--ar:4/3"><img src="../assets/img/ecg-dashboard.jpg" width="1800" height="1350" alt="Interface de relecture : signal brut saturé en haut, signal traité en bas" fetchpriority="high"></figure>
+      <div class="cap hero-cap"><span class="mono">Fig. 0</span><span lang="fr">Un enregistrement réel relu dans l’interface.</span><span lang="en">A real recording replayed in the interface.</span></div>
+    </div>
+    <dl class="meta">
+<div><dt class="mono mute"><span lang="fr">Cible</span><span lang="en">Target</span></dt><dd lang="fr">Bloc opératoire</dd><dd lang="en">Operating room</dd></div>
+<div><dt class="mono mute"><span lang="fr">Matériel</span><span lang="en">Hardware</span></dt><dd>AD8232, XIAO ESP32-S3, LiPo</dd></div>
+<div><dt class="mono mute"><span lang="fr">Logiciel</span><span lang="en">Software</span></dt><dd>Python, PyTorch, ONNX, BLE</dd></div>
+<div><dt class="mono mute"><span lang="fr">Statut</span><span lang="en">Status</span></dt><dd lang="fr">Prototype fonctionnel · IA v1</dd><dd lang="en">Working prototype · AI v1</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Sommaire"><a class="mono" href="#quoi"><span class="n">01</span><span lang="fr">Le projet</span><span lang="en">The project</span></a><a class="mono" href="#demo"><span class="n">02</span><span lang="fr">Démo</span><span lang="en">Demo</span></a><a class="mono" href="#chaine"><span class="n">03</span><span lang="fr">Chaîne</span><span lang="en">Chain</span></a><a class="mono" href="#modele"><span class="n">04</span><span lang="fr">Modèle</span><span lang="en">Model</span></a><a class="mono" href="#galerie"><span class="n">05</span><span lang="fr">Galerie</span><span lang="en">Gallery</span></a><a class="mono" href="#infos"><span class="n">06</span><span lang="fr">Infos</span><span lang="en">Info</span></a></nav>
+  </div>
+</section>
+<section class="ps" id="quoi" aria-label="Le projet">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Le projet</span><span lang="en">The project</span>)</p><h2 lang="fr">Qu’est-ce que <em>l’ECG sans fil</em>&nbsp;?</h2><h2 lang="en">What is the <em>wireless ECG</em>?</h2></div>
+
+    <div class="prose" style="margin-bottom:clamp(40px,5vw,70px)"><span></span><div class="body">
+      <p class="big" lang="fr">Au bloc, bistouris électriques et moniteurs saturent les électrodes au moment où le tracé compte le plus. Le système capte le cœur sans câble jusqu’au patient, puis un modèle de débruitage rend un signal lisible <em>en temps réel</em>.</p><p class="big" lang="en">In the OR, electrosurgical units and monitors saturate the electrodes exactly when the trace matters most. The system picks up the heart with no cable to the patient, then a denoising model returns a readable signal <em>in real time</em>.</p>
+    </div></div>
+    <div class="cols3">
+      <div class="rv"><span class="mono mute">i.</span><h3 lang="fr">Le problème</h3><h3 lang="en">The problem</h3>
+        <p lang="fr">Les interférences électromagnétiques du bloc opératoire saturent les électrodes&nbsp;: le tracé devient illisible au moment où il compte le plus.</p>
+        <p lang="en">Electromagnetic interference in the operating room saturates the electrodes: the trace becomes unreadable exactly when it matters most.</p></div>
+      <div class="rv d1"><span class="mono mute">ii.</span><h3 lang="fr">L'approche</h3><h3 lang="en">The approach</h3>
+        <p lang="fr">Acquisition analogique par AD8232, numérisation et envoi sans fil par XIAO ESP32-S3, puis débruitage par autoencodeur convolutionnel 1D de type U-Net.</p>
+        <p lang="en">Analog acquisition with an AD8232, digitisation and wireless streaming from a XIAO ESP32-S3, then denoising by a 1D convolutional U-Net autoencoder.</p></div>
+      <div class="rv d2"><span class="mono mute">iii.</span><h3 lang="fr">Ce que j'ai fait</h3><h3 lang="en">What I did</h3>
+        <ul lang="fr"><li>Architecture matérielle et logicielle d'acquisition</li><li>Streaming des mesures en Bluetooth Low Energy</li><li>Modèle U-Net 1D sous PyTorch, export ONNX</li><li>Interface de relecture et de qualité du signal</li></ul>
+        <ul lang="en"><li>Hardware and software acquisition architecture</li><li>Bluetooth Low Energy streaming</li><li>1D U-Net in PyTorch, ONNX export</li><li>Replay and signal-quality interface</li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="ps" id="demo" aria-label="Démo interactive">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Démo interactive</span><span lang="en">Interactive demo</span>)</p><h2 lang="fr">Coupez le bruit, <em>gardez le cœur</em>.</h2><h2 lang="en">Cut the noise, <em>keep the heart</em>.</h2></div>
+
+    <div class="prose"><span></span><div class="body"><p lang="fr">Signal synthétique reproduisant les perturbations observées&nbsp;: secteur 50&nbsp;Hz, dérive de ligne de base et salves d’interférences. Activez le débruitage pour voir la sortie visée par le modèle, et la bande de qualité passer au vert.</p><p lang="en">A synthetic signal reproducing the disturbances we observed: 50 Hz mains, baseline wander and interference bursts. Switch on denoising to see the output the model aims for, and the quality band turn green.</p></div></div>
+    <div class="scope rv" style="margin-top:clamp(30px,4vw,56px)" id="scope">
+      <div class="scope-top mono">
+        <span class="state"><i></i><span class="st-txt"></span></span>
+        <span class="mute"><span lang="fr">Démo interactive · signal synthétique</span><span lang="en">Interactive demo · synthetic signal</span></span>
+        <span class="bpm"><b id="bpm2">70</b> bpm</span>
+      </div>
+      <canvas id="ecgdemo" aria-label="Démonstration : ECG bruité puis débruité"></canvas>
+      <div class="scope-bot mono">
+        <button type="button" class="switch" id="denoise" role="switch" aria-checked="false"><span class="track"></span><span lang="fr">Débruitage IA</span><span lang="en">AI denoising</span></button>
+        <div class="chain"><span>AD8232</span><i>→</i><span>ESP32-S3</span><i>→</i><span>BLE</span><i>→</i><span>U-Net 1D</span><i>→</i><span>ONNX</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="ps" id="chaine" aria-label="Architecture">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Architecture</span><span lang="en">Architecture</span>)</p><h2 lang="fr">De l’électrode <em>à l’écran</em>.</h2><h2 lang="en">From electrode <em>to screen</em>.</h2></div>
+
+    <ol class="chainx">
+      <li><span class="mono">01</span><h4 lang="fr">Électrodes</h4><h4 lang="en">Electrodes</h4><p lang="fr">Trois électrodes captent l’activité électrique du cœur.</p><p lang="en">Three electrodes pick up the heart’s electrical activity.</p></li>
+      <li><span class="mono">02</span><h4>AD8232</h4><p lang="fr">Amplification d’instrumentation et filtrage analogique.</p><p lang="en">Instrumentation amplification and analog filtering.</p></li>
+      <li><span class="mono">03</span><h4>XIAO ESP32-S3</h4><p lang="fr">Numérisation et envoi sans fil, sur batterie LiPo.</p><p lang="en">Digitisation and wireless streaming, on LiPo battery.</p></li>
+      <li><span class="mono">04</span><h4>BLE</h4><p lang="fr">Bluetooth Low Energy&nbsp;: aucun câble vers le patient.</p><p lang="en">Bluetooth Low Energy: no cable to the patient.</p></li>
+      <li><span class="mono">05</span><h4>U-Net 1D</h4><p lang="fr">Débruitage par le modèle exporté en ONNX, puis affichage.</p><p lang="en">Denoising by the ONNX-exported model, then display.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="ps" id="modele" aria-label="Le modèle">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Le modèle</span><span lang="en">The model</span>)</p><h2 lang="fr">Un U-Net, <em>en une dimension</em>.</h2><h2 lang="en">A U-Net, <em>in one dimension</em>.</h2></div>
+
+    <div class="unet">
+      <div class="unet-box rv"><svg lang="fr" viewBox="0 0 520 260" role="img" aria-label="Schéma d'un autoencodeur U-Net 1D">
+  
+  <g>
+    <rect class="blk" x="18" y="30" width="26" height="120"/><rect class="blk" x="78" y="62" width="26" height="88"/>
+    <rect class="blk" x="138" y="92" width="26" height="58"/><rect class="blk" x="247" y="118" width="26" height="32"/>
+    <rect class="blk" x="356" y="92" width="26" height="58"/><rect class="blk" x="416" y="62" width="26" height="88"/>
+    <rect class="blk" x="476" y="30" width="26" height="120"/>
+  </g>
+  <path class="skip" d="M44 44 H476"/><path class="skip" d="M104 74 H416"/><path class="skip" d="M164 102 H356"/>
+  <path d="M44 150 L78 150 M104 150 L138 150 M164 150 L247 150 M273 150 L356 150 M382 150 L416 150 M442 150 L476 150" stroke="#46e68c" stroke-width="1" fill="none"/>
+  <text x="18" y="176">IN · BRUIT</text><text x="440" y="176">OUT · ECG</text>
+  <text x="96" y="214">ENCODEUR (CONV 1D ↓)</text><text x="330" y="214">DÉCODEUR (CONV 1D ↑)</text>
+  <text x="226" y="110">GOULOT</text><text x="200" y="38" fill="#b0823a">CONNEXIONS RÉSIDUELLES</text>
+</svg><svg lang="en" viewBox="0 0 520 260" role="img" aria-label="Diagram of a 1D U-Net autoencoder">
+  
+  <g>
+    <rect class="blk" x="18" y="30" width="26" height="120"/><rect class="blk" x="78" y="62" width="26" height="88"/>
+    <rect class="blk" x="138" y="92" width="26" height="58"/><rect class="blk" x="247" y="118" width="26" height="32"/>
+    <rect class="blk" x="356" y="92" width="26" height="58"/><rect class="blk" x="416" y="62" width="26" height="88"/>
+    <rect class="blk" x="476" y="30" width="26" height="120"/>
+  </g>
+  <path class="skip" d="M44 44 H476"/><path class="skip" d="M104 74 H416"/><path class="skip" d="M164 102 H356"/>
+  <path d="M44 150 L78 150 M104 150 L138 150 M164 150 L247 150 M273 150 L356 150 M382 150 L416 150 M442 150 L476 150" stroke="#46e68c" stroke-width="1" fill="none"/>
+  <text x="18" y="176">IN · NOISY</text><text x="440" y="176">OUT · ECG</text>
+  <text x="96" y="214">ENCODER (1D CONV ↓)</text><text x="330" y="214">DECODER (1D CONV ↑)</text>
+  <text x="226" y="110">BOTTLENECK</text><text x="214" y="38" fill="#b0823a">SKIP CONNECTIONS</text>
+</svg></div>
+      <div class="rv d1">
+        <span class="mono mute"><span lang="fr">Autoencodeur convolutionnel 1D</span><span lang="en">1D convolutional autoencoder</span></span>
+        <h3 lang="fr">Apprendre le <em>battement</em>, pas le bruit.</h3><h3 lang="en">Learn the <em>beat</em>, not the noise.</h3>
+        <p lang="fr">Le réseau reçoit une fenêtre de signal bruité et restitue la même fenêtre nettoyée. L’encodeur compresse le tracé, le décodeur le reconstruit&nbsp;; les connexions résiduelles transmettent directement la forme fine du complexe QRS pour qu’il ne soit pas lissé.</p><p lang="en">The network takes a window of noisy signal and returns the same window cleaned. The encoder compresses the trace, the decoder rebuilds it; skip connections pass the fine shape of the QRS complex straight through so it is not smoothed away.</p>
+        <p lang="fr">Entraînement sous PyTorch, export ONNX pour une inférence à faible latence. La première version du modèle est fonctionnelle.</p><p lang="en">Trained in PyTorch, exported to ONNX for low-latency inference. The first version of the model works.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="ps" id="galerie" aria-label="Galerie">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Galerie</span><span lang="en">Gallery</span>)</p><h2 lang="fr">Le prototype, <em>en vrai</em>.</h2><h2 lang="en">The prototype, <em>for real</em>.</h2></div>
+
+    <div class="ecg-photos" style="margin-top:0">
+      <div class="main rv"><figure class="ph"><img src="../assets/img/ecg-dashboard.jpg" width="1800" height="1350" loading="lazy" alt="Interface de relecture : signal brut saturé en haut, signal traité en bas"></figure>
+        <div class="cap"><span class="mono">Fig. 2.1</span><span lang="fr">Enregistrement réel relu dans mon interface&nbsp;: en haut, les électrodes saturées par les interférences&nbsp;; en bas, le signal traité.</span><span lang="en">A real recording replayed in my interface: top, electrodes saturated by interference; bottom, the processed signal.</span></div></div>
+      <div class="side">
+        <div class="cell rv d1"><figure class="ph"><img src="../assets/img/ecg-trace.jpg" width="1800" height="1350" loading="lazy" alt="Premier tracé ECG capté par le prototype"></figure>
+          <div class="cap"><span class="mono">Fig. 2.2</span><span lang="fr">Premier battement capté.</span><span lang="en">First captured beat.</span></div></div>
+        <div class="cell rv d2"><figure class="ph"><img src="../assets/img/ecg-batterie.jpg" width="1350" height="1800" loading="lazy" alt="Batterie LiPo du prototype dans la main"></figure>
+          <div class="cap"><span class="mono">Fig. 2.3</span><span lang="fr">Alimentation LiPo&nbsp;: aucun câble vers le patient.</span><span lang="en">LiPo power: no cable to the patient.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="ps" id="infos" aria-label="Plus d’informations">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Plus d’informations</span><span lang="en">More information</span>)</p><h2 lang="fr">Matériel &amp; <em>logiciel</em>.</h2><h2 lang="en">Hardware &amp; <em>software</em>.</h2></div>
+
+    <div class="info">
+      <div class="rv"><span class="mono mute">i.</span><h3 lang="fr">Matériel</h3><h3 lang="en">Hardware</h3><ul>
+        <li><span>AD8232</span><span><span lang="fr">Front-end ECG</span><span lang="en">ECG front-end</span></span></li>
+        <li><span>XIAO ESP32-S3</span><span><span lang="fr">Acquisition, BLE</span><span lang="en">Acquisition, BLE</span></span></li>
+        <li><span><span lang="fr">Batterie LiPo</span><span lang="en">LiPo battery</span></span><span><span lang="fr">Autonomie</span><span lang="en">Power</span></span></li></ul></div>
+      <div class="rv d1"><span class="mono mute">ii.</span><h3 lang="fr">Logiciel</h3><h3 lang="en">Software</h3><ul>
+        <li><span>PyTorch</span><span><span lang="fr">Entraînement</span><span lang="en">Training</span></span></li>
+        <li><span>ONNX</span><span><span lang="fr">Inférence</span><span lang="en">Inference</span></span></li>
+        <li><span>Python · VS Code</span><span><span lang="fr">Interface, outils</span><span lang="en">Interface, tooling</span></span></li></ul></div>
+      <div class="rv d2"><span class="mono mute">iii.</span><h3 lang="fr">État</h3><h3 lang="en">Status</h3><ul>
+        <li><span><span lang="fr">Acquisition sans fil</span><span lang="en">Wireless acquisition</span></span><span><span lang="fr">Fonctionnelle</span><span lang="en">Working</span></span></li>
+        <li><span><span lang="fr">Modèle de débruitage</span><span lang="en">Denoising model</span></span><span>v1</span></li>
+        <li><span><span lang="fr">Interface de relecture</span><span lang="en">Replay interface</span></span><span><span lang="fr">Fonctionnelle</span><span lang="en">Working</span></span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<nav class="pn wrap" aria-label="Projets">
+  <a href="../rugbycelium/"><span class="mono mute">← 01 — <span lang="fr">Projet précédent</span><span lang="en">Previous project</span></span><b><span lang="fr">Rugbycelium</span><span lang="en">Rugbycelium</span></b></a>
+  <a href="../hardware/"><span class="mono mute">03 — <span lang="fr">Projet suivant</span><span lang="en">Next project</span> →</span><b><span lang="fr">Cartes &amp; systèmes</span><span lang="en">Boards &amp; systems</span></b></a>
+</nav>
+</main>
+
+<footer class="p-foot night">
+  <div class="wrap">
+    <div class="row">
+      <h2><span lang="fr">Un stage R&amp;D <em>dès avril 2027</em>.</span><span lang="en">An R&amp;D internship <em>from April 2027</em>.</span></h2>
+      <div class="links" style="margin-top:0">
+        <a class="btn fill" href="mailto:benetreau7@gmail.com">benetreau7@gmail.com</a>
+        <a class="btn" href="../#contact"><span lang="fr">Contact</span><span lang="en">Contact</span></a>
+      </div>
+    </div>
+    <div class="foot mono mute">
+      <span>© 2026 Pierre Bénétreau</span>
+      <a href="../" style="text-decoration:none">← <span lang="fr">Tous les travaux</span><span lang="en">All work</span></a>
+      <a href="#top" style="text-decoration:none">↑ <span lang="fr">Haut de page</span><span lang="en">Back to top</span></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Fermer">×</button><div><img alt=""><p></p></div></div>
+
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/project.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="fr" data-l="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rugbycelium — Pierre Bénétreau</title>
+<meta name="description" content="Rugbycelium : une sous-couche modulaire en mycélium pour remplacer les granulés de pneus des terrains de rugby synthétiques. Projet de conception, ESILV.">
+<meta property="og:title" content="Rugbycelium — Pierre Bénétreau">
+<meta property="og:description" content="Rugbycelium : une sous-couche modulaire en mycélium pour remplacer les granulés de pneus des terrains de rugby synthétiques. Projet de conception, ESILV.">
+<meta property="og:image" content="https://gitworz.github.io/assets/img/rc-plaque-1.jpg">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#f1ece1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316170f'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f1ece1'%3EPB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/project.css">
+<script>
+(function(){var l;try{l=localStorage.getItem('pb-lang')}catch(e){}
+if(!l){l=(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en'}
+document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l;})();
+</script>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="back mono" href="../#index"><span class="arr">←</span> Portfolio</a>
+    <a class="mark" href="../" aria-label="Pierre Bénétreau — accueil">PB<i>✳</i></a>
+    <nav class="nav mono" aria-label="Sections">
+      <a href="#quoi"><span lang="fr">Projet</span><span lang="en">Project</span></a>
+      <a href="#dalle"><span lang="fr">Dalle</span><span lang="en">Tile</span></a>
+      <a href="#protocole"><span lang="fr">Protocole</span><span lang="en">Protocol</span></a>
+      <a href="#galerie"><span lang="fr">Galerie</span><span lang="en">Gallery</span></a>
+    </nav>
+    <div class="lang mono" role="group" aria-label="Langue / Language">
+      <button type="button" data-set="fr" aria-pressed="true"><span>FR</span></button>
+      <button type="button" data-set="en" aria-pressed="false"><span>EN</span></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<main id="top">
+<section class="p-hero" aria-label="Introduction">
+  <div class="wrap">
+    <div>
+      <div class="count mono mute"><b aria-hidden="true">01</b><span>/ 04</span></div>
+      <div class="kicker mono mute"><span lang="fr">Projet de conception — ESILV 4<sup>e</sup> année</span><span lang="en">Design project — ESILV 4th year</span><span>2026–27</span></div>
+      <h1><span class="l"><span>Rugby<em>celium</em></span></span></h1>
+      <div class="sub"><p lang="fr">Une sous-couche de terrain de rugby qui se cultive au lieu de s’extraire.</p><p lang="en">A rugby-pitch shock pad that is grown, not extracted.</p><p lang="fr">Mycélium, déchets agricoles et géométrie de métamatériau à la place du caoutchouc de pneu.</p><p lang="en">Mycelium, farm waste and metamaterial geometry instead of tyre rubber.</p></div>
+      <ul class="tags mono"><li lang="fr">Bio-composites</li><li lang="en">Bio-composites</li><li lang="fr">Métamatériaux</li><li lang="en">Metamaterials</li><li>R&amp;D</li><li lang="fr">Sport durable</li><li lang="en">Sustainable sport</li></ul>
+    </div>
+    <div>
+      <figure class="ph" style="--ar:1/1"><img src="../assets/img/rc-plaque-2.jpg" width="1800" height="1768" alt="Plaque de bio-composite mycélium vue de dessus" fetchpriority="high"></figure>
+      <div class="cap hero-cap"><span class="mono">Fig. 0</span><span lang="fr">Panneau mycélium pressé, vue de dessus.</span><span lang="en">Pressed mycelium panel, top view.</span></div>
+    </div>
+    <dl class="meta">
+<div><dt class="mono mute"><span lang="fr">Cadre</span><span lang="en">Context</span></dt><dd lang="fr">Projet de conception ESILV, majeure Creative Technology</dd><dd lang="en">ESILV design project, Creative Technology major</dd></div>
+<div><dt class="mono mute"><span lang="fr">Rôle</span><span lang="en">Role</span></dt><dd lang="fr">Matériau, conception de la dalle, protocole d’essais</dd><dd lang="en">Material, tile design, test protocol</dd></div>
+<div><dt class="mono mute"><span lang="fr">Outils</span><span lang="en">Tools</span></dt><dd>Fusion 360 (API Python), LaTeX ACM SIG, Instron 5900R</dd></div>
+<div><dt class="mono mute"><span lang="fr">Statut</span><span lang="en">Status</span></dt><dd lang="fr">En cours · échantillon final avril 2027</dd><dd lang="en">Ongoing · final sample April 2027</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Sommaire"><a class="mono" href="#quoi"><span class="n">01</span><span lang="fr">Le projet</span><span lang="en">The project</span></a><a class="mono" href="#question"><span class="n">02</span><span lang="fr">Question</span><span lang="en">Question</span></a><a class="mono" href="#dalle"><span class="n">03</span><span lang="fr">La dalle</span><span lang="en">The tile</span></a><a class="mono" href="#protocole"><span class="n">04</span><span lang="fr">Protocole</span><span lang="en">Protocol</span></a><a class="mono" href="#essais"><span class="n">05</span><span lang="fr">Essais &amp; erreurs</span><span lang="en">Trial &amp; error</span></a><a class="mono" href="#galerie"><span class="n">06</span><span lang="fr">Galerie</span><span lang="en">Gallery</span></a><a class="mono" href="#infos"><span class="n">07</span><span lang="fr">Infos</span><span lang="en">Info</span></a></nav>
+  </div>
+</section>
+<section class="ps" id="quoi" aria-label="Le projet">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Le projet</span><span lang="en">The project</span>)</p><h2 lang="fr">Qu’est-ce que <em>Rugbycelium</em>&nbsp;?</h2><h2 lang="en">What is <em>Rugbycelium</em>?</h2></div>
+
+    <div class="prose" style="margin-bottom:clamp(40px,5vw,70px)"><span></span><div class="body">
+      <p class="big" lang="fr">Les terrains synthétiques reposent sur des granulés de pneus broyés. Rugbycelium les remplace par une dalle <em>vivante</em> à la fabrication, inerte à l’usage&nbsp;: du mycélium qui lie des fibres agricoles en un amortisseur modulaire.</p><p class="big" lang="en">Synthetic pitches sit on shredded-tyre crumb. Rugbycelium replaces it with a tile that is <em>alive</em> while it is made and inert in use: mycelium binding farm fibres into a modular shock absorber.</p>
+    </div></div>
+    <div class="cols3">
+      <div class="rv"><span class="mono mute">i.</span><h3 lang="fr">Le problème</h3><h3 lang="en">The problem</h3>
+        <p lang="fr">Les terrains synthétiques reposent sur des granulés SBR issus de pneus broyés&nbsp;: une source de microplastiques et de composés toxiques, directement sous les pieds des joueurs.</p>
+        <p lang="en">Synthetic pitches rely on SBR crumb from shredded tyres: a source of microplastics and toxic compounds, right under the players' feet.</p></div>
+      <div class="rv d1"><span class="mono mute">ii.</span><h3 lang="fr">L'approche</h3><h3 lang="en">The approach</h3>
+        <p lang="fr">Une dalle modulaire en bio-composite pensée comme un métamatériau&nbsp;: la géométrie travaille autant que la matière, pour l'amorti des chocs, le drainage et le remplacement facile.</p>
+        <p lang="en">A modular bio-composite tile designed as a metamaterial: geometry works as hard as the material, for impact absorption, drainage and easy replacement.</p></div>
+      <div class="rv d2"><span class="mono mute">iii.</span><h3 lang="fr">Ce que j'ai fait</h3><h3 lang="en">What I did</h3>
+        <ul lang="fr"><li>Mises en culture et essais de substrats</li><li>Modèle paramétrique de la dalle par script Python</li><li>Proposition de recherche (LaTeX, ACM SIG) et protocole de caractérisation</li><li>Essais de compression sur Instron 5900R</li></ul>
+        <ul lang="en"><li>Cultures and substrate trials</li><li>Parametric tile model scripted in Python</li><li>Research proposal (LaTeX, ACM SIG) and characterisation protocol</li><li>Compression tests on an Instron 5900R</li></ul></div>
+    </div>
+    <div class="sketches">
+      <div class="sketch rv"><figure class="ph"><img src="../assets/img/rc-croquis-concept.jpg" width="1800" height="1425" loading="lazy" alt="Croquis : coupe de la sous-couche modulaire"></figure>
+        <div class="cap"><span class="mono">Fig. 1.1</span><span lang="fr">Premières pistes&nbsp;: couche externe, canaux de drainage, shock pad, sol naturel.</span><span lang="en">Early ideas: outer layer, drainage channels, shock pad, natural soil.</span></div></div>
+      <div class="sketch rv d1"><figure class="ph"><img src="../assets/img/rc-croquis-tests.jpg" width="1566" height="1489" loading="lazy" alt="Croquis : banc d'essai en compression"></figure>
+        <div class="cap"><span class="mono">Fig. 1.2</span><span lang="fr">Protocole&nbsp;: compression et acquisition électronique.</span><span lang="en">Protocol: compression and electronic acquisition.</span></div></div>
+      <div class="sketch rv d2"><figure class="ph"><img src="../assets/img/rc-croquis-capteur.jpg" width="1442" height="883" loading="lazy" alt="Croquis : capteur intégré dans l'échantillon"></figure>
+        <div class="cap"><span class="mono">Fig. 1.3</span><span lang="fr">Capteur noyé dans l'échantillon, lecture en direct.</span><span lang="en">Sensor embedded in the sample, live readout.</span></div></div>
+    </div>
+  </div>
+</section>
+<section class="ps" id="question" aria-label="Question de recherche">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Question de recherche</span><span lang="en">Research question</span>)</p><h2 lang="fr">Ce que l’on <em>cherche à prouver</em>.</h2><h2 lang="en">What we are <em>trying to prove</em>.</h2></div>
+
+    <div class="prose"><span class="mono mute"><span lang="fr">Problématique</span><span lang="en">Problem statement</span></span><div>
+      <p class="rq rv" lang="fr">Dans quelle mesure la structure <em>géométrique et biologique</em> d’un métamatériau à matrice mycélienne permet-elle de modéliser et d’optimiser la dissipation de l’énergie d’impact, pour remplacer les granulés SBR dans l’amortissement des chocs&nbsp;?</p><p class="rq rv" lang="en">To what extent can the <em>geometric and biological</em> structure of a mycelium-matrix metamaterial be modelled and tuned to dissipate impact energy, so that it can replace SBR crumb as a shock absorber?</p>
+    </div></div>
+    <ol class="constraints mono">
+      <li class="rv"><span class="mute">C1</span><b lang="fr">Amorti des chocs</b><b lang="en">Shock absorption</b></li>
+      <li class="rv d1"><span class="mute">C2</span><b lang="fr">Résistance au piétinement</b><b lang="en">Wear under studs</b></li>
+      <li class="rv d2"><span class="mute">C3</span><b lang="fr">Durabilité</b><b lang="en">Durability</b></li>
+      <li class="rv d3"><span class="mute">C4</span><b lang="fr">Drainage</b><b lang="en">Drainage</b></li>
+      <li class="rv d3"><span class="mute">C5</span><b lang="fr">Modularité</b><b lang="en">Modularity</b></li>
+    </ol>
+  </div>
+</section>
+<section class="ps" id="dalle" aria-label="Conception">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Conception</span><span lang="en">Design</span>)</p><h2 lang="fr">Une dalle <em>paramétrique</em>.</h2><h2 lang="en">A <em>parametric</em> tile.</h2></div>
+
+    <div class="bp">
+      <div class="bp-box rv">
+        <div class="bp-top mono"><span>DALLE-RC / 300 × 300 × 40</span>
+          <div class="seg" role="group" aria-label="Motif de drainage">
+            <button type="button" data-pat="grid" aria-pressed="true"><span lang="fr">Grille</span><span lang="en">Grid</span></button>
+            <button type="button" data-pat="stag" aria-pressed="false"><span lang="fr">Quinconce</span><span lang="en">Staggered</span></button>
+          </div>
+        </div>
+        <svg id="tile" viewBox="0 0 420 420" role="img" aria-label="Vue de dessus de la dalle paramétrique"></svg>
+      </div>
+      <div class="bp-text rv d1">
+        <span class="mono mute">Fig. 1.4 — <span lang="fr">Modèle paramétrique</span><span lang="en">Parametric model</span></span>
+        <h3 lang="fr">La dalle, <em class="it">en variables</em>.</h3><h3 lang="en">The tile, <em class="it">as variables</em>.</h3>
+        <p lang="fr">Générée par un script Python dans Fusion 360&nbsp;: taille, épaisseur, pas et motif de perçage sont des paramètres. Le sélecteur ci-contre redessine la dalle comme le fait le script.</p>
+        <p lang="en">Generated by a Python script in Fusion 360: size, thickness, hole pitch and pattern are parameters. The switch redraws the tile the way the script does.</p>
+        <dl class="specs">
+          <div><dt>Dimensions</dt><dd>300 × 300 × 40 mm</dd></div>
+          <div><dt lang="fr">Assemblage</dt><dt lang="en">Joinery</dt><dd lang="fr">Tenons-mortaises alternés</dd><dd lang="en">Alternating mortise &amp; tenon</dd></div>
+          <div><dt lang="fr">Drainage</dt><dt lang="en">Drainage</dt><dd lang="fr">Ø 10 mm, pas de 30 mm</dd><dd lang="en">Ø 10 mm, 30 mm pitch</dd></div>
+          <div><dt lang="fr">Perçages</dt><dt lang="en">Holes</dt><dd id="holes">81</dd></div>
+          <div><dt lang="fr">Matériau</dt><dt lang="en">Material</dt><dd lang="fr">Mycélium + substrat agricole</dd><dd lang="en">Mycelium + agricultural substrate</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="ps" id="protocole" aria-label="Protocole">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Protocole</span><span lang="en">Protocol</span>)</p><h2 lang="fr">Trois éprouvettes, <em>quatre essais</em>.</h2><h2 lang="en">Three specimens, <em>four tests</em>.</h2></div>
+
+    <table class="spec-table">
+      <thead><tr><th class="mono mute"><span lang="fr">Réf.</span><span lang="en">Ref.</span></th><th class="mono mute"><span lang="fr">Éprouvette</span><span lang="en">Specimen</span></th><th class="mono mute"><span lang="fr">Rôle dans l’étude</span><span lang="en">Role in the study</span></th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td><b lang="fr">Mycélium plein</b><b lang="en">Solid mycelium</b></td><td><p lang="fr">Le matériau seul&nbsp;: mesure ce qu’apporte la matière.</p><p lang="en">The material alone: measures what the matter contributes.</p></td></tr>
+        <tr><td>B</td><td><b lang="fr">Auxétique réentrant</b><b lang="en">Re-entrant auxetic</b></td><td><p lang="fr">Même matériau, géométrie de métamatériau&nbsp;: mesure ce qu’apporte la forme.</p><p lang="en">Same material, metamaterial geometry: measures what the shape contributes.</p></td></tr>
+        <tr><td>C</td><td><b lang="fr">Référence SBR</b><b lang="en">SBR reference</b></td><td><p lang="fr">Granulés de pneus actuels&nbsp;: la cible à égaler ou dépasser.</p><p lang="en">Today’s tyre crumb: the target to match or beat.</p></td></tr>
+      </tbody>
+    </table>
+    <div class="tests">
+      <div class="test rv"><span class="mono mute">T1</span><h4 lang="fr">Compression</h4><h4 lang="en">Compression</h4><p lang="fr">Courbe effort–déplacement et énergie absorbée.</p><p lang="en">Force–displacement curve and absorbed energy.</p><span class="mono mute">Instron 5900R</span></div>
+      <div class="test rv d1"><span class="mono mute">T2</span><h4 lang="fr">Impact</h4><h4 lang="en">Impact</h4><p lang="fr">Réduction de force mesurée à l’athlète artificiel avancé (AAA).</p><p lang="en">Force reduction measured with the Advanced Artificial Athlete (AAA).</p><span class="mono mute">AAA</span></div>
+      <div class="test rv d2"><span class="mono mute">T3</span><h4 lang="fr">Fatigue</h4><h4 lang="en">Fatigue</h4><p lang="fr">Comportement après chargements répétés.</p><p lang="en">Behaviour after repeated loading.</p><span class="mono mute">10 000 <span lang="fr">cycles</span><span lang="en">cycles</span></span></div>
+      <div class="test rv d3"><span class="mono mute">T4</span><h4 lang="fr">Saturation hydrique</h4><h4 lang="en">Water saturation</h4><p lang="fr">Tenue du bio-composite gorgé d’eau, comme un terrain après la pluie.</p><p lang="en">How the bio-composite holds up waterlogged, like a pitch after rain.</p><span class="mono mute"><span lang="fr">Immersion</span><span lang="en">Immersion</span></span></div>
+    </div>
+  </div>
+</section>
+<section class="ps" id="essais" aria-label="Essais &amp; erreurs">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Essais &amp; erreurs</span><span lang="en">Trial &amp; error</span>)</p><h2 lang="fr">Ce qui pousse, <em>ce qui pourrit</em>.</h2><h2 lang="en">What grows, <em>what rots</em>.</h2></div>
+
+    <div class="culture" style="margin-top:0">
+      <div class="culture-head">
+        <div><span class="mono mute">Fig. 1.5 — <span lang="fr">Exploration matériau, mars 2026 · avec Hugo Antaki</span><span lang="en">Material exploration, March 2026 · with Hugo Antaki</span></span>
+          <h3 lang="fr">Six boîtes, <em class="it">six hypothèses</em>.</h3><h3 lang="en">Six dishes, <em class="it">six hypotheses</em>.</h3></div>
+        <p lang="fr">Cultures sur gélose en amont du projet&nbsp;: croissance, contaminations, vitesse de colonisation. Ce qui pousse bien devient candidat pour le substrat. Survolez une boîte.</p>
+        <p lang="en">Agar cultures ahead of the project: growth, contamination, colonisation speed. What grows well becomes a substrate candidate. Hover a dish.</p>
+      </div>
+      <div class="dishes">
+        <div class="dish rv" style="--rot:-8deg"><figure class="ph"><img src="../assets/img/petri-1.jpg" width="1100" height="1065" loading="lazy" alt="Boîte de Petri : mycélium rayonnant"></figure><span class="mono">N° 01</span></div>
+        <div class="dish rv d1" style="--rot:12deg"><figure class="ph"><img src="../assets/img/petri-2.jpg" width="1100" height="1059" loading="lazy" alt="Boîte de Petri : colonie centrale"></figure><span class="mono">N° 02</span></div>
+        <div class="dish rv d2" style="--rot:-4deg"><figure class="ph"><img src="../assets/img/petri-3.jpg" width="1078" height="1100" loading="lazy" alt="Boîte de Petri : croissance diffuse"></figure><span class="mono">N° 03</span></div>
+        <div class="dish rv" style="--rot:6deg"><figure class="ph"><img src="../assets/img/petri-4.jpg" width="1100" height="1087" loading="lazy" alt="Boîte de Petri : substrat sombre colonisé"></figure><span class="mono">N° 04</span></div>
+        <div class="dish rv d1" style="--rot:-14deg"><figure class="ph"><img src="../assets/img/petri-5.jpg" width="1088" height="1100" loading="lazy" alt="Boîte de Petri étiquetée Mycelium 1"></figure><span class="mono">N° 05</span></div>
+        <div class="dish rv d2" style="--rot:3deg"><figure class="ph"><img src="../assets/img/petri-6.jpg" width="1096" height="1100" loading="lazy" alt="Boîte de Petri étiquetée Pierre B."></figure><span class="mono">N° 06</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="ps" id="galerie" aria-label="Galerie">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Galerie</span><span lang="en">Gallery</span>)</p><h2 lang="fr">Du laboratoire <em>à la plaque</em>.</h2><h2 lang="en">From the lab <em>to the panel</em>.</h2></div>
+
+    <div class="bento" style="margin-top:0">
+      <div class="cell b1 rv"><figure class="ph"><img src="../assets/img/rc-substrat.jpg" width="1350" height="1800" loading="lazy" alt="Substrat colonisé sortant de son moule"></figure>
+        <div class="cap"><span class="mono">Fig. 1.6</span><span lang="fr">Substrat colonisé, démoulage.</span><span lang="en">Colonised substrate, demoulding.</span></div></div>
+      <div class="cell b2 rv d1"><figure class="ph"><img src="../assets/img/rc-plaque-1.jpg" width="1800" height="1790" loading="lazy" alt="Plaque de bio-composite mycélium"></figure>
+        <div class="cap"><span class="mono">Fig. 1.7</span><span lang="fr">Plaque pressée&nbsp;: le mycélium lie les fibres en un panneau rigide.</span><span lang="en">Pressed panel: mycelium binds the fibres into a rigid board.</span></div></div>
+      <div class="cell b3 rv"><figure class="ph"><img src="../assets/img/rc-labo.jpg" width="1800" height="1608" loading="lazy" alt="Préparation des substrats au laboratoire"></figure>
+        <div class="cap"><span class="mono">Fig. 1.8</span><span lang="fr">Préparation des substrats au laboratoire.</span><span lang="en">Preparing substrates in the lab.</span></div></div>
+      <div class="cell b4 rv d1"><figure class="ph"><img src="../assets/img/rc-eprouvettes.jpg" width="1350" height="1800" loading="lazy" alt="Trois éprouvettes de formulations différentes"></figure>
+        <div class="cap"><span class="mono">Fig. 1.9</span><span lang="fr">Trois formulations, séchage avant essais.</span><span lang="en">Three formulations, drying before testing.</span></div></div>
+      <p class="quote rv" lang="fr">«&nbsp;Un terrain dont la sous-couche <em>se cultive</em> au lieu de s'extraire.&nbsp;»</p>
+      <p class="quote rv" lang="en">“A pitch whose shock pad is <em>grown</em>, not extracted.”</p>
+    </div>
+    <div class="gal" style="margin-top:clamp(12px,1.6vw,22px)">
+      <div class="g cell w12 rv"><figure class="ph" style="aspect-ratio:16/7"><img src="../assets/img/rc-eprouvettes-2.jpg" width="1800" height="1350" loading="lazy" alt="Trois éprouvettes de mycélium sur une grille de séchage"></figure>
+        <div class="cap"><span class="mono">Fig. 1.10</span><span lang="fr">Trois éprouvettes sur la grille de séchage.</span><span lang="en">Three specimens on the drying rack.</span></div></div>
+    </div>
+  </div>
+</section>
+<section class="ps" id="infos" aria-label="Plus d’informations">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Plus d’informations</span><span lang="en">More information</span>)</p><h2 lang="fr">Équipe &amp; <em>livrables</em>.</h2><h2 lang="en">Team &amp; <em>deliverables</em>.</h2></div>
+
+    <div class="info">
+      <div class="rv"><span class="mono mute">i.</span><h3 lang="fr">Équipe</h3><h3 lang="en">Team</h3><ul>
+        <li><span>Pierre Bénétreau</span><span><span lang="fr">Matériau, dalle, essais</span><span lang="en">Material, tile, tests</span></span></li>
+        <li><span>Hugo Antaki</span><span><span lang="fr">Exploration matériau</span><span lang="en">Material exploration</span></span></li>
+        <li><span>Vivien Roussel</span><span><span lang="fr">Encadrement, ESILV</span><span lang="en">Supervisor, ESILV</span></span></li></ul></div>
+      <div class="rv d1"><span class="mono mute">ii.</span><h3 lang="fr">Livrables</h3><h3 lang="en">Deliverables</h3><ul>
+        <li><span><span lang="fr">Proposition de recherche</span><span lang="en">Research proposal</span></span><span>LaTeX · ACM SIG</span></li>
+        <li><span><span lang="fr">Poster A3</span><span lang="en">A3 poster</span></span><span>DIS Pictorials</span></li>
+        <li><span><span lang="fr">Présentation</span><span lang="en">Presentation</span></span><span><span lang="fr">Anglais</span><span lang="en">English</span></span></li>
+        <li><span><span lang="fr">Échantillon final</span><span lang="en">Final sample</span></span><span><span lang="fr">Avril 2027</span><span lang="en">April 2027</span></span></li></ul></div>
+      <div class="rv d2"><span class="mono mute">iii.</span><h3 lang="fr">Outils</h3><h3 lang="en">Tools</h3><ul>
+        <li><span>Fusion 360</span><span><span lang="fr">API Python</span><span lang="en">Python API</span></span></li>
+        <li><span>Instron 5900R</span><span><span lang="fr">Compression</span><span lang="en">Compression</span></span></li>
+        <li><span><span lang="fr">Culture sur gélose</span><span lang="en">Agar culture</span></span><span><span lang="fr">Laboratoire</span><span lang="en">Lab</span></span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<nav class="pn wrap" aria-label="Projets">
+  <a href="../abat-jour/"><span class="mono mute">← 04 — <span lang="fr">Projet précédent</span><span lang="en">Previous project</span></span><b><span lang="fr">Abat-jour modulaire</span><span lang="en">Modular lampshade</span></b></a>
+  <a href="../ecg/"><span class="mono mute">02 — <span lang="fr">Projet suivant</span><span lang="en">Next project</span> →</span><b><span lang="fr">ECG sans fil</span><span lang="en">Wireless ECG</span></b></a>
+</nav>
+</main>
+
+<footer class="p-foot">
+  <div class="wrap">
+    <div class="row">
+      <h2><span lang="fr">Un stage R&amp;D <em>dès avril 2027</em>.</span><span lang="en">An R&amp;D internship <em>from April 2027</em>.</span></h2>
+      <div class="links" style="margin-top:0">
+        <a class="btn fill" href="mailto:benetreau7@gmail.com">benetreau7@gmail.com</a>
+        <a class="btn" href="../#contact"><span lang="fr">Contact</span><span lang="en">Contact</span></a>
+      </div>
+    </div>
+    <div class="foot mono mute">
+      <span>© 2026 Pierre Bénétreau</span>
+      <a href="../" style="text-decoration:none">← <span lang="fr">Tous les travaux</span><span lang="en">All work</span></a>
+      <a href="#top" style="text-decoration:none">↑ <span lang="fr">Haut de page</span><span lang="en">Back to top</span></a>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Fermer">×</button><div><img alt=""><p></p></div></div>
+
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/project.js" defer></script>
+</body>
+</html>

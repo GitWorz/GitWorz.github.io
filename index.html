@@ -120,256 +120,29 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
     <h2 lang="fr">Quatre travaux, <em>un fil</em>.</h2><h2 lang="en">Four works, <em>one thread</em>.</h2>
   </div>
   <div class="index">
-    <a href="#rugbycelium" data-peek="assets/img/rc-plaque-1.jpg">
-      <span class="mono mute">01</span><span class="t">Rugbycelium</span>
+    <a href="rugbycelium/" data-peek="assets/img/rc-plaque-1.jpg">
+      <span class="mono mute">01</span><span class="t">Rugbycelium<span class="d"><span lang="fr">Une sous-couche de terrain de rugby en mycélium.</span><span lang="en">A mycelium shock pad for rugby pitches.</span></span></span>
       <span class="x mono mute"><span lang="fr">Bio-composites · Métamatériaux</span><span lang="en">Bio-composites · Metamaterials</span></span>
-      <span class="y mono mute">2026–27</span><span class="arr">↓</span>
+      <span class="y mono mute">2026–27</span><span class="arr">↗</span>
     </a>
-    <a href="#ecg" data-peek="assets/img/ecg-dashboard.jpg">
-      <span class="mono mute">02</span><span class="t"><span lang="fr">ECG sans fil</span><span lang="en">Wireless ECG</span></span>
+    <a href="ecg/" data-peek="assets/img/ecg-dashboard.jpg">
+      <span class="mono mute">02</span><span class="t"><span lang="fr">ECG sans fil</span><span lang="en">Wireless ECG</span><span class="d"><span lang="fr">Un ECG sans câble, débruité par un réseau de neurones.</span><span lang="en">A cable-free ECG, denoised by a neural network.</span></span></span>
       <span class="x mono mute"><span lang="fr">Biomédical · IA embarquée</span><span lang="en">Biomedical · Embedded AI</span></span>
-      <span class="y mono mute">2026</span><span class="arr">↓</span>
+      <span class="y mono mute">2026</span><span class="arr">↗</span>
     </a>
-    <a href="#hardware" data-peek="assets/img/son-carte.jpg">
-      <span class="mono mute">03</span><span class="t"><span lang="fr">Cartes &amp; systèmes</span><span lang="en">Boards &amp; systems</span></span>
+    <a href="hardware/" data-peek="assets/img/son-carte.jpg">
+      <span class="mono mute">03</span><span class="t"><span lang="fr">Cartes &amp; systèmes</span><span lang="en">Boards &amp; systems</span><span class="d"><span lang="fr">Du breadboard au PCB&nbsp;: synthé logique et cartes.</span><span lang="en">From breadboard to PCB: logic synth and boards.</span></span></span>
       <span class="x mono mute">KiCad · ESP32 · <span lang="fr">Analogique</span><span lang="en">Analog</span></span>
-      <span class="y mono mute">2025–26</span><span class="arr">↓</span>
+      <span class="y mono mute">2025–26</span><span class="arr">↗</span>
     </a>
     <a href="abat-jour/" data-peek="abat-jour/img/final-1.jpg">
-      <span class="mono mute">04</span><span class="t"><span lang="fr">Abat-jour modulaire</span><span lang="en">Modular lampshade</span></span>
+      <span class="mono mute">04</span><span class="t"><span lang="fr">Abat-jour modulaire</span><span lang="en">Modular lampshade</span><span class="d"><span lang="fr">Un abat-jour né d’une seule pièce répétée.</span><span lang="en">A lampshade made from one repeated part.</span></span></span>
       <span class="x mono mute"><span lang="fr">Design produit · Découpe laser</span><span lang="en">Product design · Laser cutting</span></span>
       <span class="y mono mute">2026</span><span class="arr">↗</span>
     </a>
   </div>
 </section>
 <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
-
-<!-- ═════════ 01 RUGBYCELIUM ═════════ -->
-<article class="proj" id="rugbycelium">
-  <div class="wrap">
-    <header class="p-head">
-      <span class="num rv" aria-hidden="true">01</span>
-      <div class="rv d1">
-        <h2>Rugby<em>celium</em></h2>
-        <ul class="tags mono"><li lang="fr">Bio-composites</li><li lang="en">Bio-composites</li><li lang="fr">Métamatériaux</li><li lang="en">Metamaterials</li><li>R&amp;D</li><li lang="fr">Sport durable</li><li lang="en">Sustainable sport</li></ul>
-      </div>
-    </header>
-    <dl class="meta">
-      <div><dt class="mono mute"><span lang="fr">Cadre</span><span lang="en">Context</span></dt><dd lang="fr">Projet de conception, ESILV 4<sup>e</sup> année</dd><dd lang="en">Design project, ESILV 4th year</dd></div>
-      <div><dt class="mono mute"><span lang="fr">Rôle</span><span lang="en">Role</span></dt><dd lang="fr">Matériau, conception de la dalle, protocole d'essais</dd><dd lang="en">Material, tile design, test protocol</dd></div>
-      <div><dt class="mono mute"><span lang="fr">Outils</span><span lang="en">Tools</span></dt><dd>Fusion 360 (API Python), LaTeX ACM SIG, Instron 5900R</dd></div>
-      <div><dt class="mono mute"><span lang="fr">Statut</span><span lang="en">Status</span></dt><dd lang="fr">En cours · échantillon final avril 2027</dd><dd lang="en">Ongoing · final sample April 2027</dd></div>
-    </dl>
-    <div class="p-lede">
-      <p class="mono mute">(<span lang="fr">Résumé</span><span lang="en">Abstract</span>)</p>
-      <p class="rv" lang="fr">Remplacer les granulés de caoutchouc des terrains synthétiques par une sous-couche <em>qui pousse</em>&nbsp;: du mycélium nourri de déchets agricoles.</p>
-      <p class="rv" lang="en">Replacing the rubber crumb of synthetic pitches with a shock pad <em>that grows</em>: mycelium fed on agricultural waste.</p>
-    </div>
-    <div class="cols3">
-      <div class="rv"><span class="mono mute">i.</span><h3 lang="fr">Le problème</h3><h3 lang="en">The problem</h3>
-        <p lang="fr">Les terrains synthétiques reposent sur des granulés SBR issus de pneus broyés&nbsp;: une source de microplastiques et de composés toxiques, directement sous les pieds des joueurs.</p>
-        <p lang="en">Synthetic pitches rely on SBR crumb from shredded tyres: a source of microplastics and toxic compounds, right under the players' feet.</p></div>
-      <div class="rv d1"><span class="mono mute">ii.</span><h3 lang="fr">L'approche</h3><h3 lang="en">The approach</h3>
-        <p lang="fr">Une dalle modulaire en bio-composite pensée comme un métamatériau&nbsp;: la géométrie travaille autant que la matière, pour l'amorti des chocs, le drainage et le remplacement facile.</p>
-        <p lang="en">A modular bio-composite tile designed as a metamaterial: geometry works as hard as the material, for impact absorption, drainage and easy replacement.</p></div>
-      <div class="rv d2"><span class="mono mute">iii.</span><h3 lang="fr">Ce que j'ai fait</h3><h3 lang="en">What I did</h3>
-        <ul lang="fr"><li>Mises en culture et essais de substrats</li><li>Modèle paramétrique de la dalle par script Python</li><li>Proposition de recherche (LaTeX, ACM SIG) et protocole de caractérisation</li><li>Essais de compression sur Instron 5900R</li></ul>
-        <ul lang="en"><li>Cultures and substrate trials</li><li>Parametric tile model scripted in Python</li><li>Research proposal (LaTeX, ACM SIG) and characterisation protocol</li><li>Compression tests on an Instron 5900R</li></ul></div>
-    </div>
-
-    <div class="sketches">
-      <div class="sketch rv"><figure class="ph"><img src="assets/img/rc-croquis-concept.jpg" width="1800" height="1425" loading="lazy" alt="Croquis : coupe de la sous-couche modulaire"></figure>
-        <div class="cap"><span class="mono">Fig. 1.1</span><span lang="fr">Premières pistes&nbsp;: couche externe, canaux de drainage, shock pad, sol naturel.</span><span lang="en">Early ideas: outer layer, drainage channels, shock pad, natural soil.</span></div></div>
-      <div class="sketch rv d1"><figure class="ph"><img src="assets/img/rc-croquis-tests.jpg" width="1566" height="1489" loading="lazy" alt="Croquis : banc d'essai en compression"></figure>
-        <div class="cap"><span class="mono">Fig. 1.2</span><span lang="fr">Protocole&nbsp;: compression et acquisition électronique.</span><span lang="en">Protocol: compression and electronic acquisition.</span></div></div>
-      <div class="sketch rv d2"><figure class="ph"><img src="assets/img/rc-croquis-capteur.jpg" width="1442" height="883" loading="lazy" alt="Croquis : capteur intégré dans l'échantillon"></figure>
-        <div class="cap"><span class="mono">Fig. 1.3</span><span lang="fr">Capteur noyé dans l'échantillon, lecture en direct.</span><span lang="en">Sensor embedded in the sample, live readout.</span></div></div>
-    </div>
-
-    <div class="bp">
-      <div class="bp-box rv">
-        <div class="bp-top mono"><span>DALLE-RC / 300 × 300 × 40</span>
-          <div class="seg" role="group" aria-label="Motif de drainage">
-            <button type="button" data-pat="grid" aria-pressed="true"><span lang="fr">Grille</span><span lang="en">Grid</span></button>
-            <button type="button" data-pat="stag" aria-pressed="false"><span lang="fr">Quinconce</span><span lang="en">Staggered</span></button>
-          </div>
-        </div>
-        <svg id="tile" viewBox="0 0 420 420" role="img" aria-label="Vue de dessus de la dalle paramétrique"></svg>
-      </div>
-      <div class="bp-text rv d1">
-        <span class="mono mute">Fig. 1.4 — <span lang="fr">Modèle paramétrique</span><span lang="en">Parametric model</span></span>
-        <h3 lang="fr">La dalle, <em class="it">en variables</em>.</h3><h3 lang="en">The tile, <em class="it">as variables</em>.</h3>
-        <p lang="fr">Générée par un script Python dans Fusion 360&nbsp;: taille, épaisseur, pas et motif de perçage sont des paramètres. Le sélecteur ci-contre redessine la dalle comme le fait le script.</p>
-        <p lang="en">Generated by a Python script in Fusion 360: size, thickness, hole pitch and pattern are parameters. The switch redraws the tile the way the script does.</p>
-        <dl class="specs">
-          <div><dt>Dimensions</dt><dd>300 × 300 × 40 mm</dd></div>
-          <div><dt lang="fr">Assemblage</dt><dt lang="en">Joinery</dt><dd lang="fr">Tenons-mortaises alternés</dd><dd lang="en">Alternating mortise &amp; tenon</dd></div>
-          <div><dt lang="fr">Drainage</dt><dt lang="en">Drainage</dt><dd lang="fr">Ø 10 mm, pas de 30 mm</dd><dd lang="en">Ø 10 mm, 30 mm pitch</dd></div>
-          <div><dt lang="fr">Perçages</dt><dt lang="en">Holes</dt><dd id="holes">81</dd></div>
-          <div><dt lang="fr">Matériau</dt><dt lang="en">Material</dt><dd lang="fr">Mycélium + substrat agricole</dd><dd lang="en">Mycelium + agricultural substrate</dd></div>
-        </dl>
-      </div>
-    </div>
-
-    <div class="culture">
-      <div class="culture-head">
-        <div><span class="mono mute">Fig. 1.5 — <span lang="fr">Exploration matériau, mars 2026 · avec Hugo Antaki</span><span lang="en">Material exploration, March 2026 · with Hugo Antaki</span></span>
-          <h3 lang="fr">Six boîtes, <em class="it">six hypothèses</em>.</h3><h3 lang="en">Six dishes, <em class="it">six hypotheses</em>.</h3></div>
-        <p lang="fr">Cultures sur gélose en amont du projet&nbsp;: croissance, contaminations, vitesse de colonisation. Ce qui pousse bien devient candidat pour le substrat. Survolez une boîte.</p>
-        <p lang="en">Agar cultures ahead of the project: growth, contamination, colonisation speed. What grows well becomes a substrate candidate. Hover a dish.</p>
-      </div>
-      <div class="dishes">
-        <div class="dish rv" style="--rot:-8deg"><figure class="ph"><img src="assets/img/petri-1.jpg" width="1100" height="1065" loading="lazy" alt="Boîte de Petri : mycélium rayonnant"></figure><span class="mono">N° 01</span></div>
-        <div class="dish rv d1" style="--rot:12deg"><figure class="ph"><img src="assets/img/petri-2.jpg" width="1100" height="1059" loading="lazy" alt="Boîte de Petri : colonie centrale"></figure><span class="mono">N° 02</span></div>
-        <div class="dish rv d2" style="--rot:-4deg"><figure class="ph"><img src="assets/img/petri-3.jpg" width="1078" height="1100" loading="lazy" alt="Boîte de Petri : croissance diffuse"></figure><span class="mono">N° 03</span></div>
-        <div class="dish rv" style="--rot:6deg"><figure class="ph"><img src="assets/img/petri-4.jpg" width="1100" height="1087" loading="lazy" alt="Boîte de Petri : substrat sombre colonisé"></figure><span class="mono">N° 04</span></div>
-        <div class="dish rv d1" style="--rot:-14deg"><figure class="ph"><img src="assets/img/petri-5.jpg" width="1088" height="1100" loading="lazy" alt="Boîte de Petri étiquetée Mycelium 1"></figure><span class="mono">N° 05</span></div>
-        <div class="dish rv d2" style="--rot:3deg"><figure class="ph"><img src="assets/img/petri-6.jpg" width="1096" height="1100" loading="lazy" alt="Boîte de Petri étiquetée Pierre B."></figure><span class="mono">N° 06</span></div>
-      </div>
-    </div>
-
-    <div class="bento">
-      <div class="cell b1 rv"><figure class="ph"><img src="assets/img/rc-substrat.jpg" width="1350" height="1800" loading="lazy" alt="Substrat colonisé sortant de son moule"></figure>
-        <div class="cap"><span class="mono">Fig. 1.6</span><span lang="fr">Substrat colonisé, démoulage.</span><span lang="en">Colonised substrate, demoulding.</span></div></div>
-      <div class="cell b2 rv d1"><figure class="ph"><img src="assets/img/rc-plaque-1.jpg" width="1800" height="1790" loading="lazy" alt="Plaque de bio-composite mycélium"></figure>
-        <div class="cap"><span class="mono">Fig. 1.7</span><span lang="fr">Plaque pressée&nbsp;: le mycélium lie les fibres en un panneau rigide.</span><span lang="en">Pressed panel: mycelium binds the fibres into a rigid board.</span></div></div>
-      <div class="cell b3 rv"><figure class="ph"><img src="assets/img/rc-labo.jpg" width="1800" height="1608" loading="lazy" alt="Préparation des substrats au laboratoire"></figure>
-        <div class="cap"><span class="mono">Fig. 1.8</span><span lang="fr">Préparation des substrats au laboratoire.</span><span lang="en">Preparing substrates in the lab.</span></div></div>
-      <div class="cell b4 rv d1"><figure class="ph"><img src="assets/img/rc-eprouvettes.jpg" width="1350" height="1800" loading="lazy" alt="Trois éprouvettes de formulations différentes"></figure>
-        <div class="cap"><span class="mono">Fig. 1.9</span><span lang="fr">Trois formulations, séchage avant essais.</span><span lang="en">Three formulations, drying before testing.</span></div></div>
-      <p class="quote rv" lang="fr">«&nbsp;Un terrain dont la sous-couche <em>se cultive</em> au lieu de s'extraire.&nbsp;»</p>
-      <p class="quote rv" lang="en">“A pitch whose shock pad is <em>grown</em>, not extracted.”</p>
-    </div>
-  </div>
-</article>
-
-<!-- ═════════ 02 ECG ═════════ -->
-<article class="proj night" id="ecg">
-  <div class="wrap">
-    <header class="p-head">
-      <span class="num rv" aria-hidden="true">02</span>
-      <div class="rv d1">
-        <h2 lang="fr">ECG <em>sans fil</em></h2><h2 lang="en">Wireless <em>ECG</em></h2>
-        <ul class="tags mono"><li lang="fr">Biomédical</li><li lang="en">Biomedical</li><li lang="fr">IA embarquée</li><li lang="en">Embedded AI</li><li lang="fr">Traitement du signal</li><li lang="en">Signal processing</li></ul>
-      </div>
-    </header>
-    <dl class="meta">
-      <div><dt class="mono mute"><span lang="fr">Cible</span><span lang="en">Target</span></dt><dd lang="fr">Bloc opératoire</dd><dd lang="en">Operating room</dd></div>
-      <div><dt class="mono mute"><span lang="fr">Matériel</span><span lang="en">Hardware</span></dt><dd>AD8232, XIAO ESP32-S3, LiPo</dd></div>
-      <div><dt class="mono mute"><span lang="fr">Logiciel</span><span lang="en">Software</span></dt><dd>Python, PyTorch, ONNX, BLE</dd></div>
-      <div><dt class="mono mute"><span lang="fr">Statut</span><span lang="en">Status</span></dt><dd lang="fr">Prototype fonctionnel · IA v1</dd><dd lang="en">Working prototype · AI v1</dd></div>
-    </dl>
-    <div class="p-lede">
-      <p class="mono mute">(<span lang="fr">Résumé</span><span lang="en">Abstract</span>)</p>
-      <p class="rv" lang="fr">Au bloc, les équipements électriques noient l'ECG sous les interférences. J'ai conçu un ECG sans fil et un réseau de neurones qui retire le bruit <em>sans toucher au battement</em>.</p>
-      <p class="rv" lang="en">In the OR, electrical equipment drowns the ECG in interference. I built a wireless ECG and a neural network that removes the noise <em>without touching the heartbeat</em>.</p>
-    </div>
-    <div class="cols3">
-      <div class="rv"><span class="mono mute">i.</span><h3 lang="fr">Le problème</h3><h3 lang="en">The problem</h3>
-        <p lang="fr">Les interférences électromagnétiques du bloc opératoire saturent les électrodes&nbsp;: le tracé devient illisible au moment où il compte le plus.</p>
-        <p lang="en">Electromagnetic interference in the operating room saturates the electrodes: the trace becomes unreadable exactly when it matters most.</p></div>
-      <div class="rv d1"><span class="mono mute">ii.</span><h3 lang="fr">L'approche</h3><h3 lang="en">The approach</h3>
-        <p lang="fr">Acquisition analogique par AD8232, numérisation et envoi sans fil par XIAO ESP32-S3, puis débruitage par autoencodeur convolutionnel 1D de type U-Net.</p>
-        <p lang="en">Analog acquisition with an AD8232, digitisation and wireless streaming from a XIAO ESP32-S3, then denoising by a 1D convolutional U-Net autoencoder.</p></div>
-      <div class="rv d2"><span class="mono mute">iii.</span><h3 lang="fr">Ce que j'ai fait</h3><h3 lang="en">What I did</h3>
-        <ul lang="fr"><li>Architecture matérielle et logicielle d'acquisition</li><li>Streaming des mesures en Bluetooth Low Energy</li><li>Modèle U-Net 1D sous PyTorch, export ONNX</li><li>Interface de relecture et de qualité du signal</li></ul>
-        <ul lang="en"><li>Hardware and software acquisition architecture</li><li>Bluetooth Low Energy streaming</li><li>1D U-Net in PyTorch, ONNX export</li><li>Replay and signal-quality interface</li></ul></div>
-    </div>
-
-    <div class="scope rv" id="scope">
-      <div class="scope-top mono">
-        <span class="state"><i></i><span class="st-txt"></span></span>
-        <span class="mute"><span lang="fr">Démo interactive · signal synthétique</span><span lang="en">Interactive demo · synthetic signal</span></span>
-        <span class="bpm"><b id="bpm2">70</b> bpm</span>
-      </div>
-      <canvas id="ecgdemo" aria-label="Démonstration : ECG bruité puis débruité"></canvas>
-      <div class="scope-bot mono">
-        <button type="button" class="switch" id="denoise" role="switch" aria-checked="false"><span class="track"></span><span lang="fr">Débruitage IA</span><span lang="en">AI denoising</span></button>
-        <div class="chain"><span>AD8232</span><i>→</i><span>ESP32-S3</span><i>→</i><span>BLE</span><i>→</i><span>U-Net 1D</span><i>→</i><span>ONNX</span></div>
-      </div>
-    </div>
-
-    <div class="ecg-photos">
-      <div class="main rv"><figure class="ph"><img src="assets/img/ecg-dashboard.jpg" width="1800" height="1350" loading="lazy" alt="Interface de relecture : signal brut saturé en haut, signal traité en bas"></figure>
-        <div class="cap"><span class="mono">Fig. 2.1</span><span lang="fr">Enregistrement réel relu dans mon interface&nbsp;: en haut, les électrodes saturées par les interférences&nbsp;; en bas, le signal traité.</span><span lang="en">A real recording replayed in my interface: top, electrodes saturated by interference; bottom, the processed signal.</span></div></div>
-      <div class="side">
-        <div class="cell rv d1"><figure class="ph"><img src="assets/img/ecg-trace.jpg" width="1800" height="1350" loading="lazy" alt="Premier tracé ECG capté par le prototype"></figure>
-          <div class="cap"><span class="mono">Fig. 2.2</span><span lang="fr">Premier battement capté.</span><span lang="en">First captured beat.</span></div></div>
-        <div class="cell rv d2"><figure class="ph"><img src="assets/img/ecg-batterie.jpg" width="1350" height="1800" loading="lazy" alt="Batterie LiPo du prototype dans la main"></figure>
-          <div class="cap"><span class="mono">Fig. 2.3</span><span lang="fr">Alimentation LiPo&nbsp;: aucun câble vers le patient.</span><span lang="en">LiPo power: no cable to the patient.</span></div></div>
-      </div>
-    </div>
-  </div>
-</article>
-
-<!-- ═════════ 03 HARDWARE ═════════ -->
-<article class="proj" id="hardware">
-  <div class="wrap">
-    <header class="p-head">
-      <span class="num rv" aria-hidden="true">03</span>
-      <div class="rv d1">
-        <h2 lang="fr">Cartes &amp; <em>systèmes</em></h2><h2 lang="en">Boards &amp; <em>systems</em></h2>
-        <ul class="tags mono"><li>KiCad</li><li>ESP32-S3</li><li lang="fr">Analogique</li><li lang="en">Analog</li><li lang="fr">Prototypage</li><li lang="en">Prototyping</li></ul>
-      </div>
-    </header>
-    <dl class="meta">
-      <div><dt class="mono mute"><span lang="fr">Cadre</span><span lang="en">Context</span></dt><dd lang="fr">Cours ESILV &amp; projets personnels</dd><dd lang="en">ESILV courses &amp; personal projects</dd></div>
-      <div><dt class="mono mute"><span lang="fr">Outils</span><span lang="en">Tools</span></dt><dd lang="fr">KiCad, Tinkercad, fer à souder</dd><dd lang="en">KiCad, Tinkercad, soldering iron</dd></div>
-      <div><dt class="mono mute"><span lang="fr">Composants</span><span lang="en">Parts</span></dt><dd>ESP32-S3, LM358, CD4033B, MOSFET</dd></div>
-      <div><dt class="mono mute">Code</dt><dd><a href="https://github.com/GitWorz" target="_blank" rel="noopener">github.com/GitWorz ↗</a></dd></div>
-    </dl>
-    <div class="p-lede">
-      <p class="mono mute">(<span lang="fr">Résumé</span><span lang="en">Abstract</span>)</p>
-      <p class="rv" lang="fr">Comprendre un circuit, c'est l'amener du breadboard <em>à la carte</em>. Trois états d'un synthétiseur à bruit logique, puis les cartes qui ont suivi.</p>
-      <p class="rv" lang="en">Understanding a circuit means taking it from breadboard <em>to board</em>. Three states of a logic-noise synthesiser, then the boards that followed.</p>
-    </div>
-
-    <div class="steps">
-      <div class="step rv"><figure class="ph"><img src="assets/img/son-breadboard.jpg" width="584" height="769" loading="lazy" alt="Prototype du synthétiseur sur breadboard"></figure>
-        <div class="cap"><span class="mono">3.1 — Breadboard</span></div>
-        <h4 lang="fr">Prototyper</h4><h4 lang="en">Prototype</h4>
-        <p lang="fr">Potentiomètres, ampli op et LED de contrôle câblés sur breadboard pour valider le schéma.</p>
-        <p lang="en">Potentiometers, op-amp and indicator LEDs wired on breadboard to validate the schematic.</p></div>
-      <div class="step rv d1"><figure class="ph"><img src="assets/img/son-carte.jpg" width="1350" height="1800" loading="lazy" alt="Carte à pastilles soudée, vue de dessus"></figure>
-        <div class="cap"><span class="mono">3.2 — <span lang="fr">Carte</span><span lang="en">Perfboard</span></span></div>
-        <h4 lang="fr">Souder</h4><h4 lang="en">Solder</h4>
-        <p lang="fr">Report sur carte à pastilles&nbsp;: implantation compacte, réglages en façade.</p>
-        <p lang="en">Moved to perfboard: compact layout, controls on top.</p></div>
-      <div class="step rv d2"><figure class="ph"><img src="assets/img/son-hautparleur.jpg" width="1350" height="1800" loading="lazy" alt="Carte finale reliée à un haut-parleur"></figure>
-        <div class="cap"><span class="mono">3.3 — <span lang="fr">Son</span><span lang="en">Sound</span></span></div>
-        <h4 lang="fr">Faire chanter</h4><h4 lang="en">Make it sing</h4>
-        <p lang="fr">Sortie haut-parleur. Le schéma est ensuite repris en PCB KiCad double face de 100 × 100 mm.</p>
-        <p lang="en">Speaker output. The schematic then became a 100 × 100 mm double-sided KiCad PCB.</p></div>
-    </div>
-
-    <div class="boards">
-      <div class="board rv">
-        <span class="mono mute">3.4</span>
-        <h4 lang="fr">Testeur de capacité 18650</h4><h4 lang="en">18650 capacity tester</h4>
-        <p lang="fr">Décharge contrôlée d'une cellule lithium pour mesurer sa capacité réelle. PCB deux couches.</p>
-        <p lang="en">Controlled discharge of a lithium cell to measure its real capacity. Two-layer PCB.</p>
-        <div class="chips"><span class="chip">MOSFET</span><span class="chip">LM358</span><span class="chip">NTC</span><span class="chip">Shunt</span></div>
-        <svg viewBox="0 0 220 110" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="20" y="38" width="150" height="40" rx="8"/><rect x="170" y="49" width="10" height="18" rx="2"/><path d="M34 58h40" stroke-dasharray="3 4"/><path class="fill-bar" d="M34 58h110" stroke-width="10" stroke-opacity=".25"/><text x="20" y="100" font-family="Geist Mono,monospace" font-size="10" fill="currentColor" stroke="none">3.7 V · 18650</text></svg>
-      </div>
-      <div class="board rv d1">
-        <span class="mono mute">3.5</span>
-        <h4 lang="fr">Consoles «&nbsp;Tir à la corde&nbsp;»</h4><h4 lang="en">“Tug of War” consoles</h4>
-        <p lang="fr">Consoles portables sur PCB custom qui s'affrontent sans fil, en pair-à-pair.</p>
-        <p lang="en">Handheld consoles on custom PCBs that play against each other wirelessly, peer to peer.</p>
-        <div class="chips"><span class="chip">XIAO ESP32-S3</span><span class="chip">OLED SSD1306</span><span class="chip">ESP-NOW</span></div>
-        <svg viewBox="0 0 220 110" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="10" y="30" width="62" height="56" rx="6"/><rect x="18" y="38" width="46" height="26" rx="2"/><circle cx="41" cy="75" r="5"/><rect x="148" y="30" width="62" height="56" rx="6"/><rect x="156" y="38" width="46" height="26" rx="2"/><circle cx="179" cy="75" r="5"/><path d="M86 58c12-14 36-14 48 0" stroke-dasharray="3 4"/><path d="M94 48c10-10 22-10 32 0" stroke-dasharray="3 4"/></svg>
-      </div>
-      <div class="board rv d2">
-        <span class="mono mute">3.6</span>
-        <h4 lang="fr">Compteur 0–99</h4><h4 lang="en">0–99 counter</h4>
-        <p lang="fr">Compteur de clics à deux digits en logique CMOS, sur afficheurs 7 segments.</p>
-        <p lang="en">Two-digit click counter in CMOS logic, on 7-segment displays.</p>
-        <div class="chips"><span class="chip">CD4033B</span><span class="chip">7-SEG ×2</span></div>
-        <svg viewBox="0 0 220 110" aria-hidden="true" id="seg"></svg>
-      </div>
-    </div>
-  </div>
-</article>
 
 <!-- ═════════ PARCOURS ═════════ -->
 <section class="sec wrap" id="parcours" aria-label="Parcours">
