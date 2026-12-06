@@ -197,3 +197,48 @@
 .feat-facts div{font-size:12.5px}
 .feat-num{display:none}
 .feat-media img{object-fit:contain!important}.f-pitch .feat-media{background:#12341f}.f-monitor .feat-media{background:#0a0e0c}
+
+/* ═══ click affordances (no text) ═══ */
+.feat{--acc:#cde36a;--acc-ink:#10301e}
+.f-monitor{--acc:#46e68c;--acc-ink:#0a0e0c}
+.feat:active{transform:scale(.988)}
+.feat:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+/* round arrow button on the image, with a breathing ring */
+.feat-go{position:absolute;right:clamp(14px,2vw,26px);top:clamp(14px,2vw,26px);width:clamp(52px,5vw,68px);aspect-ratio:1;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;z-index:2;transition:transform .6s var(--ease),box-shadow .6s var(--ease);box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.feat-go svg{width:44%;height:44%;transition:transform .6s var(--ease)}
+.feat-go::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--acc);animation:goring 2.4s var(--ease) infinite}
+@keyframes goring{0%{transform:scale(1);opacity:.8}80%,100%{transform:scale(1.7);opacity:0}}
+.feat:hover .feat-go{transform:scale(1.14) rotate(-45deg)}
+.feat:hover .feat-go::after{animation:none;opacity:0}
+.feat:hover .feat-go svg{transform:translateX(2px)}
+/* light sweep across the card when it appears, again on hover */
+.feat::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-110%)}
+.feat.in::after{animation:sweep 1.4s var(--ease) .5s 1}
+.feat:hover::after{animation:sweep 1s var(--ease) 1}
+@keyframes sweep{to{transform:translateX(110%)}}
+/* the CTA arrow keeps nudging */
+.feat-cta .arr{display:inline-block;animation:nudge 1.8s var(--ease) infinite}
+@keyframes nudge{0%,60%,100%{transform:none}30%{transform:translateX(5px)}}
+.feat:hover .feat-cta{background:#fff}
+/* body slides a touch toward the image on hover */
+.feat-body{transition:transform .7s var(--ease)}
+.feat:hover .feat-body{transform:translateX(6px)}
+.feat:nth-child(2):hover .feat-body{transform:translateX(-6px)}
+/* follower disc on precise pointers */
+.feat-cursor{position:fixed;left:0;top:0;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--c,#cde36a);color:var(--ci,#10301e);display:grid;place-items:center;pointer-events:none;z-index:150;transform:translate3d(var(--x,-200px),var(--y,-200px),0) scale(0);transition:transform .35s var(--ease),background .3s;will-change:transform;mix-blend-mode:normal}
+.feat-cursor svg{width:34%;height:34%}
+.feat-cursor.on{transform:translate3d(var(--x),var(--y),0) scale(1)}
+@media (hover:hover) and (pointer:fine){.feat,.feat *{cursor:none}}
+@media (hover:none){.feat-cursor{display:none}}
+/* explorations: corner arrow on thumbnails */
+.x-go{position:absolute;right:10px;top:10px;z-index:2;width:34px;height:34px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;transform:scale(.6);opacity:0;transition:transform .45s var(--ease),opacity .3s,background .3s,color .3s;box-shadow:0 6px 16px -6px rgba(0,0,0,.4)}
+.x-go svg{width:16px;height:16px}
+.xcard:hover .x-go{transform:scale(1);opacity:1;background:var(--moss);color:var(--paper)}
+.xcard .thumb::after{content:"";position:absolute;inset:0;background:rgba(22,23,15,0);transition:background .4s}
+.xcard:hover .thumb::after{background:rgba(22,23,15,.12)}
+.xcard{transition:transform .5s var(--ease)}
+.xcard:hover{transform:translateY(-4px)}
+.xcard:active{transform:scale(.98)}
+@media (hover:none){.x-go{transform:none;opacity:.92}}
+@media (prefers-reduced-motion:reduce){.feat-go::after,.feat-cta .arr{animation:none}.feat::after{display:none}}
+.feat-go{top:auto;bottom:clamp(14px,2vw,26px)}
