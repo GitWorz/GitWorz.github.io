@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316170f'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f1ece1'%3EPB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Big+Shoulders+Display:wght@900&family=Space+Grotesk:wght@500&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/explore.css">
 <script>
@@ -116,21 +116,33 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
 </section>
 
 <!-- ═════════ INDEX ═════════ -->
-<section class="wrap" id="index" aria-label="Index">
+<section class="wrap feat-sec" id="index" aria-label="Projets">
   <div class="sec-head">
     <p class="mono mute">(<span lang="fr">Projets</span><span lang="en">Projects</span>)</p>
     <h2 lang="fr">Deux projets <em>de fond</em>.</h2><h2 lang="en">Two <em>in-depth</em> projects.</h2>
   </div>
-  <div class="index">
-    <a href="rugbycelium/" data-peek="assets/img/rc-plaque-1.jpg">
-      <span class="mono mute">01</span><span class="t">Rugbycelium<span class="d"><span lang="fr">Une sous-couche de terrain de rugby en mycélium.</span><span lang="en">A mycelium shock pad for rugby pitches.</span></span></span>
-      <span class="x mono mute"><span lang="fr">Bio-composites · Métamatériaux</span><span lang="en">Bio-composites · Metamaterials</span></span>
-      <span class="y mono mute">2026–27</span><span class="arr">↗</span>
+  <div class="feats">
+    <a class="feat f-pitch rv" href="rugbycelium/">
+      <div class="feat-media"><img src="assets/img/rc-plaque-1.jpg" width="1800" height="1790" loading="lazy" alt="Plaque de bio-composite mycélium"><span class="feat-num" aria-hidden="true">01</span></div>
+      <div class="feat-body">
+        <span class="feat-kick mono"><span lang="fr">Projet principal 01 · ESILV · 2026–27</span><span lang="en">Main project 01 · ESILV · 2026–27</span></span>
+        <h3 class="feat-title">Rugby<wbr><em>celium</em></h3>
+        <p class="feat-lede" lang="fr">Une sous-couche de terrain de rugby qui se cultive au lieu de s’extraire&nbsp;: mycélium, déchets agricoles et géométrie de métamatériau à la place des granulés de pneus.</p><p class="feat-lede" lang="en">A rugby-pitch shock pad that is grown, not extracted: mycelium, farm waste and metamaterial geometry instead of tyre crumb.</p>
+        <div class="feat-facts"><div><b>3</b><span lang="fr">éprouvettes comparées (A, B, C)</span><span lang="en">specimens compared (A, B, C)</span></div><div><b>4</b><span lang="fr">essais mécaniques</span><span lang="en">mechanical tests</span></div><div><b>0</b><span lang="fr">granulé de pneu</span><span lang="en">tyre crumb</span></div></div>
+        <ul class="tags mono"><li><span lang="fr">Bio-composites</span><span lang="en">Bio-composites</span></li><li><span lang="fr">Métamatériaux</span><span lang="en">Metamaterials</span></li><li>Fusion 360 × Python</li><li>R&amp;D</li></ul>
+        <span class="feat-cta mono"><span lang="fr">Voir le projet</span><span lang="en">View the project</span> <span class="arr">→</span></span>
+      </div>
     </a>
-    <a href="clearbeat/" data-peek="assets/img/ecg-dashboard.jpg">
-      <span class="mono mute">02</span><span class="t">ClearBeat<span class="d"><span lang="fr">Un ECG sans câble, débruité par un réseau de neurones.</span><span lang="en">A cable-free ECG, denoised by a neural network.</span></span></span>
-      <span class="x mono mute"><span lang="fr">Biomédical · IA embarquée</span><span lang="en">Biomedical · Embedded AI</span></span>
-      <span class="y mono mute">2026</span><span class="arr">↗</span>
+    <a class="feat f-monitor rv" href="clearbeat/">
+      <div class="feat-media"><img src="assets/img/ecg-dashboard.jpg" width="1800" height="1350" loading="lazy" alt="Interface de ClearBeat : signal brut et signal débruité"><svg class="feat-ecg" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 H110 L122 62 L134 70 H150 L162 18 L176 108 L188 58 L198 70 H300 L312 62 L324 70 H340 L352 18 L366 108 L378 58 L388 70 H490 L502 62 L514 70 H530 L542 18 L556 108 L568 58 L578 70 H600"/></svg><span class="feat-num" aria-hidden="true">02</span></div>
+      <div class="feat-body">
+        <span class="feat-kick mono"><span lang="fr">Projet principal 02 · Biomédical · 2026</span><span lang="en">Main project 02 · Biomedical · 2026</span></span>
+        <h3 class="feat-title">Clear<wbr><em>Beat</em></h3>
+        <p class="feat-lede" lang="fr">Un électrocardiogramme sans câble pour le bloc opératoire, dont un réseau de neurones retire les interférences sans toucher au battement.</p><p class="feat-lede" lang="en">A cable-free electrocardiogram for the operating room, with a neural network that removes interference without touching the heartbeat.</p>
+        <div class="feat-facts"><div><b>0</b><span lang="fr">câble vers le patient</span><span lang="en">cable to the patient</span></div><div><b>1D</b><span lang="fr">U-Net de débruitage</span><span lang="en">denoising U-Net</span></div><div><b>BLE</b><span lang="fr">transmission temps réel</span><span lang="en">real-time streaming</span></div></div>
+        <ul class="tags mono"><li>AD8232</li><li>XIAO ESP32-S3</li><li>PyTorch → ONNX</li><li><span lang="fr">IA embarquée</span><span lang="en">Embedded AI</span></li></ul>
+        <span class="feat-cta mono"><span lang="fr">Voir le projet</span><span lang="en">View the project</span> <span class="arr">→</span></span>
+      </div>
     </a>
   </div>
 </section>
