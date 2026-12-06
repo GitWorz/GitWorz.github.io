@@ -237,17 +237,9 @@
 @media (prefers-reduced-motion:reduce){.feat-go::after,.feat-cta .arr{animation:none}.feat::after{display:none}}
 .feat-go{top:auto;bottom:clamp(14px,2vw,26px)}
 .tl .cert{width:min(180px,100%);margin-left:auto;border-radius:4px;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}.tl .cert img{width:100%;height:100%;object-fit:cover}
-/* hackathon row: text flush with the top rule, certificate beside the text, paragraph height */
-.tl li.tl-hk{grid-template-columns:minmax(120px,1fr) 3.2fr;align-items:start}
-.tl-hk .hk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(16px,2.4vw,36px);align-items:stretch}
-.tl-hk .hk>div>h3{margin-top:0}
-.tl-hk .cert{height:100%;width:auto;max-height:260px;margin:0;align-self:stretch;border-radius:4px;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
+/* hackathon row: same 3 columns as the other rows, certificate in the third column at text height */
+.tl li.tl-hk{align-items:start}
+.tl-hk .hk-t h3{margin-top:0}
+.tl-hk .cert{justify-self:end;margin:0;max-width:100%;border-radius:4px;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
 .tl-hk .cert img{width:100%;height:100%;object-fit:contain;background:#000}
-@media (max-width:760px){.tl li.tl-hk{grid-template-columns:1fr}.tl-hk .hk{grid-template-columns:1fr}.tl-hk .cert{height:auto;width:min(260px,100%)}}
-.tl-hk .cert{height:auto;max-height:none;align-self:start}
-.tl-hk .hk{grid-template-columns:minmax(0,58ch) auto;justify-content:start;column-gap:clamp(18px,2.4vw,32px);row-gap:6px;align-items:start}
-.tl-hk .hk>h3{grid-column:1/-1}
-.tl-hk .hk>p{grid-column:1;margin-top:0}
-.tl-hk .hk>.cert{grid-column:2;grid-row:2;margin-top:4px}
-@media (max-width:760px){.tl-hk .hk>.cert{grid-column:1;grid-row:auto}}
-.tl-hk .hk{grid-template-columns:fit-content(56ch) auto}.tl-hk .hk>p{max-width:none}
+@media (max-width:760px){.tl-hk .cert{justify-self:start;width:min(280px,100%)}}
