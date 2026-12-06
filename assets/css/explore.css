@@ -242,3 +242,4 @@
 @media (hover:none){.x-go{transform:none;opacity:.92}}
 @media (prefers-reduced-motion:reduce){.feat-go::after,.feat-cta .arr{animation:none}.feat::after{display:none}}
 .feat-go{top:auto;bottom:clamp(14px,2vw,26px)}
+.tl .cert{width:min(180px,100%);margin-left:auto;border-radius:4px;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}.tl .cert img{width:100%;height:100%;object-fit:cover}
