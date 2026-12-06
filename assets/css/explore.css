@@ -224,12 +224,6 @@
 .feat-body{transition:transform .7s var(--ease)}
 .feat:hover .feat-body{transform:translateX(6px)}
 .feat:nth-child(2):hover .feat-body{transform:translateX(-6px)}
-/* follower disc on precise pointers */
-.feat-cursor{position:fixed;left:0;top:0;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--c,#cde36a);color:var(--ci,#10301e);display:grid;place-items:center;pointer-events:none;z-index:150;transform:translate3d(var(--x,-200px),var(--y,-200px),0) scale(0);transition:transform .35s var(--ease),background .3s;will-change:transform;mix-blend-mode:normal}
-.feat-cursor svg{width:34%;height:34%}
-.feat-cursor.on{transform:translate3d(var(--x),var(--y),0) scale(1)}
-@media (hover:hover) and (pointer:fine){.feat,.feat *{cursor:none}}
-@media (hover:none){.feat-cursor{display:none}}
 /* explorations: corner arrow on thumbnails */
 .x-go{position:absolute;right:10px;top:10px;z-index:2;width:34px;height:34px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;transform:scale(.6);opacity:0;transition:transform .45s var(--ease),opacity .3s,background .3s,color .3s;box-shadow:0 6px 16px -6px rgba(0,0,0,.4)}
 .x-go svg{width:16px;height:16px}
