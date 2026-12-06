@@ -179,7 +179,7 @@
   const imgin = $('#imgin');
   if (imgin) {
     const cv = $('canvas', imgin), ctx = cv.getContext('2d', { willReadFrequently: true }), pre = $('pre', imgin);
-    const src = new Image(); src.src = imgin.dataset.src;
+    let src = new Image(), file = 'kiosque.jpeg'; src.src = imgin.dataset.src;
     const ctl = name => $(`[data-f="${name}"]`, imgin);
     let base = null;
     const order = ['contrast', 'saturation', 'selectivecolor', 'grayscale', 'invert', 'centercirclefocus'];
@@ -204,12 +204,17 @@
         ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.arc(w / 2, h / 2, r, 0, 7, true); ctx.clip('evenodd'); ctx.drawImage(tmp, 0, 0); ctx.restore();
         cfgOut.push(`{ "name": "centercirclefocus", "params": { "focus_size": ${s} } }`);
       }
-      pre.innerHTML = `{\n  <span class="k">"layers"</span>: [\n    {\n      <span class="k">"image"</span>: "Image/kiosque.jpeg",\n      <span class="k">"blend"</span>: "normal",\n      <span class="k">"opacity"</span>: 1.0,\n      <span class="k">"filters"</span>: [${cfgOut.length ? '\n        ' + cfgOut.join(',\n        ') + '\n      ' : ''}]\n    }\n  ],\n  <span class="k">"output"</span>: "resultat.png"\n}`;
+      pre.innerHTML = `{\n  <span class="k">"layers"</span>: [\n    {\n      <span class="k">"image"</span>: "Image/${file}",\n      <span class="k">"blend"</span>: "normal",\n      <span class="k">"opacity"</span>: 1.0,\n      <span class="k">"filters"</span>: [${cfgOut.length ? '\n        ' + cfgOut.join(',\n        ') + '\n      ' : ''}]\n    }\n  ],\n  <span class="k">"output"</span>: "resultat.png"\n}`;
     };
-    src.onload = () => {
+    const load = () => { src.onload = () => {
       const w = 560, h = Math.round(w * src.height / src.width); cv.width = w; cv.height = h;
       ctx.drawImage(src, 0, 0, w, h); base = ctx.getImageData(0, 0, w, h); render();
-    };
+    }; };
+    load();
+    $$('[data-img]', imgin).forEach(b => b.addEventListener('click', () => {
+      $$('[data-img]', imgin).forEach(o => o.setAttribute('aria-pressed', o === b));
+      file = b.dataset.img; src = new Image(); load(); src.src = b.dataset.src;
+    }));
     $$('input', imgin).forEach(i => i.addEventListener('input', render));
   }
 

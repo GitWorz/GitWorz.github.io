@@ -33,6 +33,7 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
       <a href="#atelier"><span lang="fr">Atelier</span><span lang="en">Lab</span></a>
       <a href="#moteur"><span lang="fr">Moteur</span><span lang="en">Engine</span></a>
       <a href="#galerie"><span lang="fr">Résultats</span><span lang="en">Results</span></a>
+      <a href="#sources"><span lang="fr">Images</span><span lang="en">Images</span></a>
     </nav>
     <div class="lang mono" role="group" aria-label="Langue / Language">
       <button type="button" data-set="fr" aria-pressed="true"><span>FR</span></button>
@@ -46,7 +47,7 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
 <section class="x-hero" aria-label="Introduction">
   <div class="wrap">
     <div>
-      <div class="x-badges"><span class="x-badge fill"><i></i>Exploration 06 / 07</span><span class="x-badge"><span lang="fr">Projet Python</span><span lang="en">Python project</span></span><span class="x-badge"><span lang="fr">2026</span><span lang="en">2026</span></span></div>
+      <div class="x-badges"><span class="x-badge fill"><i></i>Exploration 06 / 07</span><span class="x-badge"><span lang="fr">Cours Python · ESILV</span><span lang="en">Python course · ESILV</span></span><span class="x-badge"><span lang="fr">&lt; 1 semaine</span><span lang="en">&lt; 1 week</span></span></div>
       <h1><span lang="fr"><span class="l"><span>Image-<em>in</em></span></span></span><span lang="en"><span class="l"><span>Image-<em>in</em></span></span></span></h1>
       <p class="x-lede"><span lang="fr">Un moteur de composition d’images piloté par un fichier de configuration&nbsp;: des calques, des filtres, des modes de fusion.</span><span lang="en">An image-compositing engine driven by a config file: layers, filters and blend modes.</span></p>
     </div>
@@ -65,6 +66,13 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
 
     <div class="x-lab rv" id="imgin" data-src="../../assets/img/x/img-kiosque.jpg" style="--x-hi:#ff7ab6">
       <div class="x-lab-top"><span><b>●</b> <span lang="fr">Pipeline de filtres</span><span lang="en">Filter pipeline</span></span><span><span lang="fr">La config se met à jour en direct</span><span lang="en">The config updates live</span></span></div>
+      <div class="x-controls" style="margin:0 0 14px">
+        <span><span lang="fr">Image</span><span lang="en">Image</span>&nbsp;:</span>
+        <button type="button" class="x-btn" data-img="kiosque.jpeg" data-src="../../assets/img/x/img-kiosque.jpg" aria-pressed="true"><span lang="fr">Kiosque</span><span lang="en">Kiosk</span></button>
+        <button type="button" class="x-btn" data-img="Tag.jpeg" data-src="../../assets/img/x/img-tag.jpg" aria-pressed="false">Tag</button>
+        <button type="button" class="x-btn" data-img="lac.jpg" data-src="../../assets/img/x/img-lac.jpg" aria-pressed="false"><span lang="fr">Lac</span><span lang="en">Lake</span></button>
+        <button type="button" class="x-btn" data-img="sunset.jpg" data-src="../../assets/img/x/img-sunset.jpg" aria-pressed="false">Sunset</button>
+      </div>
       <div class="x-two" style="gap:18px">
         <canvas aria-label="Image filtrée" style="height:auto"></canvas>
         <div>
@@ -109,6 +117,22 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
         <div class="cap"><span class="mono">03</span><span lang="fr">selectivecolor</span><span lang="en">selectivecolor</span></div></div>
       <div class="g w3 rv"><figure class="ph" style="aspect-ratio:3/4"><img src="../../assets/img/x/img-focus.jpg" width="1200" height="1600" loading="lazy" alt="Kiosque, mise au point centrale"></figure>
         <div class="cap"><span class="mono">04</span><span lang="fr">centercirclefocus</span><span lang="en">centercirclefocus</span></div></div>
+    </div>
+  </div>
+</section>
+<section class="xs" id="sources">
+  <div class="wrap">
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Images de test</span><span lang="en">Test images</span>)</p><h2 lang="fr">Quatre images, <em>quatre défis</em>.</h2><h2 lang="en">Four images, <em>four challenges</em>.</h2></div>
+
+    <div class="x-gal">
+      <div class="g w3 rv"><figure class="ph" style="aspect-ratio:3/4"><img src="../../assets/img/x/img-kiosque.jpg" width="1200" height="1600" loading="lazy" alt="Kiosque parisien"></figure>
+        <div class="cap"><span class="mono">kiosque.jpeg</span><span lang="fr">Kiosque&nbsp;: un rouge franc pour la couleur sélective.</span><span lang="en">Kiosk: a strong red for selective colour.</span></div></div>
+      <div class="g w3 rv"><figure class="ph" style="aspect-ratio:3/4"><img src="../../assets/img/x/img-tag.jpg" width="1200" height="1600" loading="lazy" alt="Graffiti sur un mur"></figure>
+        <div class="cap"><span class="mono">Tag.jpeg</span><span lang="fr">Tag&nbsp;: aplats saturés, idéal pour le contraste.</span><span lang="en">Tag: saturated flats, ideal for contrast.</span></div></div>
+      <div class="g w6 rv"><figure class="ph" style="aspect-ratio:16/9"><img src="../../assets/img/x/img-lac.jpg" width="1280" height="720" loading="lazy" alt="Lac de cratère turquoise"></figure>
+        <div class="cap"><span class="mono">lac.jpg</span><span lang="fr">Lac&nbsp;: dégradés doux, test de la saturation.</span><span lang="en">Lake: soft gradients, a saturation test.</span></div></div>
+      <div class="g w6 rv"><figure class="ph" style="aspect-ratio:16/9"><img src="../../assets/img/x/img-sunset.jpg" width="1280" height="720" loading="lazy" alt="Coucher de soleil rétro en grille néon"></figure>
+        <div class="cap"><span class="mono">sunset.jpg</span><span lang="fr">Sunset&nbsp;: couleurs néon pour les modes de fusion.</span><span lang="en">Sunset: neon colours for blend modes.</span></div></div>
     </div>
   </div>
 </section>
