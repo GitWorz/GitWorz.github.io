@@ -28,7 +28,7 @@ ul,ol{padding:0;list-style:none}
 :root[data-l="en"] [lang="fr"]:not(html):not(.keep){display:none!important}
 
 /* grain */
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.12;mix-blend-mode:multiply;
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.06;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .08 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
@@ -61,7 +61,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 
 /* ───────── hero ───────── */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;isolation:isolate;overflow:hidden}
-#myco{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#myco{position:absolute;inset:0;width:100%;height:100%;z-index:-1;-webkit-mask-image:radial-gradient(ellipse 46% 44% at 27% 52%,rgba(0,0,0,.06) 55%,#000 100%);mask-image:radial-gradient(ellipse 46% 44% at 27% 52%,rgba(0,0,0,.06) 55%,#000 100%)}
+@media (max-width:760px){#myco{-webkit-mask-image:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.1) 75%,#000);mask-image:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.1) 75%,#000)}}
 .hero-grid{flex:1;display:grid;grid-template-columns:1fr minmax(240px,30%);gap:clamp(24px,4vw,72px);align-items:end;padding-top:110px;padding-bottom:28px}
 .kicker{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:clamp(18px,3vh,34px)}
 .kicker span{display:inline-flex;align-items:center;gap:8px}
@@ -303,7 +304,7 @@ figure.ph:hover img{transform:scale(1.035)}
 #myco2{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
 .contact .wrap{position:relative}
 .contact h2{font:400 clamp(56px,11vw,180px)/.88 var(--display);letter-spacing:-.04em}
-.contact h2 em{color:var(--spore)}
+.contact h2 em{color:#8fc7ae}
 .mail{display:inline-block;margin-top:clamp(28px,4vw,50px);font:400 clamp(26px,4.2vw,64px)/1 var(--display);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:6px;transition:color .3s}
 .mail:hover{color:var(--signal)}
 .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}

@@ -16,17 +16,17 @@
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#f1ece1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316170f'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f1ece1'%3EPB%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../../assets/css/fonts.css?v=20261212">
-<link rel="stylesheet" href="../../assets/css/style.css?v=20261212">
-<link rel="stylesheet" href="../../assets/css/project.css?v=20261212">
-<link rel="stylesheet" href="../../assets/css/explore.css?v=20261212">
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=20261212b">
+<link rel="stylesheet" href="../../assets/css/style.css?v=20261212b">
+<link rel="stylesheet" href="../../assets/css/project.css?v=20261212b">
+<link rel="stylesheet" href="../../assets/css/explore.css?v=20261212b">
 <script>
 (function(){var l;try{l=localStorage.getItem('pb-lang')}catch(e){}
 if(!l){l=(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en'}
 document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l;})();
 </script>
 </head>
-<body class="x-page" style="--x:#2a6fb0;--x-dark:#0b1420;--x-hi:#6ad3ff">
+<body class="x-page" style="--x:#365f8a;--x-dark:#14160f;--x-hi:#8fbfec">
 
 <header class="bar" id="bar">
   <div class="wrap">
@@ -48,11 +48,11 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
 <section class="x-hero" aria-label="Introduction">
   <div class="wrap">
     <div>
-      <div class="x-badges"><span class="x-badge fill"><i></i>Exploration 07 / 07</span><span class="x-badge"><span lang="fr">Cours web · ESILV</span><span lang="en">Web course · ESILV</span></span><span class="x-badge"><span lang="fr">&lt; 1 semaine</span><span lang="en">&lt; 1 week</span></span></div>
+      <div class="x-badges"><span class="x-badge fill"><i></i>Exploration 07 / 08</span><span class="x-badge"><span lang="fr">Cours web · ESILV</span><span lang="en">Web course · ESILV</span></span><span class="x-badge"><span lang="fr">&lt; 1 semaine</span><span lang="en">&lt; 1 week</span></span></div>
       <h1><span lang="fr"><span class="l"><span>API</span></span><span class="l"><span><em>wiki</em></span></span></span><span lang="en"><span class="l"><span>Wiki</span></span><span class="l"><span><em>API</em></span></span></span></h1>
       <p class="x-lede"><span lang="fr">Le back-end d’un wiki en FastAPI&nbsp;: des articles Markdown stockés en fichiers, un import Wikipédia, des commentaires, et la sécurité pensée dès le départ.</span><span lang="en">The back-end of a wiki in FastAPI: Markdown articles stored as files, a Wikipedia import, comments, and security built in from the start.</span></p>
     </div>
-    <div><div class="x-lab" style="--x-hi:#6ad3ff"><pre class="x-pre" style="background:transparent;border:0;padding:0">$ uv run fastapi dev main.py
+    <div><div class="x-lab" ><pre class="x-pre" style="background:transparent;border:0;padding:0">$ uv run fastapi dev main.py
 
 <span class="k">GET</span>  /list
 <span class="k">GET</span>  /article/{url}
@@ -74,7 +74,7 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
   <div class="wrap">
     <div class="sec-head"><p class="mono mute">(<span lang="fr">À essayer</span><span lang="en">Try it</span>)</p><h2 lang="fr">Parcourez les <em>routes</em>.</h2><h2 lang="en">Browse the <em>routes</em>.</h2></div>
 
-    <div class="x-lab rv" id="api" style="--x-hi:#6ad3ff">
+    <div class="x-lab rv" id="api" >
       <div class="x-lab-top"><span><b>●</b> <span lang="fr">Explorateur d’API</span><span lang="en">API explorer</span></span><span><span lang="fr">Réponses d’exemple</span><span lang="en">Example responses</span></span></div>
       <div class="api"><div class="api-list"><button type="button" data-ep="list"><span class="m get">GET</span>/list</button><button type="button" data-ep="get"><span class="m get">GET</span>/article/{url}</button><button type="button" data-ep="create"><span class="m post">POST</span>/create</button><button type="button" data-ep="wiki"><span class="m post">POST</span>/import-wikipedia</button><button type="button" data-ep="put"><span class="m put">PUT</span>/article/{url}</button><button type="button" data-ep="del"><span class="m del">DELETE</span>/article/{url}</button><button type="button" data-ep="media"><span class="m get">GET</span>/media/{file}</button><button type="button" data-ep="com"><span class="m post">POST</span>/comments</button></div><div class="api-out"></div></div>
       <template data-ep="list"><span class="mono"><span class="m get">GET</span> /list</span><h4 lang="fr">Lister les articles</h4><h4 lang="en">List articles</h4><p lang="fr">Renvoie tous les articles avec leurs métadonnées (auteur, catégorie, tags, sources).</p><p lang="en">Returns every article with its metadata (author, category, tags, sources).</p><pre class="x-pre">[
@@ -139,8 +139,8 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Fermer">×</button><div><img alt=""><p></p></div></div>
 
-<script src="../../assets/js/main.js?v=20261212" defer></script>
-<script src="../../assets/js/project.js?v=20261212" defer></script>
-<script src="../../assets/js/explore.js?v=20261212" defer></script>
+<script src="../../assets/js/main.js?v=20261212b" defer></script>
+<script src="../../assets/js/project.js?v=20261212b" defer></script>
+<script src="../../assets/js/explore.js?v=20261212b" defer></script>
 </body>
 </html>

@@ -256,7 +256,7 @@ body.night-page::after{mix-blend-mode:screen;opacity:.06}
 /* ticker */
 .t-ticker{background:var(--t-accent-2);color:var(--t-dark);overflow:hidden;white-space:nowrap;padding:14px 0;border-block:1px solid var(--t-dark)}
 .t-ticker>div{display:inline-flex;animation:ttick 42s linear infinite}
-.t-ticker span{font:400 21px/1 var(--t-display);text-transform:uppercase;letter-spacing:.01em;padding-right:38px;display:inline-flex;align-items:center;gap:38px}
+.t-ticker span{font:400 24px/1 var(--t-display);text-transform:none;letter-spacing:0;padding-right:38px;display:inline-flex;align-items:center;gap:38px}
 .t-ticker span::after{content:"";width:10px;height:10px;background:currentColor;border-radius:var(--t-dot-r,50%);transform:var(--t-dot-t,none)}
 @keyframes ttick{to{transform:translateX(-50%)}}
 
@@ -288,5 +288,5 @@ body.night-page::after{mix-blend-mode:screen;opacity:.06}
 }
 html:has(.t-page),.t-page{overflow-x:clip}
 .t-ticker,.t-hero{contain:paint}
-.t-page .ps .sec-head::before{top:64px}
+.t-page .ps .sec-head::before{top:80px}
 @media (max-width:760px){.t-page .ps .sec-head::before{top:-10px}}
