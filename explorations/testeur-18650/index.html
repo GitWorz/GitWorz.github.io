@@ -7,16 +7,19 @@
 <meta name="description" content="Charge électronique active pour tester des cellules Li-ion 18650 : MOSFET IRLZ44N, LM358, shunt 0,1 Ω, thermistance NTC, PCB KiCad en T.">
 <meta property="og:title" content="Testeur 18650 — Pierre Bénétreau">
 <meta property="og:description" content="Charge électronique active pour tester des cellules Li-ion 18650 : MOSFET IRLZ44N, LM358, shunt 0,1 Ω, thermistance NTC, PCB KiCad en T.">
-<meta property="og:image" content="https://gitworz.github.io/assets/img/x/bat-3d-face.jpg">
+<meta property="og:image" content="https://gitworz.github.io/assets/img/og/testeur-18650.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://gitworz.github.io/explorations/testeur-18650/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gitworz.github.io/explorations/testeur-18650/">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#f1ece1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316170f'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f1ece1'%3EPB%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../../assets/css/style.css?v=20261206b">
-<link rel="stylesheet" href="../../assets/css/project.css?v=20261206b">
-<link rel="stylesheet" href="../../assets/css/explore.css?v=20261206b">
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=20261212">
+<link rel="stylesheet" href="../../assets/css/style.css?v=20261212">
+<link rel="stylesheet" href="../../assets/css/project.css?v=20261212">
+<link rel="stylesheet" href="../../assets/css/explore.css?v=20261212">
 <script>
 (function(){var l;try{l=localStorage.getItem('pb-lang')}catch(e){}
 if(!l){l=(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en'}
@@ -50,7 +53,7 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
       <h1><span lang="fr"><span class="l"><span>Testeur</span></span><span class="l"><span><em>18650</em></span></span></span><span lang="en"><span class="l"><span>18650</span></span><span class="l"><span><em>tester</em></span></span></span></h1>
       <p class="x-lede"><span lang="fr">Une charge électronique active pour décharger une cellule Li-ion à courant constant et mesurer sa vraie capacité.</span><span lang="en">An active electronic load that discharges a Li-ion cell at constant current to measure its real capacity.</span></p>
     </div>
-    <div><figure class="ph" style="--ar:838/684"><img src="../../assets/img/x/bat-3d-face.jpg" width="838" height="684" alt="Vue 3D KiCad du testeur avec le support de pile 18650" fetchpriority="high"></figure></div>
+    <div><figure class="ph" style="--ar:838/684"><img src="../../assets/img/x/bat-3d-face.webp" width="838" height="684" alt="Vue 3D KiCad du testeur avec le support de pile 18650" fetchpriority="high"></figure></div>
     <dl class="meta">
 <div><dt class="mono mute"><span lang="fr">Type</span><span lang="en">Type</span></dt><dd><span lang="fr">Charge électronique active</span><span lang="en">Active electronic load</span></dd></div>
 <div><dt class="mono mute"><span lang="fr">Puissance</span><span lang="en">Power</span></dt><dd>IRLZ44N, shunt 0,1 Ω</dd></div>
@@ -98,13 +101,13 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
     <div class="sec-head"><p class="mono mute">(<span lang="fr">La carte</span><span lang="en">The board</span>)</p><h2 lang="fr">Une forme en T, <em>pensée pour la chaleur</em>.</h2><h2 lang="en">A T shape, <em>designed for heat</em>.</h2></div>
 
     <div class="x-gal">
-      <div class="g w6 rv"><figure class="ph contain" style="aspect-ratio:613/562"><img src="../../assets/img/x/bat-schema.jpg" width="613" height="562" loading="lazy" alt="Schéma électrique KiCad du testeur"></figure>
+      <div class="g w6 rv"><figure class="ph contain" style="aspect-ratio:613/562"><img src="../../assets/img/x/bat-schema.webp" width="613" height="562" loading="lazy" alt="Schéma électrique KiCad du testeur"></figure>
         <div class="cap"><span class="mono">Fig. 1</span><span lang="fr">Schéma&nbsp;: boucle de puissance, AOP, diviseurs, thermistance.</span><span lang="en">Schematic: power loop, op-amp, dividers, thermistor.</span></div></div>
-      <div class="g w6 rv"><figure class="ph contain" style="aspect-ratio:525/479"><img src="../../assets/img/x/bat-pcb.jpg" width="525" height="479" loading="lazy" alt="Routage KiCad en forme de T"></figure>
+      <div class="g w6 rv"><figure class="ph contain" style="aspect-ratio:525/479"><img src="../../assets/img/x/bat-pcb.webp" width="525" height="479" loading="lazy" alt="Routage KiCad en forme de T"></figure>
         <div class="cap"><span class="mono">Fig. 2</span><span lang="fr">Routage&nbsp;: pistes de puissance 0,8&nbsp;mm, signaux 0,2&nbsp;mm.</span><span lang="en">Layout: 0.8 mm power tracks, 0.2 mm signals.</span></div></div>
-      <div class="g w6 rv"><figure class="ph" style="aspect-ratio:838/684"><img src="../../assets/img/x/bat-3d-face.jpg" width="838" height="684" loading="lazy" alt="Vue 3D face supérieure"></figure>
+      <div class="g w6 rv"><figure class="ph" style="aspect-ratio:838/684"><img src="../../assets/img/x/bat-3d-face.webp" width="838" height="684" loading="lazy" alt="Vue 3D face supérieure"></figure>
         <div class="cap"><span class="mono">Fig. 3</span><span lang="fr">Face composants&nbsp;: tout en traversant.</span><span lang="en">Component side: all through-hole.</span></div></div>
-      <div class="g w6 rv"><figure class="ph" style="aspect-ratio:838/684"><img src="../../assets/img/x/bat-3d-dos.jpg" width="882" height="500" loading="lazy" alt="Vue 3D face inférieure"></figure>
+      <div class="g w6 rv"><figure class="ph" style="aspect-ratio:838/684"><img src="../../assets/img/x/bat-3d-dos.webp" width="882" height="500" loading="lazy" alt="Vue 3D face inférieure"></figure>
         <div class="cap"><span class="mono">Fig. 4</span><span lang="fr">Face soudures et profil mécanique.</span><span lang="en">Solder side and mechanical profile.</span></div></div>
     </div>
     <div style="margin-top:clamp(30px,4vw,56px)">
@@ -138,8 +141,8 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Fermer">×</button><div><img alt=""><p></p></div></div>
 
-<script src="../../assets/js/main.js?v=20261206b" defer></script>
-<script src="../../assets/js/project.js?v=20261206b" defer></script>
-<script src="../../assets/js/explore.js?v=20261206b" defer></script>
+<script src="../../assets/js/main.js?v=20261212" defer></script>
+<script src="../../assets/js/project.js?v=20261212" defer></script>
+<script src="../../assets/js/explore.js?v=20261212" defer></script>
 </body>
 </html>

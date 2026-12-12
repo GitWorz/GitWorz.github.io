@@ -7,16 +7,19 @@
 <meta name="description" content="ClearBeat, ECG sans fil pour le bloc opératoire : AD8232, XIAO ESP32-S3, Bluetooth Low Energy et débruitage par U-Net 1D (PyTorch, ONNX).">
 <meta property="og:title" content="ClearBeat — Pierre Bénétreau">
 <meta property="og:description" content="ClearBeat, ECG sans fil pour le bloc opératoire : AD8232, XIAO ESP32-S3, Bluetooth Low Energy et débruitage par U-Net 1D (PyTorch, ONNX).">
-<meta property="og:image" content="https://gitworz.github.io/assets/img/ecg-dashboard.jpg">
+<meta property="og:image" content="https://gitworz.github.io/assets/img/og/clearbeat.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://gitworz.github.io/clearbeat/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gitworz.github.io/clearbeat/">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#0c0f0d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316170f'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f1ece1'%3EPB%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261206b">
-<link rel="stylesheet" href="../assets/css/project.css?v=20261206b">
-<link rel="stylesheet" href="theme.css?v=20261206b">
+<link rel="stylesheet" href="../assets/css/fonts.css?v=20261212">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261212">
+<link rel="stylesheet" href="../assets/css/project.css?v=20261212">
+<link rel="stylesheet" href="theme.css?v=20261212">
 <script>
 (function(){var l;try{l=localStorage.getItem('pb-lang')}catch(e){}
 if(!l){l=(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en'}
@@ -46,7 +49,7 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
 <main id="top" class="night">
 <div class="curtain" aria-hidden="true"><svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M0 34 H34 L40 28 L46 34 H52 L58 6 L64 54 L70 30 L76 34 H120" stroke-dasharray="220" stroke-dashoffset="220"><animate attributeName="stroke-dashoffset" from="220" to="0" dur="1s" fill="freeze"/></path></svg></div>
 <section class="t-hero t-dark-zone" aria-label="Introduction">
-  <div class="t-bg"><img src="../assets/img/ecg-dashboard.jpg" width="1800" height="1350" alt="Interface de relecture : signal brut saturé en haut, signal traité en bas" fetchpriority="high"></div>
+  <div class="t-bg"><img src="../assets/img/ecg-dashboard.webp" width="1800" height="1350" alt="Interface de relecture : signal brut saturé en haut, signal traité en bas" fetchpriority="high"></div>
   <canvas class="t-fx" id="fx" aria-hidden="true"></canvas>
   <div class="hud" aria-hidden="true"><div>HR <b id="hud-hr">72</b></div><div class="spo">SpO₂ <b>98</b></div><div class="emi mono"><i></i>EMI</div></div>
   <div class="wrap t-in">
@@ -168,12 +171,12 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
     <div class="sec-head"><p class="mono mute">(<span lang="fr">Galerie</span><span lang="en">Gallery</span>)</p><h2 lang="fr">Le prototype, <em>en vrai</em>.</h2><h2 lang="en">The prototype, <em>for real</em>.</h2></div>
 
     <div class="ecg-photos" style="margin-top:0">
-      <div class="main rv"><figure class="ph"><img src="../assets/img/ecg-dashboard.jpg" width="1800" height="1350" loading="lazy" alt="Interface de relecture : signal brut saturé en haut, signal traité en bas"></figure>
+      <div class="main rv"><figure class="ph"><img src="../assets/img/ecg-dashboard.webp" width="1800" height="1350" loading="lazy" alt="Interface de relecture : signal brut saturé en haut, signal traité en bas"></figure>
         <div class="cap"><span class="mono">Fig. 2.1</span><span lang="fr">Enregistrement réel relu dans mon interface&nbsp;: en haut, les électrodes saturées par les interférences&nbsp;; en bas, le signal traité.</span><span lang="en">A real recording replayed in my interface: top, electrodes saturated by interference; bottom, the processed signal.</span></div></div>
       <div class="side">
-        <div class="cell rv d1"><figure class="ph"><img src="../assets/img/ecg-trace.jpg" width="1800" height="1350" loading="lazy" alt="Premier tracé ECG capté par le prototype"></figure>
+        <div class="cell rv d1"><figure class="ph"><img src="../assets/img/ecg-trace.webp" width="1800" height="1350" loading="lazy" alt="Premier tracé ECG capté par le prototype"></figure>
           <div class="cap"><span class="mono">Fig. 2.2</span><span lang="fr">Premier battement capté.</span><span lang="en">First captured beat.</span></div></div>
-        <div class="cell rv d2"><figure class="ph"><img src="../assets/img/ecg-batterie.jpg" width="1350" height="1800" loading="lazy" alt="Batterie LiPo du prototype dans la main"></figure>
+        <div class="cell rv d2"><figure class="ph"><img src="../assets/img/ecg-batterie.webp" width="1350" height="1800" loading="lazy" alt="Batterie LiPo du prototype dans la main"></figure>
           <div class="cap"><span class="mono">Fig. 2.3</span><span lang="fr">Alimentation LiPo&nbsp;: aucun câble vers le patient.</span><span lang="en">LiPo power: no cable to the patient.</span></div></div>
       </div>
     </div>
@@ -225,7 +228,7 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Fermer">×</button><div><img alt=""><p></p></div></div>
 
-<script src="../assets/js/main.js?v=20261206b" defer></script>
-<script src="../assets/js/project.js?v=20261206b" defer></script>
+<script src="../assets/js/main.js?v=20261212" defer></script>
+<script src="../assets/js/project.js?v=20261212" defer></script>
 </body>
 </html>

@@ -7,16 +7,19 @@
 <meta name="description" content="Image-in : moteur de composition d’images en Python (Pillow) piloté par une configuration JSONC — calques, filtres, modes de fusion. Atelier interactif.">
 <meta property="og:title" content="Image-in — Pierre Bénétreau">
 <meta property="og:description" content="Image-in : moteur de composition d’images en Python (Pillow) piloté par une configuration JSONC — calques, filtres, modes de fusion. Atelier interactif.">
-<meta property="og:image" content="https://gitworz.github.io/assets/img/x/img-selective.jpg">
+<meta property="og:image" content="https://gitworz.github.io/assets/img/og/image-in.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://gitworz.github.io/explorations/image-in/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gitworz.github.io/explorations/image-in/">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#f1ece1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316170f'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f1ece1'%3EPB%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../../assets/css/style.css?v=20261206b">
-<link rel="stylesheet" href="../../assets/css/project.css?v=20261206b">
-<link rel="stylesheet" href="../../assets/css/explore.css?v=20261206b">
+<link rel="stylesheet" href="../../assets/css/fonts.css?v=20261212">
+<link rel="stylesheet" href="../../assets/css/style.css?v=20261212">
+<link rel="stylesheet" href="../../assets/css/project.css?v=20261212">
+<link rel="stylesheet" href="../../assets/css/explore.css?v=20261212">
 <script>
 (function(){var l;try{l=localStorage.getItem('pb-lang')}catch(e){}
 if(!l){l=(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en'}
@@ -51,7 +54,7 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
       <h1><span lang="fr"><span class="l"><span>Image-<em>in</em></span></span></span><span lang="en"><span class="l"><span>Image-<em>in</em></span></span></span></h1>
       <p class="x-lede"><span lang="fr">Un moteur de composition d’images piloté par un fichier de configuration&nbsp;: des calques, des filtres, des modes de fusion.</span><span lang="en">An image-compositing engine driven by a config file: layers, filters and blend modes.</span></p>
     </div>
-    <div><figure class="ph" style="--ar:3/4"><img src="../../assets/img/x/img-selective.jpg" width="1200" height="1600" alt="Kiosque parisien en noir et blanc, rouge conservé par le filtre de couleur sélective" fetchpriority="high"></figure></div>
+    <div><figure class="ph" style="--ar:3/4"><img src="../../assets/img/x/img-selective.webp" width="1200" height="1600" alt="Kiosque parisien en noir et blanc, rouge conservé par le filtre de couleur sélective" fetchpriority="high"></figure></div>
     <dl class="meta">
 <div><dt class="mono mute"><span lang="fr">Langage</span><span lang="en">Language</span></dt><dd>Python 3.14, uv</dd></div>
 <div><dt class="mono mute"><span lang="fr">Bibliothèque</span><span lang="en">Library</span></dt><dd>Pillow</dd></div>
@@ -64,14 +67,12 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
   <div class="wrap">
     <div class="sec-head"><p class="mono mute">(<span lang="fr">À essayer</span><span lang="en">Try it</span>)</p><h2 lang="fr">Empilez les <em>filtres</em>.</h2><h2 lang="en">Stack the <em>filters</em>.</h2></div>
 
-    <div class="x-lab rv" id="imgin" data-src="../../assets/img/x/img-kiosque.jpg" style="--x-hi:#ff7ab6">
+    <div class="x-lab rv" id="imgin" data-src="../../assets/img/x/img-kiosque.webp" style="--x-hi:#ff7ab6">
       <div class="x-lab-top"><span><b>●</b> <span lang="fr">Pipeline de filtres</span><span lang="en">Filter pipeline</span></span><span><span lang="fr">La config se met à jour en direct</span><span lang="en">The config updates live</span></span></div>
       <div class="x-controls" style="margin:0 0 14px">
         <span><span lang="fr">Image</span><span lang="en">Image</span>&nbsp;:</span>
-        <button type="button" class="x-btn" data-img="kiosque.jpeg" data-src="../../assets/img/x/img-kiosque.jpg" aria-pressed="true"><span lang="fr">Kiosque</span><span lang="en">Kiosk</span></button>
+        <button type="button" class="x-btn" data-img="kiosque.jpeg" data-src="../../assets/img/x/img-kiosque.webp" aria-pressed="true"><span lang="fr">Kiosque</span><span lang="en">Kiosk</span></button>
         <button type="button" class="x-btn" data-img="Tag.jpeg" data-src="../../assets/img/x/img-tag.jpg" aria-pressed="false">Tag</button>
-        <button type="button" class="x-btn" data-img="lac.jpg" data-src="../../assets/img/x/img-lac.jpg" aria-pressed="false"><span lang="fr">Lac</span><span lang="en">Lake</span></button>
-        <button type="button" class="x-btn" data-img="sunset.jpg" data-src="../../assets/img/x/img-sunset.jpg" aria-pressed="false">Sunset</button>
       </div>
       <div class="x-two" style="gap:18px">
         <canvas aria-label="Image filtrée" style="height:auto"></canvas>
@@ -109,30 +110,26 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
     <div class="sec-head"><p class="mono mute">(<span lang="fr">Résultats</span><span lang="en">Results</span>)</p><h2 lang="fr">Un kiosque, <em>quatre filtres</em>.</h2><h2 lang="en">One kiosk, <em>four filters</em>.</h2></div>
 
     <div class="x-gal">
-      <div class="g w3 rv"><figure class="ph" style="aspect-ratio:3/4"><img src="../../assets/img/x/img-contrast.jpg" width="1200" height="1600" loading="lazy" alt="Kiosque, filtre contraste"></figure>
+      <div class="g w3 rv"><figure class="ph" style="aspect-ratio:3/4"><img src="../../assets/img/x/img-contrast.webp" width="1200" height="1600" loading="lazy" alt="Kiosque, filtre contraste"></figure>
         <div class="cap"><span class="mono">01</span><span lang="fr">contrast</span><span lang="en">contrast</span></div></div>
-      <div class="g w3 rv"><figure class="ph" style="aspect-ratio:3/4"><img src="../../assets/img/x/img-saturation.jpg" width="1200" height="1600" loading="lazy" alt="Kiosque, filtre saturation"></figure>
+      <div class="g w3 rv"><figure class="ph" style="aspect-ratio:3/4"><img src="../../assets/img/x/img-saturation.webp" width="1200" height="1600" loading="lazy" alt="Kiosque, filtre saturation"></figure>
         <div class="cap"><span class="mono">02</span><span lang="fr">saturation</span><span lang="en">saturation</span></div></div>
-      <div class="g w3 rv"><figure class="ph" style="aspect-ratio:3/4"><img src="../../assets/img/x/img-selective.jpg" width="1200" height="1600" loading="lazy" alt="Kiosque, couleur sélective"></figure>
+      <div class="g w3 rv"><figure class="ph" style="aspect-ratio:3/4"><img src="../../assets/img/x/img-selective.webp" width="1200" height="1600" loading="lazy" alt="Kiosque, couleur sélective"></figure>
         <div class="cap"><span class="mono">03</span><span lang="fr">selectivecolor</span><span lang="en">selectivecolor</span></div></div>
-      <div class="g w3 rv"><figure class="ph" style="aspect-ratio:3/4"><img src="../../assets/img/x/img-focus.jpg" width="1200" height="1600" loading="lazy" alt="Kiosque, mise au point centrale"></figure>
+      <div class="g w3 rv"><figure class="ph" style="aspect-ratio:3/4"><img src="../../assets/img/x/img-focus.webp" width="1200" height="1600" loading="lazy" alt="Kiosque, mise au point centrale"></figure>
         <div class="cap"><span class="mono">04</span><span lang="fr">centercirclefocus</span><span lang="en">centercirclefocus</span></div></div>
     </div>
   </div>
 </section>
 <section class="xs" id="sources">
   <div class="wrap">
-    <div class="sec-head"><p class="mono mute">(<span lang="fr">Images de test</span><span lang="en">Test images</span>)</p><h2 lang="fr">Quatre images, <em>quatre défis</em>.</h2><h2 lang="en">Four images, <em>four challenges</em>.</h2></div>
+    <div class="sec-head"><p class="mono mute">(<span lang="fr">Images de test</span><span lang="en">Test images</span>)</p><h2 lang="fr">Deux images, <em>deux défis</em>.</h2><h2 lang="en">Two images, <em>two challenges</em>.</h2></div>
 
     <div class="x-gal">
-      <div class="g w3 rv"><figure class="ph" style="aspect-ratio:3/4"><img src="../../assets/img/x/img-kiosque.jpg" width="1200" height="1600" loading="lazy" alt="Kiosque parisien"></figure>
+      <div class="g w6 rv"><figure class="ph" style="aspect-ratio:3/4"><img src="../../assets/img/x/img-kiosque.webp" width="1200" height="1600" loading="lazy" alt="Kiosque parisien"></figure>
         <div class="cap"><span class="mono">kiosque.jpeg</span><span lang="fr">Kiosque&nbsp;: un rouge franc pour la couleur sélective.</span><span lang="en">Kiosk: a strong red for selective colour.</span></div></div>
-      <div class="g w3 rv"><figure class="ph" style="aspect-ratio:3/4"><img src="../../assets/img/x/img-tag.jpg" width="1200" height="1600" loading="lazy" alt="Graffiti sur un mur"></figure>
+      <div class="g w6 rv"><figure class="ph" style="aspect-ratio:3/4"><img src="../../assets/img/x/img-tag.jpg" width="1200" height="1600" loading="lazy" alt="Graffiti sur un mur"></figure>
         <div class="cap"><span class="mono">Tag.jpeg</span><span lang="fr">Tag&nbsp;: aplats saturés, idéal pour le contraste.</span><span lang="en">Tag: saturated flats, ideal for contrast.</span></div></div>
-      <div class="g w6 rv"><figure class="ph" style="aspect-ratio:16/9"><img src="../../assets/img/x/img-lac.jpg" width="1280" height="720" loading="lazy" alt="Lac de cratère turquoise"></figure>
-        <div class="cap"><span class="mono">lac.jpg</span><span lang="fr">Lac&nbsp;: dégradés doux, test de la saturation.</span><span lang="en">Lake: soft gradients, a saturation test.</span></div></div>
-      <div class="g w6 rv"><figure class="ph" style="aspect-ratio:16/9"><img src="../../assets/img/x/img-sunset.jpg" width="1280" height="720" loading="lazy" alt="Coucher de soleil rétro en grille néon"></figure>
-        <div class="cap"><span class="mono">sunset.jpg</span><span lang="fr">Sunset&nbsp;: couleurs néon pour les modes de fusion.</span><span lang="en">Sunset: neon colours for blend modes.</span></div></div>
     </div>
   </div>
 </section>
@@ -162,8 +159,8 @@ document.documentElement.setAttribute('data-l',l);document.documentElement.lang=
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Fermer">×</button><div><img alt=""><p></p></div></div>
 
-<script src="../../assets/js/main.js?v=20261206b" defer></script>
-<script src="../../assets/js/project.js?v=20261206b" defer></script>
-<script src="../../assets/js/explore.js?v=20261206b" defer></script>
+<script src="../../assets/js/main.js?v=20261212" defer></script>
+<script src="../../assets/js/project.js?v=20261212" defer></script>
+<script src="../../assets/js/explore.js?v=20261212" defer></script>
 </body>
 </html>

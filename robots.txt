@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /jukebox/
+
+Sitemap: https://gitworz.github.io/sitemap.xml
