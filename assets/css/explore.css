@@ -191,9 +191,10 @@
 .f-pitch .feat-media::after{display:none}
 .feat-num{font-size:clamp(70px,8vw,130px);opacity:.5}
 .feat-body{padding:clamp(22px,3vw,44px);gap:clamp(10px,1.6vh,16px)}
-.feat-title{font-size:clamp(46px,5.4vw,88px)}
+.feat-title{font-size:clamp(54px,6.4vw,104px);letter-spacing:-.03em}
+.feat-title em{font-style:italic}
 .feat-lede{font-size:clamp(16px,1.3vw,19px)}
-.feat-facts b{font-size:clamp(26px,2.4vw,38px)}
+.feat-facts b{font-size:clamp(34px,3.2vw,50px)}
 .feat-facts div{font-size:12.5px}
 .feat-num{display:none}
 .feat-media img{object-fit:contain!important}.f-pitch .feat-media{background:#12341f}.f-monitor .feat-media{background:#0a0e0c}
